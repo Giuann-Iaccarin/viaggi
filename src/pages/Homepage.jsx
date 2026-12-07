@@ -156,27 +156,32 @@ export default function Homepage() {
     const [copiedCityId, setCopiedCityId] = useState(null);
 
     const { meta } = travelData;
-    // 'genius' = prezzi visti con account Booking Genius 2 | 'public' = prezzi pubblici (senza login)
+    // 'genius' = prezzi con account Booking Genius 2 | 'public' = stessa tariffa senza sconto Genius
     const [priceMode, setPriceMode] = useState('genius');
+    // 'free' = cancellazione gratuita | 'nr' = non rimborsabile
+    const [cancelMode, setCancelMode] = useState('free');
     const destinations = useMemo(
         () =>
-            priceMode === 'genius'
-                ? travelData.destinations.map((d) => ({
-                      ...d,
-                      accommodations: d.accommodations.map((s) =>
-                          s.geniusPriceTotal
-                              ? {
-                                    ...s,
-                                    publicPriceTotal: s.priceTotal,
-                                    priceTotal: s.geniusPriceTotal,
-                                    pricePerPerson: s.geniusPricePerPerson,
-                                    priceNote: s.geniusNote
-                                }
-                              : s
-                      )
-                  }))
-                : travelData.destinations,
-        [priceMode]
+            travelData.destinations.map((d) => ({
+                ...d,
+                accommodations: d.accommodations.map((s) => {
+                    if (!s.prices) return s;
+                    const p = s.prices[priceMode];
+                    const other = cancelMode === 'free' ? 'nr' : 'free';
+                    const usedCancel = p[cancelMode] != null ? cancelMode : other;
+                    const total = p[usedCancel];
+                    return {
+                        ...s,
+                        priceTotal: total,
+                        pricePerPerson: Math.round(total / meta.guests),
+                        usedCancel,
+                        cancelFallback: usedCancel !== cancelMode,
+                        altPrices: p,
+                        publicSameRate: priceMode === 'genius' ? s.prices.public[usedCancel] : null
+                    };
+                })
+            })),
+        [priceMode, cancelMode, meta.guests]
     );
     const targetBudget = meta.targetBudgetPerPerson || 400;
     const maxBudget = meta.budgetPerPerson || 500;
@@ -281,6 +286,7 @@ export default function Homepage() {
             `• ${active.stay.name} (${active.stay.type})`,
             `• Posizione: ${active.stay.distanceFromCenter}`,
             `• Quota: ${active.stay.pricePerPerson}€ / persona (${active.stay.priceTotal}€ tot. per ${meta.guests})`,
+            `• Tariffa: ${active.stay.usedCancel === 'nr' ? 'non rimborsabile' : 'cancellazione gratuita'} • ${priceMode === 'genius' ? 'prezzo Genius 2' : 'prezzo pubblico'}`,
             `• Link: ${active.stay.link}`,
             ``,
             `💰 TOTALE VOLO + ALLOGGIO: ${active.totalPerPerson}€ a persona (${active.totalGroup}€ per ${meta.guests} persone)`,
@@ -358,23 +364,18 @@ export default function Homepage() {
         </div>
     );
 
-    const renderPriceModeToggle = () => (
+    const renderSegmented = (options, value, onChange, title, activeClass) => (
         <div
             className="inline-flex items-center p-1.5 bg-slate-900/80 backdrop-blur-md rounded-2xl border border-white/15 shadow-xl"
-            title={meta.geniusNote}
+            title={title}
         >
-            {[
-                ['genius', 'Prezzi Genius 2'],
-                ['public', 'Prezzi pubblici']
-            ].map(([mode, label]) => (
+            {options.map(([mode, label]) => (
                 <button
                     key={mode}
                     type="button"
-                    onClick={() => setPriceMode(mode)}
+                    onClick={() => onChange(mode)}
                     className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                        priceMode === mode
-                            ? 'bg-linear-to-r from-blue-500 to-indigo-500 text-white shadow-md'
-                            : 'text-slate-200 hover:text-white'
+                        value === mode ? `${activeClass} shadow-md` : 'text-slate-200 hover:text-white'
                     }`}
                 >
                     {label}
@@ -382,6 +383,30 @@ export default function Homepage() {
             ))}
         </div>
     );
+
+    const renderPriceModeToggle = () =>
+        renderSegmented(
+            [
+                ['genius', 'Prezzi Genius 2'],
+                ['public', 'Prezzi pubblici']
+            ],
+            priceMode,
+            setPriceMode,
+            meta.geniusNote,
+            'bg-linear-to-r from-blue-500 to-indigo-500 text-white'
+        );
+
+    const renderCancelToggle = () =>
+        renderSegmented(
+            [
+                ['free', 'Cancellazione gratuita'],
+                ['nr', 'Non rimborsabile']
+            ],
+            cancelMode,
+            setCancelMode,
+            meta.cancellationNote,
+            'bg-linear-to-r from-emerald-400 to-teal-500 text-slate-950'
+        );
 
     return (
         <div className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50/50 to-indigo-50 text-slate-900 pb-20">
@@ -423,6 +448,7 @@ export default function Homepage() {
                                 <span>Paragone ({compareIds.length}/3)</span>
                             </button>
                             {renderPriceModeToggle()}
+                            {renderCancelToggle()}
                             {renderBaggageToggle()}
                         </div>
                     </div>
@@ -484,6 +510,9 @@ export default function Homepage() {
                                     )}
                                     {priceMode === 'genius' && meta.geniusNote && (
                                         <span className="block mt-1 text-blue-200">💎 {meta.geniusNote}</span>
+                                    )}
+                                    {meta.cancellationNote && (
+                                        <span className="block mt-1 text-teal-200">↩️ {meta.cancellationNote}</span>
                                     )}
                                 </p>
                             </div>
@@ -1643,12 +1672,11 @@ export default function Homepage() {
                                                         <div className="text-base font-extrabold text-slate-800">
                                                             {stay.priceTotal}€ totali
                                                         </div>
-                                                        {stay.publicPriceTotal &&
-                                                            stay.publicPriceTotal !== stay.priceTotal && (
-                                                                <div className="text-[11px] text-slate-400 line-through">
-                                                                    pubblico {stay.publicPriceTotal}€
-                                                                </div>
-                                                            )}
+                                                        {stay.publicSameRate && stay.publicSameRate !== stay.priceTotal && (
+                                                            <div className="text-[11px] text-slate-400 line-through">
+                                                                senza Genius {stay.publicSameRate}€
+                                                            </div>
+                                                        )}
                                                     </div>
                                                     <div className="text-right">
                                                         <div className="text-2xl font-black text-purple-700">
@@ -1659,6 +1687,73 @@ export default function Homepage() {
                                                         </div>
                                                     </div>
                                                 </div>
+
+                                                {stay.altPrices && (
+                                                    <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                                                        {[
+                                                            ['free', 'Cancellazione gratuita'],
+                                                            ['nr', 'Non rimborsabile']
+                                                        ].map(([key, label]) => {
+                                                            const total = stay.altPrices[key];
+                                                            const isUsed = stay.usedCancel === key;
+                                                            return (
+                                                                <div
+                                                                    key={key}
+                                                                    className={`rounded-lg border px-2 py-1.5 ${
+                                                                        isUsed
+                                                                            ? 'border-teal-400 bg-teal-50'
+                                                                            : 'border-slate-200 bg-slate-50'
+                                                                    }`}
+                                                                >
+                                                                    <div className="text-slate-500 font-semibold">
+                                                                        {label}
+                                                                    </div>
+                                                                    {total != null ? (
+                                                                        <div className="font-extrabold text-slate-800">
+                                                                            {total}€{' '}
+                                                                            <span className="font-medium text-slate-500">
+                                                                                ({Math.round(total / meta.guests)}€ a
+                                                                                testa)
+                                                                            </span>
+                                                                        </div>
+                                                                    ) : (
+                                                                        <div className="font-bold text-slate-400">
+                                                                            Non disponibile per {meta.guests}
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                        {stay.altPrices.free != null && stay.altPrices.nr != null && (
+                                                            <div className="col-span-2 text-slate-600">
+                                                                La cancellazione gratuita costa{' '}
+                                                                <strong>
+                                                                    +{stay.altPrices.free - stay.altPrices.nr}€
+                                                                </strong>{' '}
+                                                                (+
+                                                                {Math.round(
+                                                                    (stay.altPrices.free - stay.altPrices.nr) /
+                                                                        meta.guests
+                                                                )}
+                                                                € a testa)
+                                                            </div>
+                                                        )}
+                                                        {stay.cancelFallback && (
+                                                            <div className="col-span-2 font-bold text-amber-700">
+                                                                ⚠️ Tariffa{' '}
+                                                                {cancelMode === 'free'
+                                                                    ? 'con cancellazione gratuita'
+                                                                    : 'non rimborsabile'}{' '}
+                                                                non disponibile: nel preventivo usiamo l’altra.
+                                                            </div>
+                                                        )}
+                                                        {stay.bookingUnits && (
+                                                            <div className="col-span-2 text-slate-600">
+                                                                Da prenotare: {stay.bookingUnits}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                )}
 
                                                 {stay.priceNote && (
                                                     <p className="text-[11px] text-slate-500 leading-snug">

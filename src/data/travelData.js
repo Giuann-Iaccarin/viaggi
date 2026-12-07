@@ -13,7 +13,8 @@ export const tripMeta = {
     lastUpdated: 'Verificato il 7 dicembre 2026',
     priceSources: 'Alloggi: Booking.com • Voli: Google Voli (tariffa base). Supplementi trolley = stima.',
     selectionNote: 'Mostriamo solo alloggi con voto Booking ≥ 8, almeno 100 recensioni, entro 3 km dal centro, non ostelli, con prezzo e disponibilità verificati per 6 adulti nelle date esatte.',
-    geniusNote: 'I prezzi "Genius" valgono solo se prenota chi ha l’account Genius livello 2. Spesso sono tariffe non rimborsabili.'
+    geniusNote: 'I prezzi "Genius" valgono solo se prenota chi ha l’account Booking Genius livello 2.',
+    cancellationNote: 'Non rimborsabile = paghi subito e non riavrai i soldi se annulli. Cancellazione gratuita = costa di più ma puoi annullare fino a pochi giorni prima.'
 };
 
 export const destinations = [
@@ -179,7 +180,7 @@ export const destinations = [
                 zone: 'Plaza de España / Argüelles • Calle de la Princesa 22',
                 distanceFromCenter: '500 m da metro Plaza de España • 1,3 km da Puerta del Sol',
                 roomsConfig: 'Appartamento climatizzato con cucina e lavastoviglie, terrazza solarium, ascensore',
-                priceTotal: 814,
+                priceTotal: 760,
                 rating: '9.0/10 • 846 rec.',
                 highlights: [
                     'Valutazione 9.0 su 846 recensioni',
@@ -188,16 +189,23 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/896033317.jpg?k=cb15c889296f2aef911b4b41a61058cd800f427f709a031b19ded9d9e68a6079&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/copla-liria.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 136,
+                pricePerPerson: 127,
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
                 reviewScore: 9,
                 reviewCount: 846,
                 lat: 40.427282,
                 lon: -3.713429,
                 verifiedOn: '7 dicembre 2026',
-                geniusPriceTotal: 760,
-                geniusPricePerPerson: 127,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: non rimborsabile.'
+                prices: {
+                    genius: {
+                        free: null,
+                        nr: 760
+                    },
+                    public: {
+                        free: null,
+                        nr: 760
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -209,7 +217,7 @@ export const destinations = [
                 zone: 'Arganzuela / Madrid Río • Calle de Alejandro Dumas 30',
                 distanceFromCenter: '2,1 km da Plaza Mayor • zona Madrid Río',
                 roomsConfig: 'Appartamento con cucina e lavastoviglie • ascensore • giardino con piscina',
-                priceTotal: 824,
+                priceTotal: 773,
                 reviewScore: 8.8,
                 reviewCount: 1020,
                 lat: 40.403412,
@@ -221,13 +229,20 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/639125708.jpg?k=0b178c76d9f55241842c2551270e5391579ca56be726c904de681f53f36ec37a&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/premium-apartments-in-the-madrid-rio-area-your-home-in-the-center-of-the-city.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 137,
+                pricePerPerson: 129,
                 rating: '8.8/10 • 1020 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 773,
-                geniusPricePerPerson: 129,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: non rimborsabile (845€ con cancellazione gratuita).'
+                prices: {
+                    genius: {
+                        free: 845,
+                        nr: 773
+                    },
+                    public: {
+                        free: 845,
+                        nr: 773
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -239,7 +254,7 @@ export const destinations = [
                 zone: 'Huertas / Sol • Calle Núñez de Arce 14',
                 distanceFromCenter: '700 m da Plaza Mayor • accanto a Plaza Santa Ana',
                 roomsConfig: '47 m² • 1 camera + soggiorno con divani letto (max 6 ospiti) • patio • A/C',
-                priceTotal: 880,
+                priceTotal: 816,
                 rating: '8.2/10 • 200 rec.',
                 highlights: [
                     'Cancellazione gratuita fino al 18/03/2027',
@@ -248,16 +263,23 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/113681755.jpg?k=27d3dccb131b5f5ef16a1a68a680e60083d2edef6cc47a6915b9026c6e1249c4&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/el-jardin-del-angel-sauce.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 147,
+                pricePerPerson: 136,
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
                 reviewScore: 8.2,
                 reviewCount: 200,
                 lat: 40.415233,
                 lon: -3.701373,
                 verifiedOn: '7 dicembre 2026',
-                geniusPriceTotal: 816,
-                geniusPricePerPerson: 136,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: cancellazione gratuita.'
+                prices: {
+                    genius: {
+                        free: 816,
+                        nr: null
+                    },
+                    public: {
+                        free: 816,
+                        nr: null
+                    }
+                }
             }
         ]
     },
@@ -439,9 +461,16 @@ export const destinations = [
                 lat: 38.712307,
                 lon: -9.143734,
                 verifiedOn: '7 dicembre 2026',
-                geniusPriceTotal: 612,
-                geniusPricePerPerson: 102,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: nessuno sconto Genius • cancellazione gratuita.'
+                prices: {
+                    genius: {
+                        free: 612,
+                        nr: null
+                    },
+                    public: {
+                        free: 612,
+                        nr: null
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -469,9 +498,16 @@ export const destinations = [
                 lat: 38.712701,
                 lon: -9.139628,
                 verifiedOn: '7 dicembre 2026',
-                geniusPriceTotal: 672,
-                geniusPricePerPerson: 112,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: nessuno sconto Genius • cancellazione gratuita.'
+                prices: {
+                    genius: {
+                        free: 672,
+                        nr: null
+                    },
+                    public: {
+                        free: 672,
+                        nr: null
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -499,9 +535,17 @@ export const destinations = [
                 lat: 38.715466,
                 lon: -9.140569,
                 verifiedOn: '7 dicembre 2026',
-                geniusPriceTotal: 1128,
-                geniusPricePerPerson: 188,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: 3 camere doppie • non rimborsabile.'
+                prices: {
+                    genius: {
+                        free: 1248,
+                        nr: 1128
+                    },
+                    public: {
+                        free: 1303,
+                        nr: 1180
+                    }
+                },
+                bookingUnits: '3 camere matrimoniali'
             }
         ]
     },
@@ -667,7 +711,7 @@ export const destinations = [
                 zone: 'La Saïdia • Carrer d’Oriola 35',
                 distanceFromCenter: '1,2 km dalla Basilica de la Virgen • oltre i Giardini del Turia',
                 roomsConfig: 'Appartamento con cucina, zona pranzo, A/C, bagno con doccia',
-                priceTotal: 683,
+                priceTotal: 627,
                 rating: '8.9/10 • 199 rec.',
                 highlights: [
                     'Ottimo rapporto qualità/prezzo (8.9)',
@@ -676,16 +720,23 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/555980393.jpg?k=6f8a26638e5db116238af9cf4d054fb52c427586d87239876cdc0e9c3fac4b29&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/oriola-35-vala-ncia1.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-09176968ac4b51bb',
-                pricePerPerson: 114,
+                pricePerPerson: 105,
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
                 reviewScore: 8.9,
                 reviewCount: 199,
                 lat: 39.484697,
                 lon: -0.377411,
                 verifiedOn: '7 dicembre 2026',
-                geniusPriceTotal: 534,
-                geniusPricePerPerson: 89,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: non rimborsabile.'
+                prices: {
+                    genius: {
+                        free: null,
+                        nr: 534
+                    },
+                    public: {
+                        free: null,
+                        nr: 627
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -697,7 +748,7 @@ export const destinations = [
                 zone: 'Jesús • Avinguda de Giorgeta 50',
                 distanceFromCenter: '1,5 km da Estació del Nord • ~20 min a piedi dal centro',
                 roomsConfig: 'Appartamento con cucina, lavastoviglie e A/C',
-                priceTotal: 823,
+                priceTotal: 850,
                 reviewScore: 8.2,
                 reviewCount: 573,
                 lat: 39.456496,
@@ -709,13 +760,20 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/566213573.jpg?k=9bd8729d69c5bea50a3ae316b79d9ffc7cdf37e6862f148176e260282c81e5db&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/north-station-apartments.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-f6af02c7142c4564',
-                pricePerPerson: 137,
+                pricePerPerson: 142,
                 rating: '8.2/10 • 573 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 740,
-                geniusPricePerPerson: 123,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: Monolocale Familiare • non rimborsabile (806€ con cancellazione gratuita).'
+                prices: {
+                    genius: {
+                        free: 806,
+                        nr: 740
+                    },
+                    public: {
+                        free: 927,
+                        nr: 850
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -727,7 +785,7 @@ export const destinations = [
                 zone: 'Extramurs • Carrer de Cervantes',
                 distanceFromCenter: '500 m da Estació del Nord • a piedi da Plaza del Ayuntamiento',
                 roomsConfig: '2 camere da letto + soggiorno • balcone • A/C',
-                priceTotal: 1034,
+                priceTotal: 1046,
                 rating: '9.4/10 • 122 rec.',
                 highlights: [
                     'Il più centrale e meglio recensito (9.4)',
@@ -736,16 +794,23 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/506322450.jpg?k=ae5f846770fd6eefc03841dd44ad2e9c668baffe4b0f35a38117d924021aaf68&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/cervantes-prime.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-09176968ac4b51bb',
-                pricePerPerson: 172,
+                pricePerPerson: 174,
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
                 reviewScore: 9.4,
                 reviewCount: 122,
                 lat: 39.467747,
                 lon: -0.381498,
                 verifiedOn: '7 dicembre 2026',
-                geniusPriceTotal: 871,
-                geniusPricePerPerson: 145,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: non rimborsabile (962€ con cancellazione gratuita).'
+                prices: {
+                    genius: {
+                        free: 962,
+                        nr: 871
+                    },
+                    public: {
+                        free: 1156,
+                        nr: 1046
+                    }
+                }
             }
         ]
     },
@@ -911,7 +976,7 @@ export const destinations = [
                 zone: 'Centro storico • Calle Córdoba 10 (Plaza del Salvador)',
                 distanceFromCenter: '450 m dalla Giralda e dalla Cattedrale',
                 roomsConfig: 'Appartamenti con cucina, salotto, lavatrice • ascensore • piscina sul tetto',
-                priceTotal: 1276,
+                priceTotal: 1145,
                 reviewScore: 8.6,
                 reviewCount: 942,
                 lat: 37.390424,
@@ -923,13 +988,20 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/944276903.jpg?k=f41cd563fc2d32666f817dfc8daae84df78701304a297b40fd83425be172dfa8&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/suites-plaza-del-salvador.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-9e331333a9cc92d2',
-                pricePerPerson: 213,
+                pricePerPerson: 191,
                 rating: '8.6/10 • 942 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 1145,
-                geniusPricePerPerson: 191,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: non rimborsabile (1.259€ con cancellazione gratuita).'
+                prices: {
+                    genius: {
+                        free: 1259,
+                        nr: 1145
+                    },
+                    public: {
+                        free: 1259,
+                        nr: 1145
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -941,7 +1013,7 @@ export const destinations = [
                 zone: 'Nervión / Santa Justa • Avenida Luis Montoto 129',
                 distanceFromCenter: '~2,2 km dalla Cattedrale • 20 min a piedi dal centro storico',
                 roomsConfig: 'Camere hotel con bagno privato • reception 24h • ascensore',
-                priceTotal: 1599,
+                priceTotal: 1660,
                 reviewScore: 8.3,
                 reviewCount: 3781,
                 lat: 37.387635,
@@ -953,13 +1025,21 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/360163601.jpg?k=23d59e4ec5d47359383cfd53100cca9a64a53f2c7546e30d2d1b17f3f349cc74&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/virgenreyes.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-9e331333a9cc92d2',
-                pricePerPerson: 267,
+                pricePerPerson: 277,
                 rating: '8.3/10 • 3781 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 1440,
-                geniusPricePerPerson: 240,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: 2 camere triple • non rimborsabile.'
+                prices: {
+                    genius: {
+                        free: null,
+                        nr: 1440
+                    },
+                    public: {
+                        free: null,
+                        nr: 1660
+                    }
+                },
+                bookingUnits: '2 camere triple'
             },
             {
                 platform: 'Booking.com',
@@ -971,7 +1051,7 @@ export const destinations = [
                 zone: 'Triana • Calle Justino Matute',
                 distanceFromCenter: '800 m dal ponte di Triana • 1,8 km dalla Giralda',
                 roomsConfig: '3 camere da letto • 2 bagni • cucina con lavastoviglie • A/C',
-                priceTotal: 2032,
+                priceTotal: 1843,
                 reviewScore: 8.9,
                 reviewCount: 129,
                 lat: 37.381512,
@@ -983,13 +1063,20 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/587151697.jpg?k=e62635ba562fa08450d892747c9c57bbea19b557106cd344e38f9be10a577346&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/las-golondrinas-sevilla.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-9e331333a9cc92d2',
-                pricePerPerson: 339,
+                pricePerPerson: 307,
                 rating: '8.9/10 • 129 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 1646,
-                geniusPricePerPerson: 274,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: non rimborsabile.'
+                prices: {
+                    genius: {
+                        free: null,
+                        nr: 1646
+                    },
+                    public: {
+                        free: null,
+                        nr: 1843
+                    }
+                }
             }
         ]
     },
@@ -1155,7 +1242,7 @@ export const destinations = [
                 zone: 'Westerpark / Haarlemmerbuurt • Zoutkeetsgracht 116',
                 distanceFromCenter: '1,9 km dalla Stazione Centrale • sul canale',
                 roomsConfig: 'Appartamenti con cucina e lavastoviglie • ascensore • check-in contactless',
-                priceTotal: 1967,
+                priceTotal: 1895,
                 reviewScore: 8,
                 reviewCount: 1382,
                 lat: 52.38855,
@@ -1167,13 +1254,20 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/882138313.jpg?k=3bfd4dc3fd53d12c0b4207d9ea570c6013f95900a362455c8d1dcf275c37675c&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/nl/yays-amsterdam-salthouse-canal.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-ba179e1c427e63ec',
-                pricePerPerson: 328,
+                pricePerPerson: 316,
                 rating: '8.0/10 • 1382 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 1895,
-                geniusPricePerPerson: 316,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: offerta non rimborsabile (2.352€ con cancellazione gratuita).'
+                prices: {
+                    genius: {
+                        free: 2352,
+                        nr: 1895
+                    },
+                    public: {
+                        free: 2352,
+                        nr: 1895
+                    }
+                }
             },
             {
                 platform: 'Booking.com',
@@ -1185,7 +1279,7 @@ export const destinations = [
                 zone: 'Amsterdam Noord • Papaverhof 71',
                 distanceFromCenter: '~2,8 km da Piazza Dam • traghetto gratuito o metro per Centraal',
                 roomsConfig: 'Appartamenti con cucina • terrazza • palestra • reception 24h',
-                priceTotal: 2040,
+                priceTotal: 1965,
                 reviewScore: 8.5,
                 reviewCount: 4783,
                 lat: 52.396594,
@@ -1197,13 +1291,21 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/494277081.jpg?k=6c4e078dc2a1a8e636583dcef4d7fbc1106a9837b0d27cd2d3f355e864844ad4&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/nl/bob-w-noord.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-ba179e1c427e63ec',
-                pricePerPerson: 340,
+                pricePerPerson: 328,
                 rating: '8.5/10 • 4783 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 1965,
-                geniusPricePerPerson: 328,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: 2 studio • nessuno sconto Genius • non rimborsabile.'
+                prices: {
+                    genius: {
+                        free: 2308,
+                        nr: 1965
+                    },
+                    public: {
+                        free: 2308,
+                        nr: 1965
+                    }
+                },
+                bookingUnits: '2 studio con cucina (4 + 2 posti)'
             },
             {
                 platform: 'Booking.com',
@@ -1215,7 +1317,7 @@ export const destinations = [
                 zone: 'Centro / Prinseneiland • Bickersgracht 1',
                 distanceFromCenter: '~1,3 km da Piazza Dam • 10 min a piedi dalla Stazione Centrale',
                 roomsConfig: 'Appartamenti con cucina • vista sul canale',
-                priceTotal: 2169,
+                priceTotal: 2363,
                 reviewScore: 8.2,
                 reviewCount: 1453,
                 lat: 52.38408,
@@ -1227,13 +1329,20 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/890841702.jpg?k=4b5dd7000a8a45c5ed43ef4496f38034dd4e5def9f7099872d02980eda72ee0f&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/nl/amsterdam-prince-island-by-yays.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-ba179e1c427e63ec',
-                pricePerPerson: 362,
+                pricePerPerson: 394,
                 rating: '8.2/10 • 1453 rec.',
                 verifiedOn: '7 dicembre 2026',
                 priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                geniusPriceTotal: 2089,
-                geniusPricePerPerson: 348,
-                geniusNote: 'Prezzo con account Genius livello 2, visto il 7 dicembre 2026: non rimborsabile (2.597€ con cancellazione gratuita).'
+                prices: {
+                    genius: {
+                        free: 2597,
+                        nr: 2089
+                    },
+                    public: {
+                        free: 2937,
+                        nr: 2363
+                    }
+                }
             }
         ]
     }
