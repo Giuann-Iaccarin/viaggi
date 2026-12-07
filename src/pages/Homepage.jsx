@@ -510,7 +510,7 @@ export default function Homepage() {
                                                             <div className="flex items-center justify-between mb-1.5">
                                                                 <span className="text-xs font-bold uppercase text-purple-700 flex items-center gap-1.5">
                                                                     <Building2 className="w-3.5 h-3.5" />
-                                                                    Cozycozy (3 notti)
+                                                                    Alloggio (3 notti)
                                                                 </span>
                                                                 <span className="text-base font-black text-purple-900">
                                                                     {stay.pricePerPerson}€
@@ -523,7 +523,7 @@ export default function Homepage() {
                                                                 {stay.distanceFromCenter}
                                                             </div>
                                                             <div className="text-xs text-slate-500 mt-0.5">
-                                                                Tot. 8 ospiti: {stay.priceTotal}€
+                                                                Tot. 8 ospiti: {stay.priceTotal}€ • {stay.platform}
                                                             </div>
                                                             <div className="mt-2 inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-white text-purple-800 border border-purple-200">
                                                                 {stay.type}
@@ -636,7 +636,7 @@ export default function Homepage() {
                                         </span>
                                         <span>•</span>
                                         <span>
-                                            🏠 Alloggio Cozycozy (3 notti):{' '}
+                                            🏠 Alloggio ({active.stay.platform} • 3 notti):{' '}
                                             <strong className="text-white">
                                                 {active.stay.pricePerPerson}€ / persona
                                             </strong>{' '}
@@ -810,29 +810,40 @@ export default function Homepage() {
                             </div>
                         </section>
 
-                        {/* SEZIONE 2: ALLOGGI COZYCOZY PER 8 PERSONE (NO OSTELLI) */}
+                        {/* SEZIONE 2: ALLOGGI PER 8 PERSONE (LINK DIRETTI PIATTAFORME UFFICIALI) */}
                         <section className="space-y-4">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                                 <div>
                                     <h3 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
                                         <Home className="w-6 h-6 text-purple-600" />
-                                        2. Scegli Casa o Hotel su Cozycozy (8 Persone • Zero Ostelli)
+                                        2. Scegli Casa o Hotel (8 Persone • Zero Ostelli)
                                     </h3>
                                     <p className="text-sm text-slate-600">
-                                        3 notti (26–29 Marzo 2027) • Selezionate per massima vicinanza al centro e
-                                        miglior rapporto qualità/prezzo
+                                        3 notti (26–29 Marzo 2027) • Trovate con Cozycozy e collegate direttamente
+                                        alla piattaforma ufficiale di prenotazione
                                     </p>
                                 </div>
 
-                                <a
-                                    href={selectedCity.cozySearchUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold shadow-md transition"
-                                >
-                                    <span>Apri ricerca Cozycozy {selectedCity.name} (8 ospiti)</span>
-                                    <ExternalLink className="w-4 h-4" />
-                                </a>
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                    <a
+                                        href={selectedCity.bookingSearchUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-md transition"
+                                    >
+                                        <span>Cerca tutti su Booking.com (8 ospiti)</span>
+                                        <ExternalLink className="w-4 h-4" />
+                                    </a>
+                                    <a
+                                        href={selectedCity.airbnbSearchUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-md transition"
+                                    >
+                                        <span>Cerca tutti su Airbnb (8 ospiti)</span>
+                                        <ExternalLink className="w-4 h-4" />
+                                    </a>
+                                </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -861,9 +872,12 @@ export default function Homepage() {
                                                         alt={stay.name}
                                                         className="w-full h-full object-cover"
                                                     />
-                                                    <div className="absolute top-3 left-3 flex items-center gap-2">
+                                                    <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
                                                         <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-white/95 text-purple-900 shadow">
                                                             {stay.type}
+                                                        </span>
+                                                        <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-600 text-white shadow">
+                                                            {stay.platform}
                                                         </span>
                                                     </div>
                                                     <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900/85 text-amber-300 flex items-center gap-1">
@@ -931,7 +945,7 @@ export default function Homepage() {
                                                     onClick={(e) => e.stopPropagation()}
                                                     className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs font-bold transition"
                                                 >
-                                                    <span>Vedi su Cozycozy (26–29 Mar)</span>
+                                                    <span>Vai su {stay.platform} (26–29 Mar)</span>
                                                     <ExternalLink className="w-3.5 h-3.5" />
                                                 </a>
                                             </div>

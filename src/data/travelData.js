@@ -45,7 +45,8 @@ export const destinations = [
             { name: 'Parco del Retiro & Prado', description: 'Perfetto in primavera tra barche sul lago e Palazzo di Cristallo' },
             { name: 'Mercado de San Miguel & La Latina', description: 'Tapas, jamón ibérico, vermut e atmosfera madrilena autentica' }
         ],
-        cozySearchUrl: 'https://www.cozycozy.com/it/search/Madrid%2C%20Spagna/2027-03-26/2027-03-29/1-8-0',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Madrid%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4',
+        airbnbSearchUrl: 'https://www.airbnb.it/s/Madrid--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=8',
         flights: [
             {
                 id: 'mad-ib-direct',
@@ -116,8 +117,9 @@ export const destinations = [
                 rating: '9.1/10',
                 recommended: true,
                 highlights: ['Posizione imbattibile a 30m da Plaza Mayor', 'Tutto il gruppo di 8 nello stesso duplex', '2 bagni + lavastoviglie + A/C'],
+                platform: 'Airbnb',
                 image: 'https://cdn.cozycozy-img.com/images/f706eb88/16/1c/161cba587687b64a1ddc2e0aba265a873626801569a2a4b366a5a295f1721f76.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Madrid%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.airbnb.it/rooms/1485044514848599979?check_in=2027-03-26&check_out=2027-03-29&adults=8'
             },
             {
                 id: 'mad-bb-fuencarral',
@@ -132,8 +134,9 @@ export const destinations = [
                 rating: '8.8/10',
                 recommended: false,
                 highlights: ['4 bagni privati (uno ogni 2 persone)', 'Reception 24h per deposito bagagli', 'Sulla via pedonale dello shopping Fuencarral'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/45/63/45639ffb529f204b6db2dc27966e9bbedbf9bfe1fb921567e1b3e497607bc5a7.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Madrid%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/es/sidorme-fuencarral.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4'
             },
             {
                 id: 'mad-p2l-granvia',
@@ -148,8 +151,9 @@ export const destinations = [
                 rating: '9.4/10',
                 recommended: false,
                 highlights: ['Terrazza panoramica sulla Gran Vía con idromassaggio', 'Pulizia giornaliera aparthotel inclusa', 'Effetto wow restando sotto budget'],
+                platform: 'Airbnb',
                 image: 'https://cdn.cozycozy-img.com/images/f706eb88/1b/23/1b23f113a570136763ede9e188c2f7a6bdaca0a536c5202482afdfa5986d7130.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Madrid%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.airbnb.it/rooms/1387017790550472380?check_in=2027-03-26&check_out=2027-03-29&adults=8'
             }
         ]
     },
@@ -186,7 +190,8 @@ export const destinations = [
             { name: 'Chiado & Bairro Alto', description: 'Caffè storici di giorno, epicentro della vita notturna la sera' },
             { name: 'Belém & Pastéis', description: 'Torre di Belém, Monastero dos Jerónimos e i celebri pastéis caldi' }
         ],
-        cozySearchUrl: 'https://www.cozycozy.com/it/search/Lisbona%2C%20Portogallo/2027-03-26/2027-03-29/1-8-0',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Lisbona%2C+Portogallo&checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4',
+        airbnbSearchUrl: 'https://www.airbnb.it/s/Lisbona--Portogallo/homes?checkin=2027-03-26&checkout=2027-03-29&adults=8',
         flights: [
             {
                 id: 'lis-tap-direct',
@@ -257,8 +262,9 @@ export const destinations = [
                 rating: '9.0/10',
                 recommended: true,
                 highlights: ['Solo 84€ a testa per 3 notti in pieno centro', 'Tra Rossio, Chiado e Bairro Alto a piedi', '100 m² perfetti per gruppo di 8'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/34/bc/34bc0e6cefd4f1450b2bf9f8bd01a95b53043ae9872eca62bcd3db8f3d01f347.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Lisbona%2C%20Portogallo/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/pt/best-location-view-and-decor-rossio-historic-city-centre.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=1'
             },
             {
                 id: 'lis-gat-rossio',
@@ -273,8 +279,9 @@ export const destinations = [
                 rating: '8.7/10',
                 recommended: false,
                 highlights: ['Posizione centralissima dietro Piazza Rossio', '4 camere con bagno privato e aria condizionata', 'Ottimo rapporto qualità/prezzo'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/cc/d4/ccd48af09d1738dcf64a71a3faf7dba23d2f6ec214bb1bd6a5dd4fd99f1ab3d1.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Lisbona%2C%20Portogallo/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/pt/gat-rossio.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4'
             },
             {
                 id: 'lis-lx-arch',
@@ -289,8 +296,9 @@ export const destinations = [
                 rating: '8.9/10',
                 recommended: false,
                 highlights: ['Direttamente sulla via pedonale più famosa di Lisbona', 'Reception e concierge 24h', 'A 3 minuti dal fiume e dall’Elevador de Santa Justa'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/c4/c8/c4c86b1dea7b8c903df296fe75ae2c0ed632e6a7ac279c1e3067b35b0203b074.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Lisbona%2C%20Portogallo/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/pt/lx-arch.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4'
             }
         ]
     },
@@ -327,7 +335,8 @@ export const destinations = [
             { name: 'Ruzafa', description: 'Il quartiere giovane e bohémien perfetto per cene di gruppo e tapas' },
             { name: 'Playa de la Malvarrosa', description: 'Ampia spiaggia cittadina ideale per paella vista mare a fine marzo' }
         ],
-        cozySearchUrl: 'https://www.cozycozy.com/it/search/Valencia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Valencia%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4',
+        airbnbSearchUrl: 'https://www.airbnb.it/s/Valencia--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=8',
         flights: [
             {
                 id: 'vlc-fr-live',
@@ -380,8 +389,9 @@ export const destinations = [
                 rating: '8.9/10',
                 recommended: true,
                 highlights: ['Attico ristrutturato con grande terrazza privata', 'Nel centro storico a due passi da El Carmen', 'Prezzo imbattibile: 84€ a persona per 3 notti'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/70/5a/705a3bed413716a1262e6cdce1d81eac01d2025026f54b2d467f3d5c240220ae.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Valencia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/es/penthouse-with-terrace-in-the-heart-of-valencia.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=1'
             },
             {
                 id: 'vlc-casual-cine',
@@ -396,8 +406,9 @@ export const destinations = [
                 rating: '8.7/10',
                 recommended: false,
                 highlights: ['A 150 metri dalla piazza principale di Valencia', 'Reception 24 ore su 24 e camere a tema cinema', 'Comodissimo alla metro diretta dall’aeroporto'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/97/05/97056f6bc43b5396fdcb2f9dcfbc6a7189b43ec8b8f7d44859a7988e8ca6feca.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Valencia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/es/casual-valencia.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4'
             },
             {
                 id: 'vlc-cityhall-200',
@@ -412,8 +423,9 @@ export const destinations = [
                 rating: '9.2/10',
                 recommended: false,
                 highlights: ['200 m² enormi con 4 camere separate in pieno centro', '2 bagni + terrazza privata + idromassaggio', 'Perfetto per 8 persone che vogliono massimo spazio'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/8c/6c/8c6ca3e66902fba5a2c5a5cd155f8bfc97bcf4e413a09d8dcb1359eb8e0e1e72.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Valencia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/es/gran-piso-pza-ayuntamiento.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=1'
             }
         ]
     },
@@ -450,7 +462,8 @@ export const destinations = [
             { name: 'Leidseplein & De Pijp', description: 'Quartieri più vivaci tra mercati (Albert Cuyp), locali e vita notturna' },
             { name: 'Piazza Dam & NDSM', description: 'Dal centro storico allo street-art district collegato col traghetto gratuito' }
         ],
-        cozySearchUrl: 'https://www.cozycozy.com/it/search/Amsterdam%2C%20Paesi%20Bassi/2027-03-26/2027-03-29/1-8-0',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Amsterdam%2C+Paesi+Bassi&checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4',
+        airbnbSearchUrl: 'https://www.airbnb.it/s/Amsterdam--Paesi-Bassi/homes?checkin=2027-03-26&checkout=2027-03-29&adults=8',
         flights: [
             {
                 id: 'ams-eju-direct',
@@ -521,8 +534,9 @@ export const destinations = [
                 rating: '8.5/10',
                 recommended: true,
                 highlights: ['Hotel di design famosissimo con lounge bar e ristorante', 'Quartiere giovane attaccato ai canali e Vondelpark', 'Permette di stare ad Amsterdam sotto i 400€ a testa!'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/66/74/66740c3915a9be43fe8564418f410449e113e6354fc4aa2ce7d91e95977766ee.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Amsterdam%2C%20Paesi%20Bassi/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/nl/not.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4'
             },
             {
                 id: 'ams-leidsesquare',
@@ -537,24 +551,26 @@ export const destinations = [
                 rating: '8.4/10',
                 recommended: false,
                 highlights: ['Posizione super centrale a 350m dalla movida di Leidseplein', 'Si gira tutto il centro e i musei a piedi', 'Camere private confortevoli'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/c2/e6/c2e68b55f683389ca5a2133dfcef0114817a624121429d1d6b6f40bcbda11d26.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Amsterdam%2C%20Paesi%20Bassi/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/nl/damsterdam.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4'
             },
             {
                 id: 'ams-4br-apt',
-                name: 'Appartamento 4 Camere Piano Terra + Giardino (Noord / NDSM)',
+                name: 'Amsterdam Farm Lodge • Appartamento 3 Camere (8 ospiti)',
                 type: 'Intero Appartamento',
                 category: 'house',
-                zone: 'Amsterdam Noord / NDSM',
-                distanceFromCenter: '10 min col traghetto gratuito H24 per Amsterdam Centraal',
-                roomsConfig: '75 m² • 4 camere da letto • Cucina attrezzata • Giardino privato (8 ospiti)',
-                priceTotal: 1224,
-                pricePerPerson: 153,
-                rating: '8.8/10',
+                zone: 'Amsterdam Noord / NDSM • Meteorenweg 280',
+                distanceFromCenter: 'Collegato via NDSM / traghetto gratuito per Amsterdam Centraal',
+                roomsConfig: '75 m² • 3 camere da letto + divano letto • Cucina attrezzata • Terrazza & Giardino (8 ospiti)',
+                priceTotal: 1120,
+                pricePerPerson: 140,
+                rating: '8.7/10',
                 recommended: false,
-                highlights: ['Rarissima casa intera con 4 camere sotto i 160€ a testa ad Amsterdam', 'Piano terra (niente scale ripide olandesi!) con giardino', 'Traghetto gratuito H24 per la Stazione Centrale'],
-                image: 'https://cdn.cozycozy-img.com/images/a31b239f/a8/50/a8500ac2185aca8ecd1f8235296fe5deb570d0bb6db65780d78fa52a51b7233b.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Amsterdam%2C%20Paesi%20Bassi/2027-03-26/2027-03-29/1-8-0'
+                highlights: ['Intero appartamento da 8 posti letto prenotabile su Booking.com', 'Piano terra con ingresso privato, giardino e BBQ', 'Traghetto gratuito da NDSM alla Stazione Centrale'],
+                platform: 'Booking.com',
+                image: 'https://cdn.cozycozy-img.com/images/ccabafe4/d0/54/d0541ad25804ef56d9c34693d7d175cfb3ee14d12f86d3271d83102e3a8169fe.jpg?width=720&quality=90',
+                link: 'https://www.booking.com/hotel/nl/amsterdam-farm-lodge.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=1'
             }
         ]
     },
@@ -591,7 +607,8 @@ export const destinations = [
             { name: 'Las Setas & Alameda de Hércules', description: 'Vista panoramica al tramonto e epicentro giovane per tapas e drink' },
             { name: 'Triana & Guadalquivir', description: 'Il quartiere storico del flamenco e delle ceramiche oltre il ponte' }
         ],
-        cozySearchUrl: 'https://www.cozycozy.com/it/search/Siviglia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Siviglia%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4',
+        airbnbSearchUrl: 'https://www.airbnb.it/s/Siviglia--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=8',
         flights: [
             {
                 id: 'svq-vy-1stop',
@@ -644,8 +661,9 @@ export const destinations = [
                 rating: '8.9/10',
                 recommended: true,
                 highlights: ['130 m² spaziosi fuori dal blocco stradale delle processioni ma a piedi da tutto', '2 bagni e aria condizionata', 'Miglior prezzo per Semana Santa (120€ a testa)'],
+                platform: 'Veoapartment (Sito Ufficiale)',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/9c/66/9c66ed240ef3b0c658b6276004422a61b11a49ef623a98f4ecc138b5abba9836.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Siviglia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.veoapartment.com/apartment-seville-0021-torneo.html'
             },
             {
                 id: 'svq-abades-santacruz',
@@ -660,8 +678,9 @@ export const destinations = [
                 rating: '9.1/10',
                 recommended: false,
                 highlights: ['Nel quartiere più bello di Siviglia a 350m dalla Cattedrale', '100 m² in tipico stile sivigliano', 'Zero mezzi necessari: tutto sotto casa'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/05/49/054932cf097b38ac09293f1fe085479b5d87a798e82a2668dfcaf9ad88b3451a.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Siviglia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/es/abades-cathedral-oasis.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=1'
             },
             {
                 id: 'svq-hotel-palace',
@@ -676,8 +695,9 @@ export const destinations = [
                 rating: '8.6/10',
                 recommended: false,
                 highlights: ['Terrazza panoramica sul tetto con vista sul centro storico', 'Posizione centrale imbattibile su Plaza de la Encarnación', '4 camere private con reception 24h'],
+                platform: 'Booking.com',
                 image: 'https://cdn.cozycozy-img.com/images/ccabafe4/6b/0a/6b0add2d3be10ccdaa08869d23ac07debcd69292aecf9309fbe02e899d1d1095.jpg?width=720&quality=90',
-                link: 'https://www.cozycozy.com/it/search/Siviglia%2C%20Spagna/2027-03-26/2027-03-29/1-8-0'
+                link: 'https://www.booking.com/hotel/es/sevilla-palace.it.html?checkin=2027-03-26&checkout=2027-03-29&group_adults=8&no_rooms=4'
             }
         ]
     }
