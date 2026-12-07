@@ -24,6 +24,7 @@ export const destinations = [
         valueScore: 9.7,
         proximityScore: '10/10 • Sol / Plaza Mayor / Gran Vía',
         weatherMarch: '17°C / 7°C • Soleggiato e primaverile',
+        transferEstimatePerPerson: 10,
         heroImage: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1400&q=80',
         images: [
             'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1200&q=80',
@@ -35,7 +36,7 @@ export const destinations = [
         whyChoose:
             'Totale da 294€ (zainetto) o 328€ (con trolley!) in pieno centro storico, doppio collegamento diretto da Napoli (Iberia Express e Ryanair) e movida spettacolare.',
         airportTransfer:
-            'Metro Linea 8 o Cercanías C1/C10 in 25 min (~3–5€ a testa), oppure 2 Taxi/Uber a tariffa fissa centro (33€ × 2 = 11€ a persona, 3 per auto).',
+            'Metro Linea 8 o Cercanías C1/C10 in 25 min (~5€ a testa, ~10€ A/R), oppure 2 Taxi/Uber a tariffa fissa centro (33€ × 2 = 11€ a testa a tratta).',
         nightlife: {
             rating: 'Leggendaria',
             description: 'Tapas a La Latina, locali indie a Malasaña, cocktail bar a Chueca e Huertas, grandi club come Kapital (7 piani).'
@@ -45,6 +46,56 @@ export const destinations = [
             { name: 'Gran Vía & Malasaña', description: 'Shopping, rooftop panoramici e quartieri più giovani della capitale' },
             { name: 'Parco del Retiro & Prado', description: 'Perfetto in primavera tra barche sul lago e Palazzo di Cristallo' },
             { name: 'Mercado de San Miguel & La Latina', description: 'Tapas, jamón ibérico, vermut e atmosfera madrilena autentica' }
+        ],
+        attractions: [
+            {
+                name: 'Palazzo Reale di Madrid',
+                category: 'Icona Imperdibile',
+                ticket: '14€ (Gratis lun–gio 17:00–19:00)',
+                duration: '1h 30m • 10 min a piedi da Sol',
+                description: 'Il più grande palazzo reale funzionante d’Europa occidentale, con oltre 3.000 stanze sfarzose, l’Armeria Reale e i Giardini di Sabatini.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg/960px-Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg'
+            },
+            {
+                name: 'Museo del Prado (& Reina Sofía)',
+                category: 'Arte & Cultura',
+                ticket: '15€ (Gratis tutti i giorni ultime 2h!)',
+                duration: '2h • Paseo del Prado',
+                description: 'Uno dei musei d’arte più celebri al mondo con Velázquez, Goya e Bosch; a 10 minuti c’è anche il Reina Sofía col celebre Guernica di Picasso.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg/960px-Museo_del_Prado_2016_%2825185969599%29.jpg'
+            },
+            {
+                name: 'Parco del Retiro & Palazzo di Cristallo',
+                category: 'Parco UNESCO',
+                ticket: 'Gratis (barche sul lago ~8€ a barca)',
+                duration: '2h • 15 min da Sol',
+                description: 'Il polmone verde di Madrid: perfetto in 6 amici per noleggiare le barchette a remi sul lago artificiale e visitare lo scenografico Palacio de Cristal.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/MADRID_051116_MXALX_041.jpg/960px-MADRID_051116_MXALX_041.jpg'
+            },
+            {
+                name: 'Plaza Mayor & Mercado de San Miguel',
+                category: 'Cuore Storico',
+                ticket: 'Gratis',
+                duration: '1h 30m • Sotto casa',
+                description: 'La monumentale piazza porticata del Seicento dove gustare il bocadillo de calamares, a due passi dallo storico mercato gastronomico in ferro e vetro.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Madrid_Plaza_Mayor_%2848733706273%29.jpg/960px-Madrid_Plaza_Mayor_%2848733706273%29.jpg'
+            },
+            {
+                name: 'Gran Vía & Rooftop Círculo de Bellas Artes',
+                category: 'Skyline & Shopping',
+                ticket: 'Passeggiata gratis (Rooftop ~5,50€)',
+                duration: '1h 30m • Pieno Centro',
+                description: 'La "Broadway madrilena" con l’iconico Edificio Metrópolis, negozi, teatri e le terrazze panoramiche più spettacolari sulla città.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/MADRID_100206_UDCI_019.jpg/960px-MADRID_100206_UDCI_019.jpg'
+            },
+            {
+                name: 'Tempio di Debod',
+                category: 'Tramonto Top',
+                ticket: 'Gratis',
+                duration: '1h • Vicino a Plaza de España',
+                description: 'Autentico tempio dell’Antico Egitto del II secolo a.C. donato alla Spagna e ricostruito su una collina panoramica: il miglior tramonto di Madrid.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg/960px-2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg'
+            }
         ],
         bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Madrid%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Madrid--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
@@ -169,6 +220,7 @@ export const destinations = [
         valueScore: 9.6,
         proximityScore: '9.8/10 • A 150m da Piazza Rossio / Restauradores',
         weatherMarch: '19°C / 11°C • Mite e luminosa sull’oceano',
+        transferEstimatePerPerson: 8,
         heroImage: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1400&q=80',
         images: [
             'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80',
@@ -180,7 +232,7 @@ export const destinations = [
         whyChoose:
             'Prezzo totale imbattibile (291€ zainetto / 321€ trolley col volo diretto TAP!), centro storico meraviglioso tra Rossio, Chiado e Alfama e costo della vita bassissimo.',
         airportTransfer:
-            'Aeroporto a soli 7 km dal centro: 1 Uber XL / Bolt XL da 6 posti o 2 Bolt standard vi portano a Rossio in 18 minuti con ~3–4€ a persona!',
+            'Aeroporto a soli 7 km dal centro: 1 Uber XL / Bolt XL da 6 posti o 2 Bolt standard vi portano a Rossio in 18 minuti con ~4€ a testa a tratta (~8€ A/R)!',
         nightlife: {
             rating: 'Molto vivace',
             description: 'Bairro Alto pieno di locali con musica e drink all’aperto, Pink Street a Cais do Sodré e club sul fiume Tago.'
@@ -190,6 +242,56 @@ export const destinations = [
             { name: 'Alfama & Tram 28', description: 'Vicoli storici, Fado, Castello di São Jorge e terrazze panoramiche' },
             { name: 'Chiado & Bairro Alto', description: 'Caffè storici di giorno, epicentro della vita notturna la sera' },
             { name: 'Belém & Pastéis', description: 'Torre di Belém, Monastero dos Jerónimos e i celebri pastéis caldi' }
+        ],
+        attractions: [
+            {
+                name: 'Torre di Belém',
+                category: 'Icona UNESCO',
+                ticket: '~12€ (esterno e giardini gratis)',
+                duration: '1h • Quartiere Belém',
+                description: 'La fortezza manuelina del XVI secolo costruita direttamente sulle acque del fiume Tago, simbolo dell’epoca delle grandi esplorazioni portoghesi.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Torre_Bel%C3%A9m_April_2009-4a.jpg/960px-Torre_Bel%C3%A9m_April_2009-4a.jpg'
+            },
+            {
+                name: 'Monastero dos Jerónimos & Pastéis de Belém',
+                category: 'Capolavoro UNESCO',
+                ticket: '~12€ (Chiesa gratuita!)',
+                duration: '1h 30m • Belém',
+                description: 'Chiostro gotico-manuelino mozzafiato dove riposa Vasco da Gama; proprio accanto c’è l’Antiga Confeitaria per i Pastéis de Belém originali sfornati caldi.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg/960px-1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg'
+            },
+            {
+                name: 'Castello di São Jorge',
+                category: 'Panorama Top',
+                ticket: '~15€',
+                duration: '1h 30m • 15 min a piedi da Rossio',
+                description: 'Domina Lisbona dall’alto della collina più antica: camminamenti sulle mura medievali, pavoni nei cortili e vista a 360° sui tetti rossi e sul Ponte 25 de Abril.',
+                image: 'https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                name: 'Praça do Comércio & Arco da Rua Augusta',
+                category: 'Cuore Monumentale',
+                ticket: 'Piazza gratis (Arco panoramico ~3,50€)',
+                duration: '1h • 8 min a piedi',
+                description: 'Una delle piazze più scenografiche d’Europa, aperta direttamente sull’estuario del Tago con i suoi portici gialli e l’arco trionfale.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Aerial_view_of_Pra%C3%A7a_do_Com%C3%A9rcio_and_Baixa_Pombalina_%28cropped_and_retouched%29.jpg/960px-Aerial_view_of_Pra%C3%A7a_do_Com%C3%A9rcio_and_Baixa_Pombalina_%28cropped_and_retouched%29.jpg'
+            },
+            {
+                name: 'Alfama, Miradouro Santa Luzia & Tram 28',
+                category: 'Quartiere Storico',
+                ticket: 'Gratis (Tram 28 ~3,10€)',
+                duration: '2h • Centro Storico',
+                description: 'Dedalo di vicoli arabi, azulejos colorati, terrazze panoramiche sul fiume, taverne di Fado e lo storico tram giallo che si arrampica tra le salite.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Lisbon_alfalma.jpg/960px-Lisbon_alfalma.jpg'
+            },
+            {
+                name: 'Elevador de Santa Justa & Convento do Carmo',
+                category: 'Icona Storica',
+                ticket: 'Belvedere superiore accessibile gratis dal Carmo!',
+                duration: '1h • 4 min da Rossio',
+                description: 'Ascensore neogotico in ferro battuto del 1902 che collega la Baixa alle suggestive navate a cielo aperto del Convento do Carmo.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg/960px-Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg'
+            }
         ],
         bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Lisbona%2C+Portogallo&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Lisbona--Portogallo/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
@@ -314,6 +416,7 @@ export const destinations = [
         valueScore: 9.4,
         proximityScore: '9.8/10 • El Carmen / Plaza del Ayuntamiento',
         weatherMarch: '20°C / 10°C • Clima mediterraneo top',
+        transferEstimatePerPerson: 10,
         heroImage: 'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=1400&q=80',
         images: [
             'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=1200&q=80',
@@ -325,7 +428,7 @@ export const destinations = [
         whyChoose:
             'Gli orari dei voli diretti più comodi di tutti (zero levatacce), 20°C a fine marzo, paella sul mare alla Malvarrosa e centro storico vivacissimo.',
         airportTransfer:
-            'Metro Linee 3 o 5 diretta dall’aeroporto a Xàtiva / Colón in 20 minuti (~4,80€), oppure 2 taxi (~22€ × 2 = ~7€ a persona).',
+            'Metro Linee 3 o 5 diretta dall’aeroporto a Xàtiva / Colón in 20 minuti (~4,80€ a tratta, ~10€ A/R), oppure 2 taxi (~22€ × 2 = ~7€ a persona).',
         nightlife: {
             rating: 'Molto buona',
             description: 'Cocktail bar e piazzette storiche a El Carmen, locali trendy a Ruzafa e club spettacolari come Umbracle / Mya alla Città delle Arti.'
@@ -335,6 +438,56 @@ export const destinations = [
             { name: 'Ciudad de las Artes y las Ciencias', description: 'Il complesso futuristico di Calatrava raggiungibile in bici nei Giardini del Turia' },
             { name: 'Ruzafa', description: 'Il quartiere giovane e bohémien perfetto per cene di gruppo e tapas' },
             { name: 'Playa de la Malvarrosa', description: 'Ampia spiaggia cittadina ideale per paella vista mare a fine marzo' }
+        ],
+        attractions: [
+            {
+                name: 'Città delle Arti e delle Scienze & Oceanogràfic',
+                category: 'Icona Futuristica',
+                ticket: 'Passeggiata esterna gratis (Oceanogràfic ~36€)',
+                duration: '2h 30m • Fine Giardini del Turia',
+                description: 'L’iconico complesso avveniristico bianco sull’acqua firmato da Santiago Calatrava, con l’acquario più grande d’Europa e il club serale L’Umbracle.',
+                image: 'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                name: 'Lonja de la Seda (Borsa della Seta)',
+                category: 'Patrimonio UNESCO',
+                ticket: '2€ (Gratis la domenica!)',
+                duration: '45m • 4 min dagli alloggi',
+                description: 'Capolavoro del gotico civile europeo del XV secolo con la spettacolare Sala delle Colonne elicoidali che sembrano palme di pietra.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Llonja.jpg/960px-Llonja.jpg'
+            },
+            {
+                name: 'Cattedrale di Valencia & Torre del Miguelete',
+                category: 'Cuore Storico',
+                ticket: 'Cattedrale ~9€ • Salita torre Miguelete 2,50€',
+                duration: '1h 15m • Plaza de la Reina',
+                description: 'Custodisce quello che la tradizione venera come il Santo Graal; salendo i 207 gradini del Miguelete si ammira tutta Valencia dall’alto.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Valencia_cathedral_2022_-_north_fa%C3%A7ade_dawn.jpg/960px-Valencia_cathedral_2022_-_north_fa%C3%A7ade_dawn.jpg'
+            },
+            {
+                name: 'Mercado Central di Valencia',
+                category: 'Gastronomia & Liberty',
+                ticket: 'Gratis',
+                duration: '1h • 4 min dagli alloggi',
+                description: 'Uno dei mercati coperti modernisti più grandi e belli d’Europa (oltre 1.200 banchi): tappa fissa per jamón, horchata con fartons e street food.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mercat_fa%C3%A7ana5.jpg/960px-Mercat_fa%C3%A7ana5.jpg'
+            },
+            {
+                name: 'Giardini del Turia (in bicicletta)',
+                category: 'Parco Urbano Top',
+                ticket: 'Gratis (noleggio bici ~10€/giorno)',
+                duration: '2h • Attraversa tutta la città',
+                description: '9 km di parco rigoglioso ricavato nell’antico letto del fiume Turia: bellissimo da percorrere in bici di gruppo dal centro storico fino al mare.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jard%C3%AD_del_T%C3%BAria_de_Val%C3%A8ncia%2C_riuet.JPG/960px-Jard%C3%AD_del_T%C3%BAria_de_Val%C3%A8ncia%2C_riuet.JPG'
+            },
+            {
+                name: 'Playa de la Malvarrosa & El Cabanyal',
+                category: 'Mare & Paella',
+                ticket: 'Gratis',
+                duration: '2h 30m • 20 min dal centro',
+                description: 'L’ampia spiaggia dorata di Valencia con il pittoresco quartiere di pescatori del Cabanyal e i ristoranti storici dove è nata la vera Paella Valenciana.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Playa_de_la_Malvarrosa_%28Valencia%29_01.jpg/960px-Playa_de_la_Malvarrosa_%28Valencia%29_01.jpg'
+            }
         ],
         bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Valencia%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Valencia--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
@@ -441,6 +594,7 @@ export const destinations = [
         valueScore: 9.0,
         proximityScore: '9.0/10 • Oud-West Canali / Leidseplein',
         weatherMarch: '12°C / 4°C • Inizio stagione tulipani',
+        transferEstimatePerPerson: 12,
         heroImage: 'https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=1400&q=80',
         images: [
             'https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=1200&q=80',
@@ -452,7 +606,7 @@ export const destinations = [
         whyChoose:
             '3 compagnie dirette da Napoli (easyJet, Transavia e KLM con trolley incluso!), e per chi vuole spendere ancora meno c’è l’intero trilocale Amsterdam Farm Lodge (306€ zainetto / 353€ col trolley!).',
         airportTransfer:
-            'Treno diretto NS da Schiphol ad Amsterdam Centraal ogni 10 minuti (17 min, ~5,90€ a testa) o bus 397 Express diretto a Leidseplein.',
+            'Treno diretto NS da Schiphol ad Amsterdam Centraal ogni 10 minuti (17 min, ~5,90€ a tratta = ~12€ A/R) o bus 397 Express diretto a Leidseplein.',
         nightlife: {
             rating: 'Eccellente',
             description: 'Club e live music attorno a Leidseplein e Rembrandtplein, brown café nel Jordaan e birrifici artigianali.'
@@ -462,6 +616,56 @@ export const destinations = [
             { name: 'Museumplein & Vondelpark', description: 'Museo Van Gogh, Rijksmuseum e il grande parco cittadino a due passi' },
             { name: 'Leidseplein & De Pijp', description: 'Quartieri più vivaci tra mercati (Albert Cuyp), locali e vita notturna' },
             { name: 'Piazza Dam & NDSM', description: 'Dal centro storico allo street-art district collegato col traghetto gratuito' }
+        ],
+        attractions: [
+            {
+                name: 'Cerchia dei Canali UNESCO & Jordaan',
+                category: 'Icona Imperdibile',
+                ticket: 'Passeggiata gratis (crociera canali ~16€)',
+                duration: '2h 30m • Centro Storico',
+                description: 'I canali concentrici del Secolo d’Oro olandese, i ponti illuminati la sera, le Nove Strade (De 9 Straatjes) e i caffè storici del Jordaan.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Eerste_Leliedwarsstraat.jpg/960px-Eerste_Leliedwarsstraat.jpg'
+            },
+            {
+                name: 'Museo Van Gogh (Museumplein)',
+                category: 'Museo Top Mondiale',
+                ticket: '22€ (Prenotazione online obbligatoria!)',
+                duration: '2h • Museumplein',
+                description: 'La più grande collezione al mondo di opere di Vincent van Gogh: I Girasoli, La Camera di Vincent ad Arles, Mandorlo in fiore e Gli Autoritratti.',
+                image: 'https://images.unsplash.com/photo-1576924542622-772281b13aa8?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                name: 'Rijksmuseum',
+                category: 'Arte & Storia',
+                ticket: '22,50€',
+                duration: '2h • Museumplein',
+                description: 'Il museo nazionale dei Paesi Bassi in uno spettacolare edificio neogotico, casa della Ronda di Notte di Rembrandt e della Lattaia di Vermeer.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg/960px-South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg'
+            },
+            {
+                name: 'Casa di Anna Frank',
+                category: 'Luogo Simbolo',
+                ticket: '16€ (Biglietti online 6 settimane prima!)',
+                duration: '1h 15m • Prinsengracht',
+                description: 'L’autentico alloggio segreto sul canale Prinsengracht dove Anna Frank scrisse il suo diario: una delle visite più toccanti d’Europa.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Amsterdam_%28NL%29%2C_Anne-Frank-Huis_--_2015_--_7185.jpg/960px-Amsterdam_%28NL%29%2C_Anne-Frank-Huis_--_2015_--_7185.jpg'
+            },
+            {
+                name: 'Piazza Dam & Palazzo Reale',
+                category: 'Cuore Cittadino',
+                ticket: 'Piazza gratis (Palazzo Reale ~12,50€)',
+                duration: '1h • Centrum',
+                description: 'Il centro nevralgico dove è nata Amsterdam nel XIII secolo, circondato dal maestoso Koninklijk Paleis, la Nieuwe Kerk e il Monumento Nazionale.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Dam_Square_2026.jpg/960px-Dam_Square_2026.jpg'
+            },
+            {
+                name: 'Vondelpark & Quartiere De Pijp (Albert Cuyp)',
+                category: 'Relax & Street Food',
+                ticket: 'Gratis',
+                duration: '2h • Accanto a Leidseplein',
+                description: 'Il parco più amato di Amsterdam e il vicino mercato Albert Cuyp a De Pijp, dove assaggiare stroopwafel caldi appena fatti e birre artigianali.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg/960px-Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg'
+            }
         ],
         bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Amsterdam%2C+Paesi+Bassi&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Amsterdam--Paesi-Bassi/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
@@ -586,6 +790,7 @@ export const destinations = [
         valueScore: 8.4,
         proximityScore: '9.7/10 • Casco Antiguo / Las Setas / Santa Cruz',
         weatherMarch: '23°C / 11°C • Caldo primaverile andaluso',
+        transferEstimatePerPerson: 10,
         heroImage: 'https://images.unsplash.com/photo-1559564484-e48b3e040ff4?auto=format&fit=crop&w=1400&q=80',
         images: [
             'https://images.unsplash.com/photo-1559564484-e48b3e040ff4?auto=format&fit=crop&w=1200&q=80',
@@ -597,7 +802,7 @@ export const destinations = [
         whyChoose:
             '23°C a fine marzo, processioni storiche della Semana Santa, tapas ad Alameda e Triana — in 6 riuscite ad alloggiare nel cuore del centro storico senza sforare.',
         airportTransfer:
-            'Bus speciale EA diretto in centro in 30 min (5€ a testa) o 2 taxi a tariffa fissa (~30€ × 2 = 10€ a persona).',
+            'Bus speciale EA diretto in centro in 30 min (5€ a tratta = 10€ A/R) o 2 taxi a tariffa fissa (~30€ × 2 = 10€ a persona a tratta).',
         nightlife: {
             rating: 'Molto vivace',
             description: 'Tapas e locali bohémien ad Alameda de Hércules, bar sul fiume a Calle Betis (Triana) e atmosfera in strada tutta la notte.'
@@ -607,6 +812,56 @@ export const destinations = [
             { name: 'Plaza de España & Parque María Luisa', description: 'Una delle piazze più scenografiche d’Europa' },
             { name: 'Las Setas & Alameda de Hércules', description: 'Vista panoramica al tramonto e epicentro giovane per tapas e drink' },
             { name: 'Triana & Guadalquivir', description: 'Il quartiere storico del flamenco e delle ceramiche oltre il ponte' }
+        ],
+        attractions: [
+            {
+                name: 'Plaza de España & Parque de María Luisa',
+                category: 'Icona Assoluta',
+                ticket: 'Gratis!',
+                duration: '2h • 15 min dal centro',
+                description: 'Una delle piazze più spettacolari del mondo: un immenso emiciclo con ponti in ceramica dipinta (azulejos), canale navigabile e portici monumentali.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg/960px-Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg'
+            },
+            {
+                name: 'Real Alcázar di Siviglia',
+                category: 'Capolavoro UNESCO',
+                ticket: '~15€ (Prenotare online in anticipo!)',
+                duration: '2h • Barrio Santa Cruz',
+                description: 'Palazzo reale mudéjar da Mille e una Notte (location di Dorne in Game of Thrones), tra patii arabeggianti, stucchi dorati e giardini di aranci.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Sevilla-2-2_%2848040287512%29-edit.jpg/960px-Sevilla-2-2_%2848040287512%29-edit.jpg'
+            },
+            {
+                name: 'Cattedrale di Siviglia & Torre della Giralda',
+                category: 'Patrimonio UNESCO',
+                ticket: '~13€ (include salita alla Giralda)',
+                duration: '1h 30m • Pieno Centro',
+                description: 'La più grande cattedrale gotica del mondo (con la tomba di Cristoforo Colombo), affiancata dall’antico minareto arabo della Giralda con rampe panoramiche.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Sevilla_Cathedral_-_Southeast.jpg/960px-Sevilla_Cathedral_-_Southeast.jpg'
+            },
+            {
+                name: 'Setas de Sevilla (Metropol Parasol)',
+                category: 'Tramonto Panoramico',
+                ticket: 'Passeggiata sotto gratis (Passerella panoramica ~15€)',
+                duration: '1h • Plaza de la Encarnación',
+                description: 'La più grande struttura in legno del mondo: salendo sulle passerelle sinuose sul tetto al tramonto si domina tutto il Casco Antiguo.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Metropolparasolnov2011001.jpg/960px-Metropolparasolnov2011001.jpg'
+            },
+            {
+                name: 'Torre del Oro & Lungofiume Guadalquivir',
+                category: 'Storia & Passeggiata',
+                ticket: 'Esterno gratis (Torre ~3€)',
+                duration: '1h • Paseo de Cristóbal Colón',
+                description: 'Storica torre di guardia almohade del XIII secolo sulle rive del Guadalquivir, perfetta per una passeggiata al sole verso l’Arena della Maestranza.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Torre_del_Oro_flag_Seville_Spain.jpg/960px-Torre_del_Oro_flag_Seville_Spain.jpg'
+            },
+            {
+                name: 'Quartiere di Triana & Calle Betis',
+                category: 'Flamenco & Tapas',
+                ticket: 'Gratis',
+                duration: '2h • Oltre il Ponte Isabel II',
+                description: 'La culla storica del flamenco e dei maestri ceramisti: la sera Calle Betis sul fiume si accende di tapas bar con vista magica sulla città illuminata.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sevilla-3-12_%2848040411218%29.jpg/960px-Sevilla-3-12_%2848040411218%29.jpg'
+            }
         ],
         bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Siviglia%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Siviglia--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
