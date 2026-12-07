@@ -1,590 +1,1044 @@
 import {
+    AlertTriangle,
+    Award,
+    Backpack,
+    Building2,
     Calendar,
-    Car,
+    CheckCircle2,
     ChevronLeft,
-    Clock,
-    Euro,
+    Compass,
+    ExternalLink,
+    Home,
+    Luggage,
     MapPin,
     Moon,
-    Navigation,
     Plane,
-    Search,
+    Sparkles,
     Star,
     Sun,
+    Train,
     Users,
-    Waves,
     X
 } from 'lucide-react';
 import { useState } from 'react';
 import travelData from '../data/travelData';
 
-export default function TravelHomepage() {
-    const [selectedCountry, setSelectedCountry] = useState(null);
-    const [selectedCity, setSelectedCity] = useState(null);
-    const [sortBy, setSortBy] = useState('price');
-    // eslint-disable-next-line no-unused-vars
-    const [dateRange, setDateRange] = useState('Ultimo aggiornamento dati: 9 Gennaio 2026');
+export default function Homepage() {
+    // 'backpack' = Solo zainetto | 'trolley' = Zainetto + Trolley 10 kg
+    const [baggageMode, setBaggageMode] = useState('backpack');
+    const [stayFilter, setStayFilter] = useState('all'); // 'all' | 'house' | 'hotel'
+    const [onlyDirectFlights, setOnlyDirectFlights] = useState(false);
+    const [sortBy, setSortBy] = useState('rank'); // 'rank' | 'price'
+    const [selectedCityId, setSelectedCityId] = useState(null);
+    const [customFlightByCity, setCustomFlightByCity] = useState({});
+    const [customStayByCity, setCustomStayByCity] = useState({});
     const [selectedImage, setSelectedImage] = useState(null);
 
-    const getMinPrice = (flights) => {
-        const validPrices = flights.filter(f => f.price !== null).map(f => f.price);
-        return validPrices.length > 0 ? Math.min(...validPrices) : null;
+    const { meta, destinations } = travelData;
+
+    const getFlightPrice = (flight) =>
+        baggageMode === 'trolley' ? flight.priceTrolley : flight.priceBackpack;
+
+    const getFilteredFlights = (city) => {
+        const list = onlyDirectFlights ? city.flights.filter((f) => f.direct) : city.flights;
+        return list.length > 0 ? list : city.flights;
     };
 
-    const hasValidFlights = (flights) => {
-        return flights.some(f => f.price !== null);
+    const getFilteredStays = (city) => {
+        if (stayFilter === 'all') return city.accommodations;
+        const list = city.accommodations.filter((a) => a.category === stayFilter);
+        return list.length > 0 ? list : city.accommodations;
     };
 
-    const getCountryCitiesWithFlights = (country) => {
-        return country.cities.filter(city => hasValidFlights(city.flights));
+    const getBestComboForCity = (city) => {
+        const flights = getFilteredFlights(city);
+        const stays = getFilteredStays(city);
+
+        const cheapestFlight = [...flights].sort((a, b) => getFlightPrice(a) - getFlightPrice(b))[0];
+        const recommendedFlight =
+            flights.find((f) => f.recommended) || cheapestFlight;
+
+        const cheapestStay = [...stays].sort((a, b) => a.pricePerPerson - b.pricePerPerson)[0];
+        const recommendedStay =
+            stays.find((s) => s.recommended) || cheapestStay;
+
+        const minTotalPerPerson = getFlightPrice(cheapestFlight) + cheapestStay.pricePerPerson;
+        const recTotalPerPerson = getFlightPrice(recommendedFlight) + recommendedStay.pricePerPerson;
+
+        return {
+            cheapestFlight,
+            cheapestStay,
+            recommendedFlight,
+            recommendedStay,
+            minTotalPerPerson,
+            recTotalPerPerson
+        };
     };
+
+    const sortedDestinations = [...destinations].sort((a, b) => {
+        if (sortBy === 'price') {
+            return getBestComboForCity(a).minTotalPerPerson - getBestComboForCity(b).minTotalPerPerson;
+        }
+        return a.rank - b.rank;
+    });
+
+    const selectedCity = destinations.find((d) => d.id === selectedCityId) || null;
+
+    const getActiveCitySelection = (city) => {
+        const combo = getBestComboForCity(city);
+        const flight =
+            city.flights.find((f) => f.id === customFlightByCity[city.id]) || combo.recommendedFlight;
+        const stay =
+            city.accommodations.find((s) => s.id === customStayByCity[city.id]) || combo.recommendedStay;
+        const flightPrice = getFlightPrice(flight);
+        const totalPerPerson = flightPrice + stay.pricePerPerson;
+        const totalGroup = totalPerPerson * meta.guests;
+        const diffFromBudget = meta.budgetPerPerson - totalPerPerson;
+
+        return {
+            flight,
+            stay,
+            flightPrice,
+            totalPerPerson,
+            totalGroup,
+            diffFromBudget,
+            withinBudget: totalPerPerson <= meta.budgetPerPerson
+        };
+    };
+
+    const renderBaggageToggle = () => (
+        <div className="inline-flex items-center p-1.5 bg-slate-900/80 backdrop-blur-md rounded-2xl border border-white/15 shadow-xl">
+            <button
+                type="button"
+                onClick={() => setBaggageMode('backpack')}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+                    baggageMode === 'backpack'
+                        ? 'bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-md'
+                        : 'text-slate-200 hover:text-white'
+                }`}
+            >
+                <Backpack className="w-4 h-4" />
+                <span>Solo Zainetto</span>
+            </button>
+            <button
+                type="button"
+                onClick={() => setBaggageMode('trolley')}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+                    baggageMode === 'trolley'
+                        ? 'bg-linear-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md'
+                        : 'text-slate-200 hover:text-white'
+                }`}
+            >
+                <Luggage className="w-4 h-4" />
+                <span>Zainetto + Trolley 10kg</span>
+            </button>
+        </div>
+    );
 
     return (
-        <div className="min-h-screen bg-linear-to-br from-slate-50 to-blue-50">
-            {/* Premium Header */}
-            <header className="relative bg-linear-to-r from-blue-900 via-indigo-900 to-purple-900 text-white shadow-2xl">
-                <div className="absolute inset-0 bg-black/20"></div>
-                <div className="relative max-w-7xl mx-auto px-6 py-8">
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-sm">
-                                <Plane className="w-8 h-8 text-blue-300" />
-                            </div>
-                            <div>
-                                <h1 className="text-3xl md:text-4xl font-bold tracking-tight">SkyWanderer</h1>
-                                <p className="text-blue-200 mt-1">Discover Your Summer Escape</p>
+        <div className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50/50 to-indigo-50 text-slate-900">
+            {/* Sticky Header con Toggle Bagaglio sempre accessibile */}
+            <header className="sticky top-0 z-40 bg-linear-to-r from-slate-950 via-indigo-950 to-blue-950 text-white shadow-xl border-b border-white/10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                        <div className="flex items-center justify-between gap-3">
+                            <div
+                                onClick={() => setSelectedCityId(null)}
+                                className="flex items-center gap-3 cursor-pointer group"
+                            >
+                                <div className="p-2.5 bg-white/10 rounded-xl group-hover:bg-white/20 transition">
+                                    <Plane className="w-6 h-6 text-cyan-300" />
+                                </div>
+                                <div>
+                                    <div className="flex items-center gap-2">
+                                        <h1 className="text-lg sm:text-xl font-extrabold tracking-tight">
+                                            Viaggio Marzo 2027
+                                        </h1>
+                                        <span className="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full">
+                                            Max {meta.budgetPerPerson}€ / persona
+                                        </span>
+                                    </div>
+                                    <p className="text-xs sm:text-sm text-blue-200">
+                                        {meta.period} • Da {meta.departureAirport} • {meta.guests} Persone
+                                    </p>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-4">
-                            <div className="hidden md:flex items-center gap-4">
-                                <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full backdrop-blur-sm">
-                                    <Calendar className="w-4 h-4" />
-                                    <span>{dateRange}</span>
-                                </div>
-                                <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full backdrop-blur-sm">
-                                    <Users className="w-4 h-4" />
-                                    <span>2 Adults</span>
-                                </div>
+                        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+                            <div className="text-xs text-blue-200 hidden xl:block">
+                                Bagaglio selezionato:
                             </div>
-                            <button className="px-6 py-3 bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
-                                Search Flights
-                                <Search className="inline ml-2 w-4 h-4" />
-                            </button>
+                            {renderBaggageToggle()}
                         </div>
                     </div>
                 </div>
             </header>
 
-            {/* Hero Banner */}
-            {!selectedCountry && (
-                <div className="relative overflow-hidden bg-linear-to-br from-blue-600/10 to-purple-600/10">
-                    <div className="max-w-7xl mx-auto px-6 py-12">
-                        <div className="text-center max-w-3xl mx-auto">
-                            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                                Find Your Perfect <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">Mediterranean</span> Getaway
-                            </h2>
-                            <p className="text-xl text-gray-600 mb-10">
-                                Explore the most beautiful destinations along the Mediterranean coast.
-                                From Greek islands to Spanish beaches, find your dream vacation.
-                            </p>
+            {/* VISTA PRINCIPALE: CONFRONTO 5 METE */}
+            {!selectedCity && (
+                <>
+                    {/* Hero Section */}
+                    <section className="relative overflow-hidden bg-linear-to-b from-indigo-950 via-blue-900 to-slate-900 text-white">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+                            <div className="max-w-4xl">
+                                <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm text-cyan-200 mb-4">
+                                    <Sparkles className="w-4 h-4 text-amber-300" />
+                                    <span>Preventivi completi Volo + Alloggio Cozycozy (Zero Ostelli)</span>
+                                </div>
+                                <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
+                                    5 Mete a Confronto per il Gruppo da{' '}
+                                    <span className="text-transparent bg-clip-text bg-linear-to-r from-cyan-300 to-amber-300">
+                                        8 Persone
+                                    </span>
+                                </h2>
+                                <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed mb-6">
+                                    Confronto aggiornato per <strong>Venerdì 26 – Lunedì 29 Marzo 2027 (3 notti)</strong>{' '}
+                                    con partenza da <strong>Napoli (NAP)</strong>. Tutte le strutture provengono da{' '}
+                                    <strong>Cozycozy</strong> (solo interi appartamenti per 8 ospiti o hotel/aparthotel
+                                    centralissimi con 4 camere private, esclusi gli ostelli).
+                                </p>
 
-                            <div className="flex flex-wrap justify-center gap-4 mb-12">
-                                <div className="px-6 py-3 bg-white rounded-full shadow-lg flex items-center gap-2">
-                                    <Star className="w-5 h-5 text-yellow-500" />
-                                    <span className="font-semibold">Best Price Guarantee</span>
-                                </div>
-                                <div className="px-6 py-3 bg-white rounded-full shadow-lg flex items-center gap-2">
-                                    <Clock className="w-5 h-5 text-green-500" />
-                                    <span className="font-semibold">Instant Confirmation</span>
-                                </div>
-                                <div className="px-6 py-3 bg-white rounded-full shadow-lg flex items-center gap-2">
-                                    <Navigation className="w-5 h-5 text-blue-500" />
-                                    <span className="font-semibold">Flexible Changes</span>
+                                {/* Pill Info */}
+                                <div className="flex flex-wrap gap-3 text-xs sm:text-sm">
+                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-white/10 rounded-xl border border-white/10">
+                                        <Calendar className="w-4 h-4 text-cyan-300" />
+                                        <span>Ven 26 – Lun 29 Mar 2027 (3 notti)</span>
+                                    </div>
+                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-white/10 rounded-xl border border-white/10">
+                                        <Users className="w-4 h-4 text-cyan-300" />
+                                        <span>8 Adulti (prezzi a persona e ×8)</span>
+                                    </div>
+                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-white/10 rounded-xl border border-white/10">
+                                        <Home className="w-4 h-4 text-cyan-300" />
+                                        <span>Cozycozy • Centro Città • No Ostelli</span>
+                                    </div>
                                 </div>
                             </div>
+
+                            {/* Nota Pasqua / Semana Santa */}
+                            <div className="mt-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-300/30 flex items-start gap-3 max-w-4xl">
+                                <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
+                                <p className="text-xs sm:text-sm text-amber-100 leading-relaxed">
+                                    <strong>Nota importante sulle date:</strong> {meta.easterNote}
+                                </p>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            )}
+                    </section>
 
-            <div className="max-w-7xl mx-auto px-6 py-8">
-                {/* Countries Grid - Premium Cards */}
-                {!selectedCountry && (
-                    <>
-                        <div className="mb-10">
-                            <h2 className="text-3xl font-bold text-gray-900 mb-2">Popular Destinations</h2>
-                            <p className="text-gray-600">Choose your next adventure from our curated selection</p>
-                        </div>
+                    <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+                        {/* Tabella Comparativa Rapida */}
+                        <section className="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                            <div className="p-6 sm:p-8 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                                <div>
+                                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                                        <Award className="w-6 h-6 text-indigo-600" />
+                                        Classifica Rapida Qualità / Prezzo & Vicinanza al Centro
+                                    </h3>
+                                    <p className="text-sm text-slate-600 mt-1">
+                                        Prezzi calcolati in modalità{' '}
+                                        <strong className="text-indigo-700">
+                                            {baggageMode === 'trolley'
+                                                ? 'Zainetto + Trolley 10 kg'
+                                                : 'Solo Zainetto'}
+                                        </strong>{' '}
+                                        • Clicca su una riga per aprire tutti i voli e gli alloggi Cozycozy
+                                    </p>
+                                </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                            {travelData.countries.map((country, idx) => {
-                                const citiesWithFlights = getCountryCitiesWithFlights(country);
-                                const availableCities = citiesWithFlights.length;
-
-                                return (
-                                    <div
-                                        key={idx}
-                                        onClick={() => availableCities > 0 && setSelectedCountry(country)}
-                                        className={`group relative overflow-hidden rounded-2xl transition-all duration-500 ${availableCities > 0 ? 'cursor-pointer hover:scale-[1.02]' : 'opacity-70'}`}
-                                    >
-                                        <div className="absolute inset-0 bg-linear-to-br from-blue-600/90 to-purple-700/90 z-10"></div>
-                                        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent z-20"></div>
-
-                                        {/* Background Pattern */}
-                                        <div className="absolute inset-0 opacity-10 z-0">
-                                            <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full -translate-y-16 translate-x-16"></div>
-                                            <div className="absolute bottom-0 left-0 w-24 h-24 bg-cyan-300 rounded-full translate-y-12 -translate-x-12"></div>
-                                        </div>
-
-                                        <div className="relative z-30 p-8 h-64 flex flex-col justify-between">
-                                            <div>
-                                                <div className="flex items-center justify-between mb-4">
-                                                    <MapPin className="w-8 h-8 text-white/80" />
-                                                    {availableCities > 0 && (
-                                                        <span className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold text-white">
-                                                            {availableCities} cities
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <h3 className="text-2xl font-bold text-white mb-2">{country.name}</h3>
-                                                <p className="text-white/80">
-                                                    {availableCities > 0
-                                                        ? `${availableCities} destinations available`
-                                                        : 'Coming soon'}
-                                                </p>
-                                            </div>
-
-                                            {availableCities > 0 && (
-                                                <div className="flex items-center justify-between mt-4">
-                                                    <span className="text-white/80 text-sm">From</span>
-                                                    <div className="flex items-center gap-2">
-                                                        <Euro className="w-5 h-5 text-white" />
-                                                        <span className="text-2xl font-bold text-white">
-                                                            {Math.min(...citiesWithFlights.map(city => getMinPrice(city.flights) || Infinity))}€
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {availableCities > 0 && (
-                                            <div className="absolute bottom-0 left-0 right-0 h-1 bg-linear-to-r from-cyan-500 to-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
-                                        )}
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </>
-                )}
-
-                {/* Cities View - Premium Layout */}
-                {selectedCountry && !selectedCity && (
-                    <div className="space-y-8">
-                        {/* Breadcrumb and Header */}
-                        <div className="flex items-center justify-between">
-                            <button
-                                onClick={() => setSelectedCountry(null)}
-                                className="group flex items-center gap-3 px-6 py-3 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-x-1"
-                            >
-                                <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                                <span className="font-semibold text-gray-700">Back to Countries</span>
-                            </button>
-
-                            <div className="flex items-center gap-4">
-                                <div className="px-4 py-2 bg-white rounded-xl shadow-lg">
-                                    <span className="text-sm text-gray-500">Sort by:</span>
+                                {/* Filtri Rapidi */}
+                                <div className="flex flex-wrap items-center gap-2.5">
                                     <select
-                                        className="ml-2 bg-transparent font-semibold text-gray-800 focus:outline-none"
+                                        value={stayFilter}
+                                        onChange={(e) => setStayFilter(e.target.value)}
+                                        className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold border border-slate-200 focus:outline-none"
+                                    >
+                                        <option value="all">Tutti gli alloggi (Case + Hotel)</option>
+                                        <option value="house">Solo Case / Appartamenti interi</option>
+                                        <option value="hotel">Solo Hotel (4 camere private)</option>
+                                    </select>
+
+                                    <select
                                         value={sortBy}
                                         onChange={(e) => setSortBy(e.target.value)}
+                                        className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold border border-slate-200 focus:outline-none"
                                     >
-                                        <option value="price">Price (Low to High)</option>
-                                        <option value="name">Name (A-Z)</option>
+                                        <option value="rank">Ordina: Qualità/Prezzo</option>
+                                        <option value="price">Ordina: Prezzo più basso</option>
                                     </select>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setOnlyDirectFlights((v) => !v)}
+                                        className={`px-3.5 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                                            onlyDirectFlights
+                                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                                : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                                        }`}
+                                    >
+                                        ✈️ Solo Voli Diretti
+                                    </button>
                                 </div>
                             </div>
-                        </div>
 
-                        <div className="text-center py-6">
-                            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3">
-                                Explore <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">{selectedCountry.name}</span>
-                            </h2>
-                            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                                Discover the most beautiful destinations in {selectedCountry.name}.
-                                Each city offers unique experiences, from stunning beaches to vibrant nightlife.
-                            </p>
-                        </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                                            <th className="py-3.5 px-5">Meta</th>
+                                            <th className="py-3.5 px-4">Volo A/R ({baggageMode === 'trolley' ? 'con Trolley' : 'Zainetto'})</th>
+                                            <th className="py-3.5 px-4">Casa/Hotel Cozycozy (3 notti)</th>
+                                            <th className="py-3.5 px-4">Posizione Centro</th>
+                                            <th className="py-3.5 px-4">Totale / Persona</th>
+                                            <th className="py-3.5 px-4">Totale 8 Persone</th>
+                                            <th className="py-3.5 px-5 text-right">Budget ≤ 500€</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100 text-sm">
+                                        {sortedDestinations.map((city) => {
+                                            const combo = getBestComboForCity(city);
+                                            const flightPrice = getFlightPrice(combo.recommendedFlight);
+                                            const stayPrice = combo.recommendedStay.pricePerPerson;
+                                            const totalPP = combo.recTotalPerPerson;
+                                            const withinBudget = totalPP <= meta.budgetPerPerson;
 
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                            {selectedCountry.cities
-                                .filter(city => hasValidFlights(city.flights))
-                                .sort((a, b) => {
-                                    if (sortBy === 'price') {
-                                        return (getMinPrice(a.flights) || Infinity) - (getMinPrice(b.flights) || Infinity);
-                                    }
-                                    return a.name.localeCompare(b.name);
-                                })
-                                .map((city, idx) => {
-                                    const minPrice = getMinPrice(city.flights);
+                                            return (
+                                                <tr
+                                                    key={city.id}
+                                                    onClick={() => setSelectedCityId(city.id)}
+                                                    className="hover:bg-indigo-50/60 transition cursor-pointer"
+                                                >
+                                                    <td className="py-4 px-5">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className="text-2xl">{city.flag}</span>
+                                                            <div>
+                                                                <div className="font-bold text-slate-900 text-base">
+                                                                    {city.name}
+                                                                </div>
+                                                                <div className="text-xs text-indigo-600 font-semibold">
+                                                                    Voto Q/P: {city.valueScore}/10
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="py-4 px-4">
+                                                        <div className="font-bold text-slate-900">{flightPrice}€</div>
+                                                        <div className="text-xs text-slate-500">
+                                                            {combo.recommendedFlight.airline} •{' '}
+                                                            {combo.recommendedFlight.direct ? 'Diretto' : '1 scalo'}
+                                                        </div>
+                                                    </td>
+                                                    <td className="py-4 px-4">
+                                                        <div className="font-bold text-slate-900">{stayPrice}€</div>
+                                                        <div className="text-xs text-slate-500 truncate max-w-52">
+                                                            {combo.recommendedStay.type} ({combo.recommendedStay.priceTotal}€÷8)
+                                                        </div>
+                                                    </td>
+                                                    <td className="py-4 px-4">
+                                                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                                                            <MapPin className="w-3.5 h-3.5" />
+                                                            {combo.recommendedStay.distanceFromCenter.split('•')[0]}
+                                                        </span>
+                                                    </td>
+                                                    <td className="py-4 px-4">
+                                                        <span className="text-lg font-black text-indigo-700">
+                                                            {totalPP}€
+                                                        </span>
+                                                    </td>
+                                                    <td className="py-4 px-4 font-semibold text-slate-700">
+                                                        {(totalPP * meta.guests).toLocaleString('it-IT')}€
+                                                    </td>
+                                                    <td className="py-4 px-5 text-right">
+                                                        {withinBudget ? (
+                                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                                                <CheckCircle2 className="w-3.5 h-3.5" />
+                                                                -{meta.budgetPerPerson - totalPP}€ sotto budget
+                                                            </span>
+                                                        ) : (
+                                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
+                                                                <AlertTriangle className="w-3.5 h-3.5" />
+                                                                +{totalPP - meta.budgetPerPerson}€ oltre 500€
+                                                            </span>
+                                                        )}
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        {/* Griglia Card Dettagliate delle 5 Città */}
+                        <section className="space-y-6">
+                            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                                <div>
+                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                                        Schede Preventivo per Destinazione
+                                    </h3>
+                                    <p className="text-slate-600 text-sm sm:text-base">
+                                        Clicca su una meta per simulare le combinazioni di volo + casa/hotel Cozycozy
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                {sortedDestinations.map((city) => {
+                                    const combo = getBestComboForCity(city);
+                                    const flight = combo.recommendedFlight;
+                                    const stay = combo.recommendedStay;
+                                    const flightPrice = getFlightPrice(flight);
+                                    const totalPP = combo.recTotalPerPerson;
+                                    const budgetPct = Math.min(100, Math.round((totalPP / meta.budgetPerPerson) * 100));
+                                    const withinBudget = totalPP <= meta.budgetPerPerson;
 
                                     return (
                                         <div
-                                            key={idx}
-                                            onClick={() => setSelectedCity(city)}
-                                            className="group bg-white rounded-2xl shadow-xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-2xl hover:scale-[1.01]"
+                                            key={city.id}
+                                            onClick={() => setSelectedCityId(city.id)}
+                                            className="group bg-white rounded-3xl shadow-xl hover:shadow-2xl border border-slate-200/80 overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
                                         >
-                                            {/* City Header with Image */}
-                                            <div className="relative h-48 overflow-hidden">
-                                                <div className="absolute inset-0 bg-linear-to-br from-blue-500 to-purple-600"></div>
-                                                {city.images && city.images[0] && (
+                                            <div>
+                                                {/* Header Immagine */}
+                                                <div className="relative h-56 overflow-hidden">
                                                     <img
-                                                        src={city.images[0]}
+                                                        src={city.heroImage}
                                                         alt={city.name}
-                                                        className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700"
+                                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                                     />
-                                                )}
-                                                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent"></div>
+                                                    <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-900/35 to-transparent" />
 
-                                                <div className="absolute bottom-6 left-6 right-6 z-20">
-                                                    <div className="flex items-center justify-between">
+                                                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                                                        <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/95 text-slate-900 shadow-md">
+                                                            {city.badge}
+                                                        </span>
+                                                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm border border-white/15">
+                                                            Q/P {city.valueScore}/10
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
                                                         <div>
-                                                            <h3 className="text-2xl font-bold text-white mb-1">{city.name}</h3>
-                                                            <div className="flex items-center gap-2 text-white/90">
-                                                                <MapPin className="w-4 h-4" />
-                                                                <span>{selectedCountry.name}</span>
+                                                            <div className="flex items-center gap-2 text-white/90 text-xs font-semibold mb-1">
+                                                                <span>{city.flag}</span>
+                                                                <span>{city.country}</span>
+                                                                <span>•</span>
+                                                                <span>NAP ⇄ {city.airportCode}</span>
+                                                            </div>
+                                                            <h4 className="text-3xl font-black text-white">
+                                                                {city.name}
+                                                            </h4>
+                                                        </div>
+
+                                                        <div className="text-right bg-slate-950/75 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/15">
+                                                            <div className="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">
+                                                                Totale / persona
+                                                            </div>
+                                                            <div className="text-3xl font-black text-white">
+                                                                {totalPP}€
+                                                            </div>
+                                                            <div className="text-[11px] text-slate-300">
+                                                                {(totalPP * meta.guests).toLocaleString('it-IT')}€ per 8
                                                             </div>
                                                         </div>
-                                                        <div className="text-right">
-                                                            <div className="text-3xl font-bold text-white">{minPrice}€</div>
-                                                            <div className="text-white/80 text-sm">starting price</div>
+                                                    </div>
+                                                </div>
+
+                                                {/* Corpo Card */}
+                                                <div className="p-6 space-y-5">
+                                                    <p className="text-sm text-slate-600 leading-relaxed">
+                                                        {city.whyChoose}
+                                                    </p>
+
+                                                    {/* Barra Budget 500€ */}
+                                                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                                                        <div className="flex items-center justify-between text-xs font-bold mb-2">
+                                                            <span className="text-slate-700">
+                                                                Impatto sul budget max ({meta.budgetPerPerson}€/persona)
+                                                            </span>
+                                                            <span
+                                                                className={
+                                                                    withinBudget ? 'text-emerald-700' : 'text-red-600'
+                                                                }
+                                                            >
+                                                                {withinBudget
+                                                                    ? `Risparmi ${meta.budgetPerPerson - totalPP}€ a testa`
+                                                                    : `Sfora di ${totalPP - meta.budgetPerPerson}€ a testa`}
+                                                            </span>
+                                                        </div>
+                                                        <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                                            <div
+                                                                className={`h-full rounded-full transition-all duration-500 ${
+                                                                    !withinBudget
+                                                                        ? 'bg-red-500'
+                                                                        : totalPP > 440
+                                                                          ? 'bg-amber-500'
+                                                                          : 'bg-linear-to-r from-emerald-500 to-cyan-500'
+                                                                }`}
+                                                                style={{ width: `${budgetPct}%` }}
+                                                            />
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Box Combinazione Consigliata: Volo + Cozycozy */}
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                                        <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/70">
+                                                            <div className="flex items-center justify-between mb-1.5">
+                                                                <span className="text-xs font-bold uppercase text-blue-700 flex items-center gap-1.5">
+                                                                    <Plane className="w-3.5 h-3.5" />
+                                                                    Volo A/R
+                                                                </span>
+                                                                <span className="text-base font-black text-blue-900">
+                                                                    {flightPrice}€
+                                                                </span>
+                                                            </div>
+                                                            <div className="text-sm font-bold text-slate-900">
+                                                                {flight.airline}
+                                                            </div>
+                                                            <div className="text-xs text-slate-600 mt-0.5">
+                                                                Ven {flight.departureTime}
+                                                            </div>
+                                                            <div className="text-xs text-slate-600">
+                                                                Lun {flight.returnTime}
+                                                            </div>
+                                                            <div className="mt-2 inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-white text-blue-800 border border-blue-200">
+                                                                {flight.stopsLabel}
+                                                            </div>
+                                                        </div>
+
+                                                        <div className="p-4 rounded-2xl bg-purple-50/70 border border-purple-200/70">
+                                                            <div className="flex items-center justify-between mb-1.5">
+                                                                <span className="text-xs font-bold uppercase text-purple-700 flex items-center gap-1.5">
+                                                                    <Building2 className="w-3.5 h-3.5" />
+                                                                    Cozycozy (3 notti)
+                                                                </span>
+                                                                <span className="text-base font-black text-purple-900">
+                                                                    {stay.pricePerPerson}€
+                                                                </span>
+                                                            </div>
+                                                            <div className="text-sm font-bold text-slate-900 line-clamp-1">
+                                                                {stay.name}
+                                                            </div>
+                                                            <div className="text-xs text-slate-600 mt-0.5 line-clamp-1">
+                                                                {stay.distanceFromCenter}
+                                                            </div>
+                                                            <div className="text-xs text-slate-500 mt-0.5">
+                                                                Tot. 8 ospiti: {stay.priceTotal}€
+                                                            </div>
+                                                            <div className="mt-2 inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-white text-purple-800 border border-purple-200">
+                                                                {stay.type}
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            {/* City Details */}
-                                            <div className="p-6">
-                                                <p className="text-gray-600 mb-6 line-clamp-2">{city.description}</p>
-
-                                                {/* Quick Info Icons */}
-                                                <div className="grid grid-cols-3 gap-4 mb-6">
-                                                    <div className="text-center p-3 bg-blue-50 rounded-xl">
-                                                        <Waves className="w-6 h-6 text-blue-600 mx-auto mb-2" />
-                                                        <div className="text-sm font-semibold text-gray-800">{city.beaches.length} Beaches</div>
-                                                    </div>
-                                                    <div className="text-center p-3 bg-purple-50 rounded-xl">
-                                                        <Car className="w-6 h-6 text-purple-600 mx-auto mb-2" />
-                                                        <div className="text-sm font-semibold text-gray-800">
-                                                            {city.carRental.recommended ? 'Car Recommended' : 'No Car Needed'}
-                                                        </div>
-                                                    </div>
-                                                    <div className="text-center p-3 bg-pink-50 rounded-xl">
-                                                        <Moon className="w-6 h-6 text-pink-600 mx-auto mb-2" />
-                                                        <div className="text-sm font-semibold text-gray-800">{city.nightlife.rating}</div>
-                                                    </div>
+                                            {/* Footer Card */}
+                                            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                                                <div className="text-xs text-slate-600 font-medium">
+                                                    {city.flights.length} opzioni volo • {city.accommodations.length}{' '}
+                                                    alloggi Cozycozy
                                                 </div>
-
-                                                {/* Beach Highlights */}
-                                                <div className="mb-6">
-                                                    <h4 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-                                                        <Sun className="w-5 h-5 text-yellow-500" />
-                                                        Top Beaches
-                                                    </h4>
-                                                    <div className="flex flex-wrap gap-2">
-                                                        {city.beaches.slice(0, 3).map((beach, i) => (
-                                                            <span
-                                                                key={i}
-                                                                className="px-3 py-1.5 bg-linear-to-r from-blue-50 to-cyan-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200"
-                                                            >
-                                                                {beach.name}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                </div>
-
-                                                {/* Flight Info */}
-                                                <div className="pt-4 border-t">
-                                                    <div className="flex items-center justify-between">
-                                                        <div className="flex items-center gap-2">
-                                                            <Plane className="w-5 h-5 text-gray-600" />
-                                                            <span className="text-gray-700 font-semibold">
-                                                                {city.flights.filter(f => f.price !== null).length} flights available
-                                                            </span>
-                                                        </div>
-                                                        <button className="px-4 py-2 bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300">
-                                                            View Flights →
-                                                        </button>
-                                                    </div>
-                                                </div>
+                                                <span className="text-sm font-extrabold text-indigo-600 group-hover:translate-x-1 transition-transform">
+                                                    Apri preventivo completo →
+                                                </span>
                                             </div>
                                         </div>
                                     );
                                 })}
-                        </div>
-                    </div>
-                )}
+                            </div>
+                        </section>
+                    </main>
+                </>
+            )}
 
-                {/* Flights View - Premium Booking Interface */}
-                {selectedCity && (
-                    <div className="space-y-8">
-                        {/* Back Button and City Header */}
-                        <div className="flex items-center justify-between">
+            {/* VISTA DETTAGLIO CITTÀ + SIMULATORE PREVENTIVO INTERATTIVO */}
+            {selectedCity && (() => {
+                const active = getActiveCitySelection(selectedCity);
+
+                return (
+                    <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+                        {/* Top Bar Navigazione */}
+                        <div className="flex flex-wrap items-center justify-between gap-4">
                             <button
-                                onClick={() => setSelectedCity(null)}
-                                className="group flex items-center gap-3 px-6 py-3 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-x-1"
+                                type="button"
+                                onClick={() => setSelectedCityId(null)}
+                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white rounded-xl shadow-md hover:shadow-lg border border-slate-200 font-bold text-slate-700 hover:text-slate-950 transition cursor-pointer"
                             >
-                                <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                                <span className="font-semibold text-gray-700">Back to Cities</span>
+                                <ChevronLeft className="w-5 h-5" />
+                                <span>Torna al confronto delle 5 mete</span>
                             </button>
 
-                            <div className="flex items-center gap-4">
-                                <div className="text-right">
-                                    <div className="text-2xl font-bold text-gray-900">From {getMinPrice(selectedCity.flights)}€</div>
-                                    <div className="text-gray-600 text-sm">Best price for {dateRange}</div>
+                            <div className="flex flex-wrap gap-2">
+                                {destinations.map((d) => (
+                                    <button
+                                        key={d.id}
+                                        type="button"
+                                        onClick={() => setSelectedCityId(d.id)}
+                                        className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                                            d.id === selectedCity.id
+                                                ? 'bg-indigo-600 text-white shadow-md'
+                                                : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                                        }`}
+                                    >
+                                        {d.flag} {d.name}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Hero Città */}
+                        <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                            <img
+                                src={selectedCity.heroImage}
+                                alt={selectedCity.name}
+                                className="w-full h-64 sm:h-80 object-cover"
+                            />
+                            <div className="absolute inset-0 bg-linear-to-r from-slate-950/90 via-slate-950/60 to-transparent" />
+                            <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-end">
+                                <div className="max-w-2xl space-y-2">
+                                    <span className="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-white text-slate-900">
+                                        {selectedCity.badge}
+                                    </span>
+                                    <h2 className="text-4xl sm:text-5xl font-black text-white">
+                                        {selectedCity.flag} {selectedCity.name}
+                                    </h2>
+                                    <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                                        {selectedCity.description}
+                                    </p>
+                                    <div className="flex flex-wrap gap-3 pt-2 text-xs text-cyan-200 font-semibold">
+                                        <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm">
+                                            🌡️ {selectedCity.weatherMarch}
+                                        </span>
+                                        <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm">
+                                            📍 {selectedCity.proximityScore}
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* City Hero */}
-                        <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                            {selectedCity.images && selectedCity.images[0] && (
-                                <img
-                                    src={selectedCity.images[0]}
-                                    alt={selectedCity.name}
-                                    className="w-full h-64 object-cover"
-                                />
-                            )}
-                            <div className="absolute inset-0 bg-linear-to-r from-black/70 to-transparent"></div>
-                            <div className="absolute inset-0 flex items-center p-8">
-                                <div>
-                                    <h2 className="text-4xl font-bold text-white mb-2">{selectedCity.name}</h2>
-                                    <div className="flex items-center gap-4 text-white/90">
-                                        <span className="flex items-center gap-2">
-                                            <MapPin className="w-5 h-5" />
-                                            {selectedCountry.name}
+                        {/* SIMULATORE PREVENTIVO LIVE PER 8 PERSONE */}
+                        <section className="bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-indigo-500/30">
+                            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                                <div className="space-y-2">
+                                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
+                                        <Sparkles className="w-4 h-4" />
+                                        Preventivo Selezionato • Clicca su un volo o alloggio sotto per cambiarlo
+                                    </div>
+                                    <h3 className="text-2xl sm:text-3xl font-black">
+                                        {active.flight.airline} + {active.stay.name}
+                                    </h3>
+                                    <div className="text-sm text-blue-200 flex flex-wrap gap-x-4 gap-y-1">
+                                        <span>
+                                            ✈️ Volo ({baggageMode === 'trolley' ? 'Zainetto + Trolley 10kg' : 'Solo Zainetto'}):{' '}
+                                            <strong className="text-white">{active.flightPrice}€ / persona</strong>
                                         </span>
                                         <span>•</span>
-                                        <span>{selectedCity.flights.filter(f => f.price !== null).length} available flights</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Quick Stats */}
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                            <div className="bg-white p-6 rounded-2xl shadow-lg">
-                                <div className="text-3xl font-bold text-blue-600 mb-2">{getMinPrice(selectedCity.flights)}€</div>
-                                <div className="text-gray-600">Lowest Price</div>
-                            </div>
-                            <div className="bg-white p-6 rounded-2xl shadow-lg">
-                                <div className="text-3xl font-bold text-purple-600 mb-2">
-                                    {selectedCity.flights.filter(f => f.price !== null).length}
-                                </div>
-                                <div className="text-gray-600">Available Flights</div>
-                            </div>
-                            <div className="bg-white p-6 rounded-2xl shadow-lg">
-                                <div className="text-3xl font-bold text-green-600 mb-2">
-                                    {selectedCity.carRental.recommended ? 'Yes' : 'No'}
-                                </div>
-                                <div className="text-gray-600">Car Rental Recommended</div>
-                            </div>
-                            <div className="bg-white p-6 rounded-2xl shadow-lg">
-                                <div className="text-3xl font-bold text-orange-600 mb-2">{selectedCity.nightlife.rating}</div>
-                                <div className="text-gray-600">Nightlife Rating</div>
-                            </div>
-                        </div>
-
-                        {/* City Information Section */}
-                        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
-                            <div className="p-8">
-                                {/* Description */}
-                                <div className="mb-8">
-                                    <h3 className="text-2xl font-bold text-gray-900 mb-4">About {selectedCity.name}</h3>
-                                    <p className="text-gray-600 text-lg leading-relaxed">{selectedCity.description}</p>
-                                </div>
-
-                                {/* Beaches */}
-                                <div className="mb-8">
-                                    <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                                        <Waves className="w-6 h-6 text-blue-600" />
-                                        Top Beaches
-                                    </h3>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        {selectedCity.beaches.map((beach, idx) => (
-                                            <div key={idx} className="bg-linear-to-br from-blue-50 to-cyan-50 rounded-xl p-6 border border-blue-200">
-                                                <h4 className="font-bold text-xl text-blue-800 mb-2">{beach.name}</h4>
-                                                <p className="text-gray-700">{beach.description}</p>
-                                            </div>
-                                        ))}
+                                        <span>
+                                            🏠 Alloggio Cozycozy (3 notti):{' '}
+                                            <strong className="text-white">
+                                                {active.stay.pricePerPerson}€ / persona
+                                            </strong>{' '}
+                                            ({active.stay.priceTotal}€ tot. per 8)
+                                        </span>
                                     </div>
                                 </div>
 
-                                {/* Car Rental & Nightlife */}
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                                    {/* Car Rental */}
-                                    <div className="bg-linear-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-200">
-                                        <div className="flex items-center gap-3 mb-4">
-                                            <Car className="w-8 h-8 text-purple-600" />
-                                            <h3 className="text-2xl font-bold text-gray-900">Car Rental</h3>
-                                        </div>
-                                        <div className="mb-4">
-                                            <span className={`px-4 py-2 rounded-full font-semibold ${selectedCity.carRental.recommended ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}`}>
-                                                {selectedCity.carRental.recommended ? '✓ Recommended' : 'Not Necessary'}
-                                            </span>
-                                        </div>
-                                        <p className="text-gray-700">{selectedCity.carRental.reason}</p>
-                                    </div>
-
-                                    {/* Nightlife */}
-                                    <div className="bg-linear-to-br from-pink-50 to-orange-50 rounded-xl p-6 border border-pink-200">
-                                        <div className="flex items-center gap-3 mb-4">
-                                            <Moon className="w-8 h-8 text-pink-600" />
-                                            <h3 className="text-2xl font-bold text-gray-900">Nightlife</h3>
-                                        </div>
-                                        <div className="mb-4">
-                                            <span className={`px-4 py-2 rounded-full font-semibold ${selectedCity.nightlife.rating === 'Molto vivace' || selectedCity.nightlife.rating === 'Leggendaria'
-                                                    ? 'bg-red-100 text-red-800'
-                                                    : selectedCity.nightlife.rating === 'Vivace'
-                                                        ? 'bg-orange-100 text-orange-800'
-                                                        : 'bg-blue-100 text-blue-800'
-                                                }`}>
-                                                {selectedCity.nightlife.rating}
-                                            </span>
-                                        </div>
-                                        <p className="text-gray-700">{selectedCity.nightlife.description}</p>
-                                    </div>
-                                </div>
-
-                                {/* Image Gallery */}
-                                {selectedCity.images && selectedCity.images.length > 0 && (
+                                <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/15">
                                     <div>
-                                        <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                                            <Sun className="w-6 h-6 text-yellow-500" />
-                                            Photo Gallery
-                                        </h3>
-                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                            {selectedCity.images.map((image, idx) => (
-                                                <div
-                                                    key={idx}
-                                                    onClick={() => setSelectedImage(image)}
-                                                    className="relative group cursor-pointer overflow-hidden rounded-xl"
-                                                >
-                                                    <img
-                                                        src={image}
-                                                        alt={`${selectedCity.name} ${idx + 1}`}
-                                                        className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
-                                                    />
-                                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
-                                                </div>
-                                            ))}
+                                        <div className="text-xs uppercase text-cyan-200 font-bold">
+                                            Totale a persona
+                                        </div>
+                                        <div className="text-4xl font-black text-white">
+                                            {active.totalPerPerson}€
+                                        </div>
+                                        <div className="text-xs text-blue-200 mt-0.5">
+                                            Gruppo 8 persone:{' '}
+                                            <strong>{active.totalGroup.toLocaleString('it-IT')}€</strong>
                                         </div>
                                     </div>
-                                )}
-                            </div>
-                        </div>
 
-                        {/* Flight Listings */}
-                        <div>
-                            <h3 className="text-2xl font-bold text-gray-900 mb-6">Available Flights</h3>
-
-                            <div className="space-y-6">
-                                {selectedCity.flights
-                                    .filter(flight => flight.price !== null)
-                                    .sort((a, b) => a.price - b.price)
-                                    .map((flight, idx) => (
-                                        <div key={idx} className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100">
-                                            <div className="p-6">
-                                                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                                                    {/* Departure Info */}
-                                                    <div className="flex-1">
-                                                        <div className="flex items-center gap-4 mb-4">
-                                                            <div className="p-3 bg-blue-50 rounded-xl">
-                                                                <Plane className="w-6 h-6 text-blue-600" />
-                                                            </div>
-                                                            <div>
-                                                                <div className="text-sm text-gray-500 font-medium">Departure</div>
-                                                                <div className="text-xl font-bold text-gray-900">{flight.departureDate}</div>
-                                                            </div>
-                                                        </div>
-                                                        <div className="pl-14">
-                                                            <div className="text-2xl font-bold text-gray-900 mb-1">{flight.departureTime}</div>
-                                                            <div className="text-gray-600">Direct flight</div>
-                                                        </div>
-                                                    </div>
-
-                                                    {/* Return Info */}
-                                                    <div className="flex-1 lg:border-l lg:border-r lg:px-8">
-                                                        <div className="flex items-center gap-4 mb-4">
-                                                            <div className="p-3 bg-purple-50 rounded-xl">
-                                                                <Plane className="w-6 h-6 text-purple-600 rotate-90" />
-                                                            </div>
-                                                            <div>
-                                                                <div className="text-sm text-gray-500 font-medium">Return</div>
-                                                                <div className="text-xl font-bold text-gray-900">{flight.returnDate}</div>
-                                                            </div>
-                                                        </div>
-                                                        <div className="pl-14">
-                                                            <div className="text-2xl font-bold text-gray-900 mb-1">{flight.returnTime}</div>
-                                                            <div className="text-gray-600">Direct flight</div>
-                                                        </div>
-                                                    </div>
-
-                                                    {/* Price and Booking */}
-                                                    <div className="flex-1 lg:text-right">
-                                                        <div className="mb-4">
-                                                            <div className="text-sm text-gray-500">Total price for 2 adults</div>
-                                                            <div className="text-4xl font-bold text-gray-900">{flight.price}€</div>
-                                                            <div className="text-green-600 font-semibold">Best price available</div>
-                                                        </div>
-                                                        <button className="w-full lg:w-auto px-8 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white font-bold rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                                                            Book Now
-                                                        </button>
-                                                    </div>
-                                                </div>
-
-                                                {/* Flight Details Footer */}
-                                                <div className="mt-6 pt-6 border-t border-gray-100">
-                                                    <div className="flex items-center justify-between text-sm text-gray-600">
-                                                        <div className="flex items-center gap-4">
-                                                            <span>👜 Carry-on included</span>
-                                                            <span>🎫 E-ticket</span>
-                                                            <span>🔄 Free cancellation within 24h</span>
-                                                        </div>
-                                                        <div className="flex items-center gap-2">
-                                                            <span className="flex items-center gap-1">
-                                                                <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                                                                <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                                                                <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                                                                <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                                                                <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                                                            </span>
-                                                            <span className="font-semibold">4.8/5</span>
-                                                        </div>
-                                                    </div>
+                                    <div className="pl-4 border-l border-white/15">
+                                        {active.withinBudget ? (
+                                            <div className="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
+                                                ✅ Sotto i 500€
+                                                <div className="text-sm font-black text-white mt-0.5">
+                                                    -{active.diffFromBudget}€ / testa
                                                 </div>
                                             </div>
-                                        </div>
-                                    ))}
+                                        ) : (
+                                            <div className="px-3.5 py-2 rounded-xl bg-red-500/25 border border-red-400/40 text-red-200 text-xs font-bold">
+                                                ⚠️ Oltre budget 500€
+                                                <div className="text-sm font-black text-white mt-0.5">
+                                                    +{Math.abs(active.diffFromBudget)}€ / testa
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                )}
-            </div>
+                        </section>
 
-            {/* Image Modal */}
+                        {/* SEZIONE 1: OPZIONI VOLO DA NAPOLI */}
+                        <section className="space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h3 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                                        <Plane className="w-6 h-6 text-blue-600" />
+                                        1. Scegli il Volo da Napoli (NAP ⇄ {selectedCity.airportCode})
+                                    </h3>
+                                    <p className="text-sm text-slate-600">
+                                        Ven 26 Marzo – Lun 29 Marzo 2027 • Usa il toggle in alto per confrontare{' '}
+                                        <strong>Solo Zainetto</strong> vs <strong>Zainetto + Trolley 10 kg</strong>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                {selectedCity.flights.map((flight) => {
+                                    const isSelected = active.flight.id === flight.id;
+                                    const price = getFlightPrice(flight);
+
+                                    return (
+                                        <div
+                                            key={flight.id}
+                                            onClick={() =>
+                                                setCustomFlightByCity((prev) => ({
+                                                    ...prev,
+                                                    [selectedCity.id]: flight.id
+                                                }))
+                                            }
+                                            className={`rounded-2xl p-6 transition-all cursor-pointer border-2 flex flex-col justify-between ${
+                                                isSelected
+                                                    ? 'bg-blue-50/60 border-blue-600 shadow-xl'
+                                                    : 'bg-white border-slate-200 hover:border-blue-300 shadow-md'
+                                            }`}
+                                        >
+                                            <div>
+                                                <div className="flex items-center justify-between gap-2 mb-3">
+                                                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
+                                                        {flight.tag}
+                                                    </span>
+                                                    {isSelected && (
+                                                        <span className="text-xs font-extrabold text-blue-700">
+                                                            ✓ Selezionato
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <div className="flex items-baseline justify-between mb-4">
+                                                    <div>
+                                                        <h4 className="text-lg font-extrabold text-slate-900">
+                                                            {flight.airline}
+                                                        </h4>
+                                                        <div className="text-xs text-slate-500">
+                                                            {flight.flightCode} • {flight.stopsLabel}
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-right">
+                                                        <div className="text-3xl font-black text-blue-700">
+                                                            {price}€
+                                                        </div>
+                                                        <div className="text-[11px] text-slate-500">
+                                                            A/R a persona
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="space-y-2.5 py-3 border-t border-b border-slate-200/80 text-sm">
+                                                    <div className="flex justify-between">
+                                                        <span className="text-slate-500 font-medium">
+                                                            Andata ({flight.departureDate}):
+                                                        </span>
+                                                        <span className="font-bold text-slate-900">
+                                                            {flight.departureTime}
+                                                        </span>
+                                                    </div>
+                                                    <div className="flex justify-between">
+                                                        <span className="text-slate-500 font-medium">
+                                                            Ritorno ({flight.returnDate}):
+                                                        </span>
+                                                        <span className="font-bold text-slate-900">
+                                                            {flight.returnTime}
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                {/* Confronto Zainetto vs Trolley sulla singola card */}
+                                                <div className="mt-3 flex items-center justify-between text-xs bg-slate-100 px-3 py-2 rounded-xl">
+                                                    <span
+                                                        className={
+                                                            baggageMode === 'backpack'
+                                                                ? 'font-extrabold text-blue-700'
+                                                                : 'text-slate-500'
+                                                        }
+                                                    >
+                                                        🎒 Zainetto: {flight.priceBackpack}€
+                                                    </span>
+                                                    <span
+                                                        className={
+                                                            baggageMode === 'trolley'
+                                                                ? 'font-extrabold text-orange-700'
+                                                                : 'text-slate-500'
+                                                        }
+                                                    >
+                                                        🧳 +Trolley: {flight.priceTrolley}€
+                                                    </span>
+                                                </div>
+
+                                                <p className="mt-2.5 text-xs text-slate-600">
+                                                    {baggageMode === 'trolley'
+                                                        ? flight.baggageNoteTrolley
+                                                        : flight.baggageNoteBackpack}
+                                                </p>
+                                            </div>
+
+                                            <a
+                                                href={flight.bookingUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="mt-5 inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
+                                            >
+                                                <span>Verifica volo per 8 persone</span>
+                                                <ExternalLink className="w-3.5 h-3.5" />
+                                            </a>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </section>
+
+                        {/* SEZIONE 2: ALLOGGI COZYCOZY PER 8 PERSONE (NO OSTELLI) */}
+                        <section className="space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h3 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                                        <Home className="w-6 h-6 text-purple-600" />
+                                        2. Scegli Casa o Hotel su Cozycozy (8 Persone • Zero Ostelli)
+                                    </h3>
+                                    <p className="text-sm text-slate-600">
+                                        3 notti (26–29 Marzo 2027) • Selezionate per massima vicinanza al centro e
+                                        miglior rapporto qualità/prezzo
+                                    </p>
+                                </div>
+
+                                <a
+                                    href={selectedCity.cozySearchUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold shadow-md transition"
+                                >
+                                    <span>Apri ricerca Cozycozy {selectedCity.name} (8 ospiti)</span>
+                                    <ExternalLink className="w-4 h-4" />
+                                </a>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {selectedCity.accommodations.map((stay) => {
+                                    const isSelected = active.stay.id === stay.id;
+
+                                    return (
+                                        <div
+                                            key={stay.id}
+                                            onClick={() =>
+                                                setCustomStayByCity((prev) => ({
+                                                    ...prev,
+                                                    [selectedCity.id]: stay.id
+                                                }))
+                                            }
+                                            className={`rounded-2xl overflow-hidden transition-all cursor-pointer border-2 flex flex-col justify-between ${
+                                                isSelected
+                                                    ? 'bg-purple-50/40 border-purple-600 shadow-xl'
+                                                    : 'bg-white border-slate-200 hover:border-purple-300 shadow-md'
+                                            }`}
+                                        >
+                                            <div>
+                                                <div className="relative h-48 overflow-hidden bg-slate-200">
+                                                    <img
+                                                        src={stay.image}
+                                                        alt={stay.name}
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                    <div className="absolute top-3 left-3 flex items-center gap-2">
+                                                        <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-white/95 text-purple-900 shadow">
+                                                            {stay.type}
+                                                        </span>
+                                                    </div>
+                                                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900/85 text-amber-300 flex items-center gap-1">
+                                                        <Star className="w-3.5 h-3.5 fill-current" />
+                                                        {stay.rating}
+                                                    </div>
+                                                </div>
+
+                                                <div className="p-5 space-y-3">
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <h4 className="text-lg font-extrabold text-slate-900 leading-snug">
+                                                            {stay.name}
+                                                        </h4>
+                                                        {isSelected && (
+                                                            <span className="shrink-0 text-xs font-extrabold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-md">
+                                                                ✓ Scelto
+                                                            </span>
+                                                        )}
+                                                    </div>
+
+                                                    <div className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                                                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                                                        <span>{stay.distanceFromCenter}</span>
+                                                    </div>
+
+                                                    <p className="text-xs text-slate-600 font-medium">
+                                                        {stay.roomsConfig}
+                                                    </p>
+
+                                                    <ul className="space-y-1 text-xs text-slate-700 pt-1">
+                                                        {stay.highlights.map((h, i) => (
+                                                            <li key={i} className="flex items-start gap-1.5">
+                                                                <span className="text-purple-600 font-bold">•</span>
+                                                                <span>{h}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+                                            <div className="p-5 pt-3 border-t border-slate-100 space-y-3">
+                                                <div className="flex items-baseline justify-between">
+                                                    <div>
+                                                        <div className="text-xs text-slate-500">
+                                                            Totale 3 notti (8 ospiti)
+                                                        </div>
+                                                        <div className="text-base font-extrabold text-slate-800">
+                                                            {stay.priceTotal}€ totali
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-right">
+                                                        <div className="text-2xl font-black text-purple-700">
+                                                            {stay.pricePerPerson}€
+                                                        </div>
+                                                        <div className="text-[11px] text-slate-500">
+                                                            a persona (3 notti)
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <a
+                                                    href={stay.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs font-bold transition"
+                                                >
+                                                    <span>Vedi su Cozycozy (26–29 Mar)</span>
+                                                    <ExternalLink className="w-3.5 h-3.5" />
+                                                </a>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </section>
+
+                        {/* SEZIONE 3: INFO PRATICHE GRUPPO (TRASPORTI, ZONE, MOVIDA & FOTO) */}
+                        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
+                                <div className="flex items-center gap-2.5 mb-3">
+                                    <Train className="w-6 h-6 text-indigo-600" />
+                                    <h4 className="text-lg font-extrabold text-slate-900">
+                                        Aeroporto → Centro (×8)
+                                    </h4>
+                                </div>
+                                <p className="text-sm text-slate-600 leading-relaxed">
+                                    {selectedCity.airportTransfer}
+                                </p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
+                                <div className="flex items-center gap-2.5 mb-3">
+                                    <Moon className="w-6 h-6 text-pink-600" />
+                                    <h4 className="text-lg font-extrabold text-slate-900">
+                                        Vita Notturna: {selectedCity.nightlife.rating}
+                                    </h4>
+                                </div>
+                                <p className="text-sm text-slate-600 leading-relaxed">
+                                    {selectedCity.nightlife.description}
+                                </p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
+                                <div className="flex items-center gap-2.5 mb-3">
+                                    <Compass className="w-6 h-6 text-emerald-600" />
+                                    <h4 className="text-lg font-extrabold text-slate-900">
+                                        Zone Imperdibili
+                                    </h4>
+                                </div>
+                                <ul className="space-y-1.5 text-sm text-slate-600">
+                                    {selectedCity.highlights.map((h, idx) => (
+                                        <li key={idx}>
+                                            <strong className="text-slate-800">{h.name}:</strong> {h.description}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </section>
+
+                        {/* Galleria Foto */}
+                        <section className="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
+                            <h4 className="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                                <Sun className="w-5 h-5 text-amber-500" />
+                                Galleria {selectedCity.name}
+                            </h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                {selectedCity.images.map((img, i) => (
+                                    <div
+                                        key={i}
+                                        onClick={() => setSelectedImage(img)}
+                                        className="relative h-48 rounded-xl overflow-hidden cursor-pointer group"
+                                    >
+                                        <img
+                                            src={img}
+                                            alt={`${selectedCity.name} ${i + 1}`}
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    </main>
+                );
+            })()}
+
+            {/* Footer */}
+            <footer className="mt-16 bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+                    <div>
+                        Preventivi Gruppo 8 Persone • <strong>Ven 26 – Lun 29 Marzo 2027</strong> • Partenza da Napoli (NAP)
+                    </div>
+                    <div>
+                        Alloggi selezionati tramite <strong>Cozycozy</strong> (Solo Case/Appartamenti e Hotel • No Ostelli)
+                    </div>
+                </div>
+            </footer>
+
+            {/* Modale Immagine */}
             {selectedImage && (
-                <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+                <div
+                    onClick={() => setSelectedImage(null)}
+                    className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+                >
                     <button
+                        type="button"
                         onClick={() => setSelectedImage(null)}
-                        className="absolute top-6 right-6 text-white hover:text-gray-300 transition-colors"
+                        className="absolute top-6 right-6 text-white hover:text-slate-300 cursor-pointer"
                     >
                         <X className="w-8 h-8" />
                     </button>
                     <img
                         src={selectedImage}
-                        alt="Enlarged view"
-                        className="max-w-full max-h-[90vh] object-contain rounded-lg"
+                        alt="Anteprima"
+                        className="max-w-full max-h-[90vh] object-contain rounded-xl"
                     />
                 </div>
             )}
