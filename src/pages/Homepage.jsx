@@ -158,8 +158,8 @@ export default function Homepage() {
     const { meta } = travelData;
     // 'genius' = prezzi con account Booking Genius 2 | 'public' = stessa tariffa senza sconto Genius
     const [priceMode, setPriceMode] = useState('genius');
-    // 'free' = cancellazione gratuita | 'nr' = non rimborsabile
-    const [cancelMode, setCancelMode] = useState('free');
+    // null = nessuna scelta (si usa la tariffa più economica) | 'free' = cancellazione gratuita | 'nr' = non rimborsabile
+    const [cancelMode, setCancelMode] = useState(null);
     const destinations = useMemo(
         () =>
             travelData.destinations.map((d) => ({
@@ -167,15 +167,16 @@ export default function Homepage() {
                 accommodations: d.accommodations.map((s) => {
                     if (!s.prices) return s;
                     const p = s.prices[priceMode];
+                    const cheapest = p.free != null && (p.nr == null || p.free <= p.nr) ? 'free' : 'nr';
                     const other = cancelMode === 'free' ? 'nr' : 'free';
-                    const usedCancel = p[cancelMode] != null ? cancelMode : other;
+                    const usedCancel = !cancelMode ? cheapest : p[cancelMode] != null ? cancelMode : other;
                     const total = p[usedCancel];
                     return {
                         ...s,
                         priceTotal: total,
                         pricePerPerson: Math.round(total / meta.guests),
                         usedCancel,
-                        cancelFallback: usedCancel !== cancelMode,
+                        cancelFallback: Boolean(cancelMode) && usedCancel !== cancelMode,
                         altPrices: p,
                         publicSameRate: priceMode === 'genius' ? s.prices.public[usedCancel] : null
                     };
@@ -403,8 +404,8 @@ export default function Homepage() {
                 ['nr', 'Non rimborsabile']
             ],
             cancelMode,
-            setCancelMode,
-            meta.cancellationNote,
+            (mode) => setCancelMode((prev) => (prev === mode ? null : mode)),
+            `${meta.cancellationNote} Senza scelta si usa la tariffa più economica; clicca di nuovo per togliere la scelta.`,
             'bg-linear-to-r from-emerald-400 to-teal-500 text-slate-950'
         );
 
@@ -1695,7 +1696,7 @@ export default function Homepage() {
                                                             ['nr', 'Non rimborsabile']
                                                         ].map(([key, label]) => {
                                                             const total = stay.altPrices[key];
-                                                            const isUsed = stay.usedCancel === key;
+                                                            const isUsed = Boolean(cancelMode) && stay.usedCancel === key;
                                                             return (
                                                                 <div
                                                                     key={key}
