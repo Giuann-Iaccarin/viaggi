@@ -19,6 +19,7 @@ import {
     Moon,
     Plane,
     Scale,
+    ShieldCheck,
     Sparkles,
     Star,
     Sun,
@@ -27,8 +28,49 @@ import {
     Users,
     X
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import travelData from '../data/travelData';
+import { CITY_CENTERS, SELECTION_CRITERIA, evaluateStay } from '../data/selection';
+
+function SelectionCriteriaBox({ cityId }) {
+    const c = SELECTION_CRITERIA;
+    const center = cityId ? CITY_CENTERS[cityId]?.name : null;
+    const items = [
+        `Voto Booking ≥ ${c.minReviewScore.toFixed(1)}/10`,
+        `Almeno ${c.minReviewCount} recensioni (sotto, il voto è poco affidabile)`,
+        `Entro ${c.maxDistanceKm} km in linea d'aria da ${center ?? 'il centro'}`,
+        'Prezzo e disponibilità verificati per 6 adulti nelle date esatte • niente ostelli'
+    ];
+    return (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-950">
+            <div className="font-extrabold flex items-center gap-2 mb-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                Criteri di selezione alloggi (devono essere tutti rispettati)
+            </div>
+            <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-1 text-xs font-medium">
+                {items.map((t) => (
+                    <li key={t} className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 mt-0.5 text-emerald-700 shrink-0" />
+                        <span>{t}</span>
+                    </li>
+                ))}
+            </ul>
+            <p className="mt-2 text-[11px] text-emerald-800/80">
+                Affidabilità = voto corretto per numero di recensioni (media bayesiana): un 9.5 con 20 recensioni
+                vale meno di un 8.8 con 1.000.
+            </p>
+        </div>
+    );
+}
+
+// Routing via hash (#/madrid) così funzionano le frecce Avanti/Indietro del browser
+// anche su GitHub Pages, senza configurare il server.
+const VALID_CITY_IDS = new Set(travelData.destinations.map((d) => d.id));
+const readCityFromHash = () => {
+    const match = window.location.hash.match(/^#\/([\w-]+)/);
+    const id = match ? match[1] : null;
+    return id && VALID_CITY_IDS.has(id) ? id : null;
+};
 
 export default function Homepage() {
     // 'backpack' = Solo zainetto | 'trolley' = Zainetto + Trolley 10 kg
@@ -36,17 +78,106 @@ export default function Homepage() {
     const [stayFilter, setStayFilter] = useState('all'); // 'all' | 'house' | 'hotel'
     const [onlyDirectFlights, setOnlyDirectFlights] = useState(false);
     const [sortBy, setSortBy] = useState('rank'); // 'rank' | 'price'
-    const [selectedCityId, setSelectedCityId] = useState(null);
+    const [selectedCityId, setSelectedCityIdState] = useState(readCityFromHash);
     const [customFlightByCity, setCustomFlightByCity] = useState({});
     const [customStayByCity, setCustomStayByCity] = useState({});
     const [selectedImage, setSelectedImage] = useState(null);
+
+    // Posizione di scroll per ogni pagina, ripristinata quando si torna indietro
+    const scrollByPage = useRef({});
+    const restoreScrollOnNextRender = useRef(false);
+
+    useEffect(() => {
+        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
+        const syncFromHistory = () => {
+            const cityId = readCityFromHash();
+            setSelectedCityIdState((prev) => {
+                if (prev !== cityId) restoreScrollOnNextRender.current = true;
+                return cityId;
+            });
+            if (!window.history.state?.lightbox) setSelectedImage(null);
+        };
+
+        window.addEventListener('popstate', syncFromHistory);
+        window.addEventListener('hashchange', syncFromHistory);
+        return () => {
+            window.removeEventListener('popstate', syncFromHistory);
+            window.removeEventListener('hashchange', syncFromHistory);
+        };
+    }, []);
+
+    useEffect(() => {
+        const key = selectedCityId || 'home';
+        if (restoreScrollOnNextRender.current) {
+            restoreScrollOnNextRender.current = false;
+            window.scrollTo({ top: scrollByPage.current[key] || 0 });
+        } else {
+            window.scrollTo({ top: 0 });
+        }
+    }, [selectedCityId]);
+
+    // Apre una città (o la home con null) aggiungendo una voce alla cronologia del browser
+    const setSelectedCityId = (cityId) => {
+        scrollByPage.current[selectedCityId || 'home'] = window.scrollY;
+        const target = cityId ? `#/${cityId}` : '#/';
+        if (cityId === selectedCityId) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+        setSelectedCityIdState(cityId);
+        window.history.pushState(null, '', target);
+    };
+
+    // Il lightbox delle foto è una voce di cronologia: "Indietro" lo chiude
+    const openImage = (img) => {
+        window.history.pushState({ lightbox: true }, '');
+        setSelectedImage(img);
+    };
+    const closeImage = () => {
+        if (window.history.state?.lightbox) window.history.back();
+        else setSelectedImage(null);
+    };
+
+    useEffect(() => {
+        if (!selectedImage) return undefined;
+        const onKey = (e) => {
+            if (e.key !== 'Escape') return;
+            if (window.history.state?.lightbox) window.history.back();
+            else setSelectedImage(null);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [selectedImage]);
 
     // Stato Confronto Automatico (max 3 città)
     const [compareIds, setCompareIds] = useState(['madrid', 'lisbona']);
     const [compareNotice, setCompareNotice] = useState('');
     const [copiedCityId, setCopiedCityId] = useState(null);
 
-    const { meta, destinations } = travelData;
+    const { meta } = travelData;
+    // 'genius' = prezzi visti con account Booking Genius 2 | 'public' = prezzi pubblici (senza login)
+    const [priceMode, setPriceMode] = useState('genius');
+    const destinations = useMemo(
+        () =>
+            priceMode === 'genius'
+                ? travelData.destinations.map((d) => ({
+                      ...d,
+                      accommodations: d.accommodations.map((s) =>
+                          s.geniusPriceTotal
+                              ? {
+                                    ...s,
+                                    publicPriceTotal: s.priceTotal,
+                                    priceTotal: s.geniusPriceTotal,
+                                    pricePerPerson: s.geniusPricePerPerson,
+                                    priceNote: s.geniusNote
+                                }
+                              : s
+                      )
+                  }))
+                : travelData.destinations,
+        [priceMode]
+    );
     const targetBudget = meta.targetBudgetPerPerson || 400;
     const maxBudget = meta.budgetPerPerson || 500;
 
@@ -227,6 +358,31 @@ export default function Homepage() {
         </div>
     );
 
+    const renderPriceModeToggle = () => (
+        <div
+            className="inline-flex items-center p-1.5 bg-slate-900/80 backdrop-blur-md rounded-2xl border border-white/15 shadow-xl"
+            title={meta.geniusNote}
+        >
+            {[
+                ['genius', 'Prezzi Genius 2'],
+                ['public', 'Prezzi pubblici']
+            ].map(([mode, label]) => (
+                <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setPriceMode(mode)}
+                    className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        priceMode === mode
+                            ? 'bg-linear-to-r from-blue-500 to-indigo-500 text-white shadow-md'
+                            : 'text-slate-200 hover:text-white'
+                    }`}
+                >
+                    {label}
+                </button>
+            ))}
+        </div>
+    );
+
     return (
         <div className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50/50 to-indigo-50 text-slate-900 pb-20">
             {/* Sticky Header con Toggle Bagaglio sempre accessibile */}
@@ -266,6 +422,7 @@ export default function Homepage() {
                                 <Scale className="w-4 h-4" />
                                 <span>Paragone ({compareIds.length}/3)</span>
                             </button>
+                            {renderPriceModeToggle()}
                             {renderBaggageToggle()}
                         </div>
                     </div>
@@ -319,6 +476,15 @@ export default function Homepage() {
                                 <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
                                 <p className="text-xs sm:text-sm text-amber-100 leading-relaxed">
                                     <strong>Nota importante:</strong> {meta.easterNote}
+                                    {meta.priceSources && (
+                                        <span className="block mt-1 text-amber-200/80">{meta.priceSources}</span>
+                                    )}
+                                    {meta.selectionNote && (
+                                        <span className="block mt-1 text-emerald-200">🛡️ {meta.selectionNote}</span>
+                                    )}
+                                    {priceMode === 'genius' && meta.geniusNote && (
+                                        <span className="block mt-1 text-blue-200">💎 {meta.geniusNote}</span>
+                                    )}
                                 </p>
                             </div>
                         </div>
@@ -1135,7 +1301,7 @@ export default function Homepage() {
                                     >
                                         <div>
                                             <div
-                                                onClick={() => setSelectedImage(att.image)}
+                                                onClick={() => openImage(att.image)}
                                                 className="relative h-48 overflow-hidden bg-slate-200 cursor-pointer"
                                             >
                                                 <img
@@ -1341,9 +1507,12 @@ export default function Homepage() {
                                 </div>
                             </div>
 
+                            <SelectionCriteriaBox cityId={selectedCity.id} />
+
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 {selectedCity.accommodations.map((stay) => {
                                     const isSelected = active.stay.id === stay.id;
+                                    const evaluation = evaluateStay(stay, selectedCity.id);
 
                                     return (
                                         <div
@@ -1410,6 +1579,58 @@ export default function Homepage() {
                                                             </li>
                                                         ))}
                                                     </ul>
+
+                                                    <div
+                                                        className={`rounded-xl border px-3 py-2 text-[11px] ${
+                                                            evaluation.passes
+                                                                ? 'border-emerald-200 bg-emerald-50/60'
+                                                                : 'border-red-200 bg-red-50'
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center justify-between font-extrabold mb-1">
+                                                            <span
+                                                                className={
+                                                                    evaluation.passes
+                                                                        ? 'text-emerald-800'
+                                                                        : 'text-red-700'
+                                                                }
+                                                            >
+                                                                {evaluation.passes
+                                                                    ? '✓ Supera tutti i criteri'
+                                                                    : '✗ Non supera i criteri'}
+                                                            </span>
+                                                            {evaluation.adjustedScore != null && (
+                                                                <span
+                                                                    className="text-slate-700"
+                                                                    title="Voto corretto per il numero di recensioni"
+                                                                >
+                                                                    Affidabilità{' '}
+                                                                    {evaluation.adjustedScore
+                                                                        .toFixed(1)
+                                                                        .replace('.', ',')}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <ul className="space-y-0.5">
+                                                            {evaluation.checks.map((ch) => (
+                                                                <li
+                                                                    key={ch.id}
+                                                                    className="flex items-center justify-between gap-2"
+                                                                >
+                                                                    <span
+                                                                        className={
+                                                                            ch.ok ? 'text-slate-600' : 'text-red-700'
+                                                                        }
+                                                                    >
+                                                                        {ch.ok ? '✓' : '✗'} {ch.label}
+                                                                    </span>
+                                                                    <span className="font-bold text-slate-800 text-right">
+                                                                        {ch.value}
+                                                                    </span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
                                                 </div>
                                             </div>
 
@@ -1422,6 +1643,12 @@ export default function Homepage() {
                                                         <div className="text-base font-extrabold text-slate-800">
                                                             {stay.priceTotal}€ totali
                                                         </div>
+                                                        {stay.publicPriceTotal &&
+                                                            stay.publicPriceTotal !== stay.priceTotal && (
+                                                                <div className="text-[11px] text-slate-400 line-through">
+                                                                    pubblico {stay.publicPriceTotal}€
+                                                                </div>
+                                                            )}
                                                     </div>
                                                     <div className="text-right">
                                                         <div className="text-2xl font-black text-purple-700">
@@ -1432,6 +1659,12 @@ export default function Homepage() {
                                                         </div>
                                                     </div>
                                                 </div>
+
+                                                {stay.priceNote && (
+                                                    <p className="text-[11px] text-slate-500 leading-snug">
+                                                        {stay.priceNote}
+                                                    </p>
+                                                )}
 
                                                 <a
                                                     href={stay.link}
@@ -1503,7 +1736,7 @@ export default function Homepage() {
                                 {selectedCity.images.map((img, i) => (
                                     <div
                                         key={i}
-                                        onClick={() => setSelectedImage(img)}
+                                        onClick={() => openImage(img)}
                                         className="relative h-48 rounded-xl overflow-hidden cursor-pointer group"
                                     >
                                         <img
@@ -1753,12 +1986,15 @@ export default function Homepage() {
             {/* Modale Immagine */}
             {selectedImage && (
                 <div
-                    onClick={() => setSelectedImage(null)}
+                    onClick={closeImage}
                     className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
                 >
                     <button
                         type="button"
-                        onClick={() => setSelectedImage(null)}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            closeImage();
+                        }}
                         className="absolute top-6 right-6 text-white hover:text-slate-300 cursor-pointer"
                     >
                         <X className="w-8 h-8" />
