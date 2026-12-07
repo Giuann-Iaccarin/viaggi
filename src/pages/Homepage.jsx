@@ -81,6 +81,7 @@ export default function Homepage() {
     const [selectedCityId, setSelectedCityIdState] = useState(readCityFromHash);
     const [customFlightByCity, setCustomFlightByCity] = useState({});
     const [customStayByCity, setCustomStayByCity] = useState({});
+    const [customReturnByFlight, setCustomReturnByFlight] = useState({});
     const [selectedImage, setSelectedImage] = useState(null);
 
     // Posizione di scroll per ogni pagina, ripristinata quando si torna indietro
@@ -151,7 +152,8 @@ export default function Homepage() {
     }, [selectedImage]);
 
     // Stato Confronto Automatico (max 3 città)
-    const [compareIds, setCompareIds] = useState(['madrid', 'lisbona']);
+    const [compareIds, setCompareIds] = useState([]);
+    const [optionsOpen, setOptionsOpen] = useState(false);
     const [compareNotice, setCompareNotice] = useState('');
     const [copiedCityId, setCopiedCityId] = useState(null);
 
@@ -164,6 +166,19 @@ export default function Homepage() {
         () =>
             travelData.destinations.map((d) => ({
                 ...d,
+                flights: d.flights.map((f) => {
+                    const options = f.returnOptions || [];
+                    const ret = options.find((r) => r.id === customReturnByFlight[f.id]) || options[0];
+                    if (!ret) return f;
+                    return {
+                        ...f,
+                        returnChoice: ret,
+                        returnTime: ret.time,
+                        returnLabel: `${ret.time} • ${ret.airline} • ${ret.route}`,
+                        priceBackpack: ret.priceBackpack,
+                        priceTrolley: ret.priceTrolley
+                    };
+                }),
                 accommodations: d.accommodations.map((s) => {
                     if (!s.prices) return s;
                     const p = s.prices[priceMode];
@@ -182,7 +197,7 @@ export default function Homepage() {
                     };
                 })
             })),
-        [priceMode, cancelMode, meta.guests]
+        [priceMode, cancelMode, customReturnByFlight, meta.guests]
     );
     const targetBudget = meta.targetBudgetPerPerson || 400;
     const maxBudget = meta.budgetPerPerson || 500;
@@ -280,7 +295,7 @@ export default function Homepage() {
             ``,
             `✈️ VOLO: ${active.flight.airline} (${active.flight.stopsLabel})`,
             `• Andata ${active.flight.departureDate}: ${active.flight.departureTime}`,
-            `• Ritorno ${active.flight.returnDate}: ${active.flight.returnTime}`,
+            `• Ritorno ${active.flight.returnDate}: ${active.flight.returnLabel || active.flight.returnTime}`,
             `• Bagaglio: ${bagLabel} → ${active.flightPrice}€ / persona (${active.flightPrice * meta.guests}€ tot.)`,
             ``,
             `🏠 ALLOGGIO (3 notti • ${active.stay.platform}):`,
@@ -411,112 +426,86 @@ export default function Homepage() {
 
     return (
         <div className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50/50 to-indigo-50 text-slate-900 pb-20">
-            {/* Sticky Header con Toggle Bagaglio sempre accessibile */}
-            <header className="sticky top-0 z-40 bg-linear-to-r from-slate-950 via-indigo-950 to-blue-950 text-white shadow-xl border-b border-white/10">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
-                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-                        <div className="flex items-center justify-between gap-3">
-                            <div
-                                onClick={() => setSelectedCityId(null)}
-                                className="flex items-center gap-3 cursor-pointer group"
-                            >
-                                <div className="p-2.5 bg-white/10 rounded-xl group-hover:bg-white/20 transition">
-                                    <Plane className="w-6 h-6 text-cyan-300" />
-                                </div>
-                                <div>
-                                    <div className="flex items-center gap-2">
-                                        <h1 className="text-lg sm:text-xl font-extrabold tracking-tight">
-                                            Viaggio Marzo 2027
-                                        </h1>
-                                        <span className="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full">
-                                            Target {targetBudget}€ (Max {maxBudget}€)
-                                        </span>
-                                    </div>
-                                    <p className="text-xs sm:text-sm text-blue-200">
-                                        {meta.period} • Da {meta.departureAirport} • {meta.guests} Persone
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+            {/* Header compatto: una riga, opzioni in un pannello apribile */}
+            <header className="sticky top-0 z-40 bg-slate-950 text-white shadow-lg border-b border-white/10">
+                <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+                    <button
+                        type="button"
+                        onClick={() => setSelectedCityId(null)}
+                        className="flex items-center gap-2 min-w-0 cursor-pointer"
+                    >
+                        <Plane className="w-5 h-5 text-cyan-300 shrink-0" />
+                        <span className="font-extrabold text-sm sm:text-base truncate">26–29 Mar 2027</span>
+                        <span className="hidden sm:inline text-xs text-blue-200">
+                            • {meta.guests} pers. da {meta.departureAirport.split(' ')[0]}
+                        </span>
+                    </button>
 
-                        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
-                            <button
-                                type="button"
-                                onClick={jumpToComparison}
-                                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-bold text-cyan-200 transition cursor-pointer"
-                            >
-                                <Scale className="w-4 h-4" />
-                                <span>Paragone ({compareIds.length}/3)</span>
-                            </button>
-                            {renderPriceModeToggle()}
-                            {renderCancelToggle()}
-                            {renderBaggageToggle()}
-                        </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            onClick={jumpToComparison}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-cyan-200 cursor-pointer"
+                        >
+                            <Scale className="w-4 h-4" />
+                            <span>{compareIds.length > 0 ? `${compareIds.length}/3` : 'Paragona'}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setOptionsOpen((o) => !o)}
+                            aria-expanded={optionsOpen}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                                optionsOpen ? 'bg-cyan-400 text-slate-950' : 'bg-white/10 hover:bg-white/20 text-white'
+                            }`}
+                        >
+                            {baggageMode === 'trolley' ? (
+                                <Luggage className="w-4 h-4" />
+                            ) : (
+                                <Backpack className="w-4 h-4" />
+                            )}
+                            <span>Opzioni</span>
+                        </button>
                     </div>
                 </div>
+
+                {optionsOpen && (
+                    <div className="border-t border-white/10 bg-slate-900">
+                        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center gap-2">
+                            {renderBaggageToggle()}
+                            {renderPriceModeToggle()}
+                            {renderCancelToggle()}
+                        </div>
+                    </div>
+                )}
             </header>
 
             {/* VISTA PRINCIPALE: CONFRONTO 5 METE */}
             {!selectedCity && (
                 <>
-                    {/* Hero Section */}
-                    <section className="relative overflow-hidden bg-linear-to-b from-indigo-950 via-blue-900 to-slate-900 text-white">
-                        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-                            <div className="max-w-4xl">
-                                <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm text-cyan-200 mb-4">
-                                    <Sparkles className="w-4 h-4 text-amber-300" />
-                                    <span>Preventivi aggiornati per 6 Persone • Obiettivo ≤ 400€ (Max 500€)</span>
-                                </div>
-                                <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
-                                    5 Mete a Confronto per il Gruppo da{' '}
-                                    <span className="text-transparent bg-clip-text bg-linear-to-r from-cyan-300 to-amber-300">
-                                        {meta.guests} Persone
-                                    </span>
-                                </h2>
-                                <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed mb-6">
-                                    Confronto per <strong>Venerdì 26 – Lunedì 29 Marzo 2027 (3 notti)</strong> con
-                                    partenza da <strong>Napoli (NAP)</strong>. Ogni meta include attrazioni più famose,
-                                    link ufficiali diretti a <strong>Booking.com</strong> e <strong>Airbnb</strong>{' '}
-                                    (zero ostelli), prospetto preventivo completo e <strong>paragone automatico tra
-                                    2 o 3 città</strong>.
-                                </p>
-
-                                {/* Pill Info */}
-                                <div className="flex flex-wrap gap-3 text-xs sm:text-sm">
-                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-white/10 rounded-xl border border-white/10">
-                                        <Calendar className="w-4 h-4 text-cyan-300" />
-                                        <span>Ven 26 – Lun 29 Mar 2027 (3 notti)</span>
-                                    </div>
-                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-white/10 rounded-xl border border-white/10">
-                                        <Users className="w-4 h-4 text-cyan-300" />
-                                        <span>{meta.guests} Adulti (prezzi a persona e ×{meta.guests})</span>
-                                    </div>
-                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 text-emerald-200 rounded-xl border border-emerald-400/30 font-semibold">
-                                        <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-                                        <span>Target ≤ {targetBudget}€ • Tetto max {maxBudget}€</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Nota Pasqua / Vantaggio 6 persone */}
-                            <div className="mt-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-300/30 flex items-start gap-3 max-w-4xl">
-                                <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
-                                <p className="text-xs sm:text-sm text-amber-100 leading-relaxed">
-                                    <strong>Nota importante:</strong> {meta.easterNote}
-                                    {meta.priceSources && (
-                                        <span className="block mt-1 text-amber-200/80">{meta.priceSources}</span>
-                                    )}
-                                    {meta.selectionNote && (
-                                        <span className="block mt-1 text-emerald-200">🛡️ {meta.selectionNote}</span>
-                                    )}
-                                    {priceMode === 'genius' && meta.geniusNote && (
-                                        <span className="block mt-1 text-blue-200">💎 {meta.geniusNote}</span>
-                                    )}
-                                    {meta.cancellationNote && (
-                                        <span className="block mt-1 text-teal-200">↩️ {meta.cancellationNote}</span>
-                                    )}
-                                </p>
-                            </div>
+                    {/* Hero compatto */}
+                    <section className="bg-linear-to-b from-indigo-950 to-slate-900 text-white">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+                            <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
+                                5 mete per {meta.guests}, da Napoli
+                            </h2>
+                            <p className="mt-2 text-sm sm:text-base text-blue-100/90">
+                                Ven 26 – Lun 29 marzo 2027 (3 notti) • volo A/R + alloggio, prezzi a persona • obiettivo
+                                ≤ {targetBudget}€ (max {maxBudget}
+                                €)
+                            </p>
+                            <details className="mt-3 text-xs sm:text-sm text-blue-100/80">
+                                <summary className="cursor-pointer font-semibold text-amber-200">
+                                    ⚠️ Pasqua: prezzi alti • come calcoliamo i prezzi
+                                </summary>
+                                <ul className="mt-2 space-y-1 list-disc pl-5">
+                                    <li>{meta.easterNote}</li>
+                                    {meta.flightNote && <li>{meta.flightNote}</li>}
+                                    {meta.selectionNote && <li>{meta.selectionNote}</li>}
+                                    {meta.geniusNote && <li>{meta.geniusNote}</li>}
+                                    {meta.cancellationNote && <li>{meta.cancellationNote}</li>}
+                                    {meta.priceSources && <li>{meta.priceSources}</li>}
+                                </ul>
+                            </details>
                         </div>
                     </section>
 
@@ -531,15 +520,9 @@ export default function Homepage() {
                                     <div>
                                         <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-1.5">
                                             <Scale className="w-4 h-4" />
-                                            Comparatore Automatico Fianco a Fianco (2 o 3 Città)
+                                            Paragone
                                         </div>
-                                        <h3 className="text-2xl sm:text-3xl font-black">
-                                            Seleziona fino a 3 Mete e Confrontale in Automatico
-                                        </h3>
-                                        <p className="text-xs sm:text-sm text-blue-200 mt-1">
-                                            Clicca sulle città qui sotto (minimo 2, massimo 3) per generare subito il
-                                            paragone completo di costi, voli, alloggi, clima e attrazioni.
-                                        </p>
+                                        <h3 className="text-xl sm:text-2xl font-black">Scegli 2 o 3 mete da confrontare</h3>
                                     </div>
 
                                     <div className="flex flex-wrap items-center gap-2">
@@ -614,8 +597,7 @@ export default function Homepage() {
                                 <div className="p-8 text-center text-slate-600 bg-slate-50/70">
                                     <Scale className="w-10 h-10 text-indigo-400 mx-auto mb-2" />
                                     <p className="font-bold text-slate-800">
-                                        Seleziona almeno 2 città (massimo 3) dai pulsanti sopra per vedere il paragone
-                                        automatico fianco a fianco.
+                                        Scegli almeno 2 città.
                                     </p>
                                 </div>
                             ) : (() => {
@@ -851,18 +833,8 @@ export default function Homepage() {
                                 <div>
                                     <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
                                         <Award className="w-6 h-6 text-indigo-600" />
-                                        Classifica Completa delle 5 Mete ({meta.guests} Persone)
+                                        Classifica
                                     </h3>
-                                    <p className="text-sm text-slate-600 mt-1">
-                                        Prezzi in modalità{' '}
-                                        <strong className="text-indigo-700">
-                                            {baggageMode === 'trolley'
-                                                ? 'Zainetto + Trolley 10 kg'
-                                                : 'Solo Zainetto'}
-                                        </strong>{' '}
-                                        • Usa la colonna <strong>Paragona</strong> per aggiungere/rimuovere città dal
-                                        confronto
-                                    </p>
                                 </div>
 
                                 {/* Filtri Rapidi */}
@@ -998,12 +970,8 @@ export default function Homepage() {
                         <section className="space-y-6">
                             <div>
                                 <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                                    Schede Complete delle 5 Destinazioni
+                                    Le 5 mete
                                 </h3>
-                                <p className="text-slate-600 text-sm sm:text-base">
-                                    Clicca su una meta per esplorare voli, alloggi, le 6 attrazioni più famose e il
-                                    prospetto preventivo finale
-                                </p>
                             </div>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -1083,27 +1051,6 @@ export default function Homepage() {
                                                     <p className="text-sm text-slate-600 leading-relaxed">
                                                         {city.whyChoose}
                                                     </p>
-
-                                                    {/* Preview Attrazioni più famose sulla Card */}
-                                                    <div>
-                                                        <div className="text-xs font-bold uppercase text-slate-500 mb-2 flex items-center gap-1.5">
-                                                            <Camera className="w-3.5 h-3.5 text-indigo-600" />
-                                                            Attrazioni più famose:
-                                                        </div>
-                                                        <div className="flex flex-wrap gap-1.5">
-                                                            {city.attractions.slice(0, 4).map((att, idx) => (
-                                                                <span
-                                                                    key={idx}
-                                                                    className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold"
-                                                                >
-                                                                    {att.name.split('(&')[0].trim()}
-                                                                </span>
-                                                            ))}
-                                                            <span className="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
-                                                                +{city.attractions.length - 4} altre
-                                                            </span>
-                                                        </div>
-                                                    </div>
 
                                                     {/* Barra Budget Target 400€ / Max 500€ */}
                                                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
@@ -1202,11 +1149,10 @@ export default function Homepage() {
                                             {/* Footer Card */}
                                             <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                                                 <div className="text-xs text-slate-600 font-medium">
-                                                    {city.attractions.length} attrazioni top • {city.flights.length} voli •{' '}
-                                                    {city.accommodations.length} alloggi
+                                                    {city.flights.length} voli • {city.accommodations.length} alloggi
                                                 </div>
                                                 <span className="text-sm font-extrabold text-indigo-600 group-hover:translate-x-1 transition-transform">
-                                                    Esplora & vedi preventivo →
+                                                    Apri →
                                                 </span>
                                             </div>
                                         </div>
@@ -1309,19 +1255,10 @@ export default function Homepage() {
 
                         {/* SEZIONE ATTRAZIONI PIÙ BELLE E PIÙ CONOSCIUTE */}
                         <section className="space-y-5">
-                            <div>
-                                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1">
-                                    <Camera className="w-4 h-4" />
-                                    Cosa vedere assolutamente
-                                </div>
-                                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                                    Le Attrazioni Più Belle e Famosissime di {selectedCity.name}
-                                </h3>
-                                <p className="text-sm text-slate-600">
-                                    I luoghi simbolo imperdibili per il weekend lungo, con prezzi indicativi dei
-                                    biglietti e consigli pratici
-                                </p>
-                            </div>
+                            <h3 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                                <Camera className="w-6 h-6 text-indigo-600" />
+                                Cosa vedere
+                            </h3>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {selectedCity.attractions.map((att, idx) => (
@@ -1352,7 +1289,7 @@ export default function Homepage() {
                                                 <h4 className="text-lg font-extrabold text-slate-900 leading-snug">
                                                     {att.name}
                                                 </h4>
-                                                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
                                                     {att.description}
                                                 </p>
                                             </div>
@@ -1381,9 +1318,7 @@ export default function Homepage() {
                                     1. Scegli il Volo da Napoli (NAP ⇄ {selectedCity.airportCode})
                                 </h3>
                                 <p className="text-sm text-slate-600">
-                                    Clicca su un volo per aggiornare automaticamente il preventivo finale in fondo alla
-                                    pagina • Usa il toggle in alto per <strong>Zainetto</strong> vs{' '}
-                                    <strong>+Trolley 10 kg</strong>
+                                    Prezzo A/R a persona con l’orario di ritorno selezionato.
                                 </p>
                             </div>
 
@@ -1447,13 +1382,56 @@ export default function Homepage() {
                                                             {flight.departureTime}
                                                         </span>
                                                     </div>
-                                                    <div className="flex justify-between">
-                                                        <span className="text-slate-500 font-medium">
-                                                            Ritorno ({flight.returnDate}):
-                                                        </span>
-                                                        <span className="font-bold text-slate-900">
-                                                            {flight.returnTime}
-                                                        </span>
+                                                    <div>
+                                                        <div className="text-slate-500 font-medium mb-1.5">
+                                                            Ritorno ({flight.returnDate}) • scegli l’orario:
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            {flight.returnOptions.map((r) => {
+                                                                const chosen = flight.returnChoice?.id === r.id;
+                                                                const base = flight.returnOptions[0].priceBackpack;
+                                                                const diff = r.priceBackpack - base;
+                                                                return (
+                                                                    <button
+                                                                        key={r.id}
+                                                                        type="button"
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation();
+                                                                            setCustomReturnByFlight((prev) => ({
+                                                                                ...prev,
+                                                                                [flight.id]: r.id
+                                                                            }));
+                                                                            setCustomFlightByCity((prev) => ({
+                                                                                ...prev,
+                                                                                [selectedCity.id]: flight.id
+                                                                            }));
+                                                                        }}
+                                                                        className={`w-full text-left rounded-lg border px-2.5 py-1.5 text-xs flex items-center justify-between gap-2 cursor-pointer ${
+                                                                            chosen
+                                                                                ? 'border-blue-500 bg-blue-100/70'
+                                                                                : 'border-slate-200 bg-white hover:border-blue-300'
+                                                                        }`}
+                                                                    >
+                                                                        <span>
+                                                                            <span className="font-bold text-slate-900">
+                                                                                {chosen ? '● ' : '○ '}
+                                                                                {r.time}
+                                                                            </span>{' '}
+                                                                            <span className="text-slate-500">
+                                                                                {r.airline} • {r.route}
+                                                                                {r.separateTickets &&
+                                                                                    ' • biglietti separati'}
+                                                                            </span>
+                                                                        </span>
+                                                                        <span className="font-extrabold text-slate-800 shrink-0">
+                                                                            {diff === 0
+                                                                                ? `${r.priceBackpack}€`
+                                                                                : `+${diff}€`}
+                                                                        </span>
+                                                                    </button>
+                                                                );
+                                                            })}
+                                                        </div>
                                                     </div>
                                                 </div>
 
@@ -1507,12 +1485,8 @@ export default function Homepage() {
                                 <div>
                                     <h3 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
                                         <Home className="w-6 h-6 text-purple-600" />
-                                        2. Scegli Casa o Hotel ({meta.guests} Persone • Zero Ostelli)
+                                        2. Scegli l’alloggio
                                     </h3>
-                                    <p className="text-sm text-slate-600">
-                                        Clicca su un alloggio per inserirlo nel preventivo finale • Link diretti
-                                        ufficiali a Booking.com e Airbnb
-                                    </p>
                                 </div>
 
                                 <div className="flex flex-wrap items-center gap-2.5">
@@ -1522,7 +1496,7 @@ export default function Homepage() {
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-md transition"
                                     >
-                                        <span>Cerca tutti su Booking.com ({meta.guests} ospiti)</span>
+                                        <span>Altri su Booking (voto 8+, {meta.guests} ospiti)</span>
                                         <ExternalLink className="w-4 h-4" />
                                     </a>
                                     <a
@@ -1531,7 +1505,7 @@ export default function Homepage() {
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-md transition"
                                     >
-                                        <span>Cerca tutti su Airbnb ({meta.guests} ospiti)</span>
+                                        <span>Altri su Airbnb ({meta.guests} ospiti)</span>
                                         <ExternalLink className="w-4 h-4" />
                                     </a>
                                 </div>
@@ -1862,8 +1836,7 @@ export default function Homepage() {
                                             Preventivo {selectedCity.flag} {selectedCity.name} — {meta.guests} Persone
                                         </h3>
                                         <p className="text-xs sm:text-sm text-blue-200 mt-1">
-                                            {meta.period} ({meta.nights} notti) • Partenza da {meta.departureAirport} •
-                                            Si aggiorna cliccando sui voli e sugli alloggi qui sopra
+                                            {meta.period} ({meta.nights} notti) • da {meta.departureAirport}
                                         </p>
                                     </div>
 
@@ -1904,6 +1877,111 @@ export default function Homepage() {
 
                             {/* Tabella Voci del Preventivo */}
                             <div className="p-6 sm:p-8 space-y-6">
+                                {/* Componi il preventivo: scelte libere di volo, ritorno, alloggio e opzioni */}
+                                <div className="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4">
+                                    <div className="text-sm font-extrabold text-indigo-900 mb-3">
+                                        Componi il tuo preventivo
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                                        <label className="flex flex-col gap-1 font-semibold text-slate-600">
+                                            Volo di andata (ven 26)
+                                            <select
+                                                value={active.flight.id}
+                                                onChange={(e) =>
+                                                    setCustomFlightByCity((prev) => ({
+                                                        ...prev,
+                                                        [selectedCity.id]: e.target.value
+                                                    }))
+                                                }
+                                                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-900"
+                                            >
+                                                {selectedCity.flights.map((f) => (
+                                                    <option key={f.id} value={f.id}>
+                                                        {f.departureTime} • {f.airline} •{' '}
+                                                        {f.direct ? 'diretto' : 'scalo'}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </label>
+                                        <label className="flex flex-col gap-1 font-semibold text-slate-600">
+                                            Ritorno (lun 29) • prezzo A/R
+                                            <select
+                                                value={active.flight.returnChoice?.id ?? ''}
+                                                onChange={(e) =>
+                                                    setCustomReturnByFlight((prev) => ({
+                                                        ...prev,
+                                                        [active.flight.id]: e.target.value
+                                                    }))
+                                                }
+                                                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-900"
+                                            >
+                                                {(active.flight.returnOptions || []).map((r) => (
+                                                    <option key={r.id} value={r.id}>
+                                                        {r.time} • {r.airline} •{' '}
+                                                        {baggageMode === 'trolley'
+                                                            ? r.priceTrolley
+                                                            : r.priceBackpack}
+                                                        €
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </label>
+                                        <label className="flex flex-col gap-1 font-semibold text-slate-600">
+                                            Alloggio
+                                            <select
+                                                value={active.stay.id}
+                                                onChange={(e) =>
+                                                    setCustomStayByCity((prev) => ({
+                                                        ...prev,
+                                                        [selectedCity.id]: e.target.value
+                                                    }))
+                                                }
+                                                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-900"
+                                            >
+                                                {selectedCity.accommodations.map((st) => (
+                                                    <option key={st.id} value={st.id}>
+                                                        {st.name} • {st.pricePerPerson}€ a testa
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </label>
+                                        <label className="flex flex-col gap-1 font-semibold text-slate-600">
+                                            Bagaglio
+                                            <select
+                                                value={baggageMode}
+                                                onChange={(e) => setBaggageMode(e.target.value)}
+                                                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-900"
+                                            >
+                                                <option value="backpack">Solo zainetto</option>
+                                                <option value="trolley">Zainetto + trolley 10 kg</option>
+                                            </select>
+                                        </label>
+                                        <label className="flex flex-col gap-1 font-semibold text-slate-600">
+                                            Tariffa alloggio
+                                            <select
+                                                value={cancelMode ?? ''}
+                                                onChange={(e) => setCancelMode(e.target.value || null)}
+                                                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-900"
+                                            >
+                                                <option value="">La più economica</option>
+                                                <option value="free">Cancellazione gratuita</option>
+                                                <option value="nr">Non rimborsabile</option>
+                                            </select>
+                                        </label>
+                                        <label className="flex flex-col gap-1 font-semibold text-slate-600">
+                                            Prezzi
+                                            <select
+                                                value={priceMode}
+                                                onChange={(e) => setPriceMode(e.target.value)}
+                                                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-900"
+                                            >
+                                                <option value="genius">Genius 2 (se prenota chi ha Genius)</option>
+                                                <option value="public">Pubblici</option>
+                                            </select>
+                                        </label>
+                                    </div>
+                                </div>
+
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
@@ -1929,7 +2007,7 @@ export default function Homepage() {
                                                 <td className="py-4 px-4 align-top text-xs sm:text-sm text-slate-700 space-y-1">
                                                     <div>
                                                         <strong>Andata:</strong> {active.flight.departureDate} ({active.flight.departureTime}) •{' '}
-                                                        <strong>Ritorno:</strong> {active.flight.returnDate} ({active.flight.returnTime})
+                                                        <strong>Ritorno:</strong> {active.flight.returnDate} ({active.flight.returnLabel || active.flight.returnTime})
                                                     </div>
                                                     <div className="text-xs text-blue-700 font-semibold">
                                                         Bagaglio scelto ({baggageMode === 'trolley' ? 'Zainetto + Trolley 10kg' : 'Solo Zainetto'}):{' '}

@@ -9,12 +9,13 @@ export const tripMeta = {
     targetBudgetPerPerson: 400,
     budgetPerPerson: 500,
     departureAirport: 'Napoli Capodichino (NAP)',
-    easterNote: 'Il weekend 26–29 marzo 2027 coincide con la Pasqua (Venerdì Santo – Pasquetta): i prezzi sono più alti del solito, soprattutto ad Amsterdam e Siviglia. Tutti i prezzi qui sotto sono stati verificati il 7 dicembre 2026 su Booking.com (alloggi, 6 adulti, 3 notti) e Google Voli (A/R per persona, tariffa base). Cambiano ogni giorno: controllate sempre il link prima di prenotare.',
+    easterNote: '26–29 marzo 2027 è Pasqua: prezzi più alti del solito. Prezzi verificati il 7 dicembre 2026, cambiano ogni giorno: controllate il link prima di prenotare.',
     lastUpdated: 'Verificato il 7 dicembre 2026',
     priceSources: 'Alloggi: Booking.com • Voli: Google Voli (tariffa base). Supplementi trolley = stima.',
-    selectionNote: 'Mostriamo solo alloggi con voto Booking ≥ 8, almeno 100 recensioni, entro 3 km dal centro, non ostelli, con prezzo e disponibilità verificati per 6 adulti nelle date esatte.',
-    geniusNote: 'I prezzi "Genius" valgono solo se prenota chi ha l’account Booking Genius livello 2.',
-    cancellationNote: 'Non rimborsabile = paghi subito e non riavrai i soldi se annulli. Cancellazione gratuita = costa di più ma puoi annullare fino a pochi giorni prima.'
+    selectionNote: 'Alloggi: voto ≥ 8, almeno 100 recensioni, entro 3 km dal centro, niente ostelli.',
+    geniusNote: 'Prezzi Genius: solo se prenota chi ha Booking Genius livello 2.',
+    cancellationNote: 'Non rimborsabile costa meno ma non si annulla; cancellazione gratuita costa di più.',
+    flightNote: 'Volo = andata + ritorno a persona, tariffa base, con l’orario di ritorno scelto.'
 };
 
 export const destinations = [
@@ -25,7 +26,7 @@ export const destinations = [
         flag: '🇪🇸',
         airportCode: 'MAD',
         rank: 1,
-        badge: '🏆 #1 Voli diretti + centro • da ~342€',
+        badge: '🏆 #1 Voli diretti + centro',
         valueScore: 9.4,
         proximityScore: '10/10 • Sol / Plaza Mayor / Gran Vía',
         weatherMarch: '17°C / 7°C • Soleggiato e primaverile',
@@ -36,8 +37,8 @@ export const destinations = [
             'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1200&q=80',
             'https://images.unsplash.com/photo-1574556462575-eb106a5865a0?auto=format&fit=crop&w=1200&q=80'
         ],
-        description: 'Madrid ha 3 voli diretti da Napoli (Ryanair, Wizz Air, Iberia) e appartamenti per 6 con voto ≥ 8 e centinaia di recensioni da circa 814–880€ totali (136–147€ a testa per 3 notti). Volo + casa da circa 342€ a persona (verificato il 7 dicembre 2026).',
-        whyChoose: 'Unica meta con 3 voli diretti e alloggi affidabili (voto ≥ 8, oltre 200 recensioni) sotto i 150€ a testa: totale realistico 342–380€ a persona solo zainetto.',
+        description: '3 voli diretti da Napoli e appartamenti affidabili vicino al centro.',
+        whyChoose: 'Unica meta con 3 voli diretti e alloggi affidabili sotto i 150€ a testa.',
         airportTransfer: 'Metro Linea 8 o Cercanías C1/C10 in 25 min (~5€ a testa, ~10€ A/R), oppure 2 Taxi/Uber a tariffa fissa centro (33€ × 2 = 11€ a testa a tratta).',
         nightlife: {
             rating: 'Leggendaria',
@@ -111,13 +112,13 @@ export const destinations = [
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg/960px-2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg'
             }
         ],
-        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Madrid%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Madrid&dest_id=-390625&dest_type=city&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&group_children=0&no_rooms=1&selected_currency=EUR&nflt=review_score%3D80',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Madrid--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
         flights: [
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '20:00 – 22:35',
                 recommended: true,
                 id: 'mad-w6',
                 airline: 'Wizz Air',
@@ -130,12 +131,50 @@ export const destinations = [
                 tag: 'Arrivo venerdì sera, buon prezzo',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Solo borsa piccola sotto il sedile (40×30×20 cm)',
-                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento stimato ~30€/tratta)'
+                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento stimato ~30€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'mad-w6-r1',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto',
+                        priceBackpack: 215,
+                        priceTrolley: 275,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'mad-w6-r2',
+                        time: '12:50 – 15:25',
+                        airline: 'Ryanair',
+                        route: 'Diretto',
+                        priceBackpack: 244,
+                        priceTrolley: 299,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'mad-w6-r3',
+                        time: '11:30 – 14:05',
+                        airline: 'Iberia Express',
+                        route: 'Diretto',
+                        priceBackpack: 260,
+                        priceTrolley: 290,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'mad-w6-r4',
+                        time: '20:15 – 22:45',
+                        airline: 'Iberia Express',
+                        route: 'Diretto',
+                        priceBackpack: 319,
+                        priceTrolley: 349,
+                        separateTickets: true
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '20:00 – 22:35',
                 recommended: false,
                 id: 'mad-fr',
                 airline: 'Ryanair',
@@ -144,16 +183,54 @@ export const destinations = [
                 stopsLabel: 'Diretto (2h 45m)',
                 departureTime: '20:25 – 23:10',
                 priceBackpack: 206,
-                priceTrolley: 256,
+                priceTrolley: 261,
                 tag: 'Il più economico',
                 bookingUrl: 'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-26&dateIn=2027-03-29&originIata=NAP&destinationIata=MAD',
                 baggageNoteBackpack: 'Solo borsa piccola sotto il sedile (40×20×25 cm)',
-                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)'
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'mad-fr-r1',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto',
+                        priceBackpack: 206,
+                        priceTrolley: 261,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'mad-fr-r2',
+                        time: '12:50 – 15:25',
+                        airline: 'Ryanair',
+                        route: 'Diretto',
+                        priceBackpack: 235,
+                        priceTrolley: 285,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'mad-fr-r3',
+                        time: '11:30 – 14:05',
+                        airline: 'Iberia Express',
+                        route: 'Diretto',
+                        priceBackpack: 251,
+                        priceTrolley: 276,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'mad-fr-r4',
+                        time: '20:15 – 22:45',
+                        airline: 'Iberia Express',
+                        route: 'Diretto',
+                        priceBackpack: 310,
+                        priceTrolley: 335,
+                        separateTickets: true
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '20:00 – 22:35',
                 recommended: false,
                 id: 'mad-ib',
                 airline: 'Iberia',
@@ -162,11 +239,49 @@ export const destinations = [
                 stopsLabel: 'Diretto (2h 45m)',
                 departureTime: '06:00 – 08:45',
                 priceBackpack: 261,
-                priceTrolley: 261,
+                priceTrolley: 291,
                 tag: 'Venerdì pieno a Madrid',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa personale + trolley 8 kg di solito inclusi nella tariffa Light (verificare)',
-                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)'
+                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)',
+                returnOptions: [
+                    {
+                        id: 'mad-ib-r1',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto',
+                        priceBackpack: 261,
+                        priceTrolley: 291,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'mad-ib-r2',
+                        time: '11:30 – 14:05',
+                        airline: 'Iberia',
+                        route: 'Diretto',
+                        priceBackpack: 288,
+                        priceTrolley: 288,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'mad-ib-r3',
+                        time: '12:50 – 15:25',
+                        airline: 'Ryanair',
+                        route: 'Diretto',
+                        priceBackpack: 290,
+                        priceTrolley: 315,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'mad-ib-r4',
+                        time: '20:15 – 22:45',
+                        airline: 'Iberia',
+                        route: 'Diretto',
+                        priceBackpack: 343,
+                        priceTrolley: 343,
+                        separateTickets: false
+                    }
+                ]
             }
         ],
         accommodations: [
@@ -290,7 +405,7 @@ export const destinations = [
         flag: '🇵🇹',
         airportCode: 'LIS',
         rank: 2,
-        badge: '🥈 #2 Alloggi più economici • da ~337€ (1 scalo)',
+        badge: '🥈 #2 Alloggi più economici',
         valueScore: 9.1,
         proximityScore: '9.8/10 • A 150m da Piazza Rossio / Restauradores',
         weatherMarch: '19°C / 11°C • Mite e luminosa sull’oceano',
@@ -301,8 +416,8 @@ export const destinations = [
             'https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=1200&q=80',
             'https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=1200&q=80'
         ],
-        description: 'Da Napoli non ci sono voli diretti per Lisbona in queste date: si vola con 1 scalo (SWISS via Zurigo, Lufthansa via Monaco) da circa 235–270€ A/R. In compenso gli appartamenti per 6 tra Chiado e Bairro Alto costano 612–672€ totali (102–112€ a testa). Totale da circa 337€ a persona (verificato il 7 dicembre 2026).',
-        whyChoose: 'Alloggi più economici di tutte le mete, in pieno Chiado/Bairro Alto. Unico difetto: nessun volo diretto, almeno 5h di viaggio.',
+        description: 'Nessun volo diretto (1 scalo), ma gli appartamenti più economici, tra Chiado e Bairro Alto.',
+        whyChoose: 'Alloggi più economici, in pieno centro. Contro: nessun volo diretto.',
         airportTransfer: 'Aeroporto a circa 7 km dal centro: metro linea rossa + verde (~2€ a tratta) oppure 2 Uber/Bolt (~15–20€ a auto a tratta).',
         nightlife: {
             rating: 'Molto vivace',
@@ -376,13 +491,13 @@ export const destinations = [
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg/960px-Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg'
             }
         ],
-        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Lisbona%2C+Portogallo&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Lisbona&dest_id=-2167973&dest_type=city&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&group_children=0&no_rooms=1&selected_currency=EUR&nflt=review_score%3D80',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Lisbona--Portogallo/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
         flights: [
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '05:55 – 18:40',
                 recommended: true,
                 id: 'lis-lx',
                 airline: 'SWISS',
@@ -395,12 +510,50 @@ export const destinations = [
                 tag: 'Scalo breve (45 min)',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20LIS%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa personale + trolley 8 kg di solito inclusi nella tariffa Light (verificare)',
-                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)'
+                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)',
+                returnOptions: [
+                    {
+                        id: 'lis-lx-r1',
+                        time: '05:55 – 18:40',
+                        airline: 'SWISS',
+                        route: '1 scalo ZRH (attesa 7h)',
+                        priceBackpack: 250,
+                        priceTrolley: 250,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-lx-r2',
+                        time: '12:35 – 22:40',
+                        airline: 'Lufthansa',
+                        route: '1 scalo FRA (4h)',
+                        priceBackpack: 279,
+                        priceTrolley: 279,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-lx-r3',
+                        time: '05:55 – 14:05',
+                        airline: 'SWISS / Edelweiss',
+                        route: '1 scalo ZRH (2h 30m)',
+                        priceBackpack: 280,
+                        priceTrolley: 280,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-lx-r4',
+                        time: '12:05 – 18:40',
+                        airline: 'SWISS',
+                        route: '1 scalo ZRH (1h)',
+                        priceBackpack: 362,
+                        priceTrolley: 362,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '05:55 – 18:40',
                 recommended: false,
                 id: 'lis-lh',
                 airline: 'Lufthansa',
@@ -413,12 +566,59 @@ export const destinations = [
                 tag: 'Per chi lavora venerdì',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20LIS%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa personale + trolley 8 kg di solito inclusi nella tariffa Light (verificare)',
-                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)'
+                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)',
+                returnOptions: [
+                    {
+                        id: 'lis-lh-r1',
+                        time: '05:55 – 18:40',
+                        airline: 'SWISS',
+                        route: '1 scalo ZRH (attesa 7h)',
+                        priceBackpack: 270,
+                        priceTrolley: 270,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-lh-r2',
+                        time: '07:25 – 22:40',
+                        airline: 'Lufthansa',
+                        route: '1 scalo FRA (attesa 9h)',
+                        priceBackpack: 279,
+                        priceTrolley: 279,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-lh-r3',
+                        time: '12:35 – 22:40',
+                        airline: 'Lufthansa',
+                        route: '1 scalo FRA (4h)',
+                        priceBackpack: 300,
+                        priceTrolley: 300,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-lh-r4',
+                        time: '05:55 – 14:05',
+                        airline: 'SWISS / Edelweiss',
+                        route: '1 scalo ZRH (2h 30m)',
+                        priceBackpack: 300,
+                        priceTrolley: 300,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-lh-r5',
+                        time: '12:05 – 18:40',
+                        airline: 'SWISS',
+                        route: '1 scalo ZRH (1h)',
+                        priceBackpack: 382,
+                        priceTrolley: 382,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '05:55 – 18:40',
                 recommended: false,
                 id: 'lis-az',
                 airline: 'ITA + SWISS',
@@ -431,7 +631,54 @@ export const destinations = [
                 tag: 'Il più economico, ma 2 scali',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20LIS%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa personale + trolley 8 kg di solito inclusi nella tariffa Light (verificare)',
-                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)'
+                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)',
+                returnOptions: [
+                    {
+                        id: 'lis-az-r1',
+                        time: '05:55 – 18:40',
+                        airline: 'SWISS',
+                        route: '1 scalo ZRH (attesa 7h)',
+                        priceBackpack: 235,
+                        priceTrolley: 235,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-az-r2',
+                        time: '07:25 – 22:40',
+                        airline: 'Lufthansa',
+                        route: '1 scalo FRA (attesa 9h)',
+                        priceBackpack: 243,
+                        priceTrolley: 243,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-az-r3',
+                        time: '05:55 – 14:05',
+                        airline: 'SWISS / Edelweiss',
+                        route: '1 scalo ZRH (2h 30m)',
+                        priceBackpack: 273,
+                        priceTrolley: 273,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-az-r4',
+                        time: '12:35 – 22:40',
+                        airline: 'Lufthansa',
+                        route: '1 scalo FRA (4h)',
+                        priceBackpack: 281,
+                        priceTrolley: 281,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'lis-az-r5',
+                        time: '12:05 – 18:40',
+                        airline: 'SWISS',
+                        route: '1 scalo ZRH (1h)',
+                        priceBackpack: 379,
+                        priceTrolley: 379,
+                        separateTickets: false
+                    }
+                ]
             }
         ],
         accommodations: [
@@ -556,7 +803,7 @@ export const destinations = [
         flag: '🇪🇸',
         airportCode: 'VLC',
         rank: 3,
-        badge: '🥉 #3 Voli diretti • da ~349€',
+        badge: '🥉 #3 Voli diretti',
         valueScore: 9,
         proximityScore: '9.8/10 • El Carmen / Plaza del Ayuntamiento',
         weatherMarch: '20°C / 10°C • Clima mediterraneo top',
@@ -567,8 +814,8 @@ export const destinations = [
             'https://images.unsplash.com/photo-1558642084-fd07fae5282e?auto=format&fit=crop&w=1200&q=80',
             'https://images.unsplash.com/photo-1562883676-8c7feb83f09b?auto=format&fit=crop&w=1200&q=80'
         ],
-        description: 'Valencia ha 2 voli diretti da Napoli (Wizz Air e Ryanair) da 235€ A/R. Gli appartamenti per 6 affidabili (voto ≥ 8, oltre 100 recensioni) partono da circa 683€ totali, appena oltre i Giardini del Turia. Totale da circa 349€ a persona (verificato il 7 dicembre 2026).',
-        whyChoose: 'Voli diretti a orari comodi e appartamenti a 1 km dal centro storico: si va a piedi o in bici lungo il Turia.',
+        description: '2 voli diretti e appartamenti affidabili a 15–20 minuti a piedi dal centro storico.',
+        whyChoose: 'Voli diretti e appartamenti a 1–2 km dal centro.',
         airportTransfer: 'Metro Linee 3 o 5 diretta dall’aeroporto a Xàtiva / Colón in 20 minuti (~4,80€ a tratta, ~10€ A/R), oppure 2 taxi (~22€ × 2 = ~7€ a persona).',
         nightlife: {
             rating: 'Molto buona',
@@ -642,13 +889,13 @@ export const destinations = [
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Playa_de_la_Malvarrosa_%28Valencia%29_01.jpg/960px-Playa_de_la_Malvarrosa_%28Valencia%29_01.jpg'
             }
         ],
-        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Valencia%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Valencia&dest_id=-406131&dest_type=city&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&group_children=0&no_rooms=1&selected_currency=EUR&nflt=review_score%3D80',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Valencia--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
         flights: [
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '09:30 – 11:40',
                 recommended: true,
                 id: 'vlc-w6',
                 airline: 'Wizz Air',
@@ -661,12 +908,23 @@ export const destinations = [
                 tag: 'Il più economico diretto',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20VLC%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Solo borsa piccola sotto il sedile (40×30×20 cm)',
-                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento stimato ~30€/tratta)'
+                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento stimato ~30€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'vlc-w6-r1',
+                        time: '09:30 – 11:40',
+                        airline: 'Wizz Air',
+                        route: 'Diretto',
+                        priceBackpack: 235,
+                        priceTrolley: 295,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '15:55 – 18:05',
                 recommended: false,
                 id: 'vlc-fr',
                 airline: 'Ryanair',
@@ -674,17 +932,28 @@ export const destinations = [
                 direct: true,
                 stopsLabel: 'Diretto (2h 15m)',
                 departureTime: '11:05 – 13:20',
-                priceBackpack: 287,
-                priceTrolley: 337,
+                priceBackpack: 299,
+                priceTrolley: 349,
                 tag: 'Alternativa diretta',
                 bookingUrl: 'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-26&dateIn=2027-03-29&originIata=NAP&destinationIata=VLC',
                 baggageNoteBackpack: 'Solo borsa piccola sotto il sedile (40×20×25 cm)',
-                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)'
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'vlc-fr-r1',
+                        time: '15:55 – 18:05',
+                        airline: 'Ryanair',
+                        route: 'Diretto',
+                        priceBackpack: 299,
+                        priceTrolley: 349,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '06:00 – 18:40',
                 recommended: false,
                 id: 'vlc-lh',
                 airline: 'Lufthansa',
@@ -697,7 +966,45 @@ export const destinations = [
                 tag: 'Lungo, ma trolley incluso',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20VLC%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa personale + trolley 8 kg di solito inclusi nella tariffa Light (verificare)',
-                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)'
+                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)',
+                returnOptions: [
+                    {
+                        id: 'vlc-lh-r1',
+                        time: '06:00 – 18:40',
+                        airline: 'SWISS',
+                        route: '1 scalo ZRH (attesa 8h 50m)',
+                        priceBackpack: 243,
+                        priceTrolley: 243,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'vlc-lh-r2',
+                        time: '12:45 – 22:40',
+                        airline: 'Lufthansa',
+                        route: '1 scalo FRA (5h 20m)',
+                        priceBackpack: 268,
+                        priceTrolley: 268,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'vlc-lh-r3',
+                        time: '06:00 – 14:05',
+                        airline: 'SWISS / Edelweiss',
+                        route: '1 scalo ZRH (4h 15m)',
+                        priceBackpack: 298,
+                        priceTrolley: 298,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'vlc-lh-r4',
+                        time: '12:45 – 18:10',
+                        airline: 'Lufthansa',
+                        route: '1 scalo FRA (50m)',
+                        priceBackpack: 334,
+                        priceTrolley: 334,
+                        separateTickets: false
+                    }
+                ]
             }
         ],
         accommodations: [
@@ -821,7 +1128,7 @@ export const destinations = [
         flag: '🇪🇸',
         airportCode: 'SVQ',
         rank: 4,
-        badge: '⚠️ #4 Semana Santa • da ~463€',
+        badge: '⚠️ #4 Semana Santa',
         valueScore: 7.6,
         proximityScore: '9.7/10 • Casco Antiguo / Las Setas / Santa Cruz',
         weatherMarch: '23°C / 11°C • Caldo primaverile andaluso',
@@ -832,8 +1139,8 @@ export const destinations = [
             'https://images.unsplash.com/photo-1509840841025-9088ba78a826?auto=format&fit=crop&w=1200&q=80',
             'https://images.unsplash.com/photo-1574015974293-817f0ebebb74?auto=format&fit=crop&w=1200&q=80'
         ],
-        description: 'Il 26–29 marzo 2027 è Semana Santa: gli alloggi affidabili in centro costano molto. Il più economico con voto ≥ 8 e molte recensioni è El Salvador Suites, a 450 m dalla Cattedrale, a circa 1.276€ totali (213€ a testa). Con il volo Vueling via Barcellona il totale parte da circa 463€ a persona (verificato il 7 dicembre 2026).',
-        whyChoose: 'Le processioni della Semana Santa sono uno spettacolo unico, ma con alloggi affidabili si supera il target dei 400€.',
+        description: 'È Semana Santa: processioni uniche, ma alloggi e voli cari.',
+        whyChoose: 'Semana Santa unica, ma si supera il budget.',
         airportTransfer: 'Bus speciale EA diretto in centro in 30 min (5€ a tratta = 10€ A/R) o 2 taxi a tariffa fissa (~30€ × 2 = 10€ a persona a tratta).',
         nightlife: {
             rating: 'Molto vivace',
@@ -907,13 +1214,13 @@ export const destinations = [
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sevilla-3-12_%2848040411218%29.jpg/960px-Sevilla-3-12_%2848040411218%29.jpg'
             }
         ],
-        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Siviglia%2C+Spagna&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Siviglia&dest_id=-402849&dest_type=city&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&group_children=0&no_rooms=1&selected_currency=EUR&nflt=review_score%3D80',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Siviglia--Spagna/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
         flights: [
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '06:50 – 16:15',
                 recommended: true,
                 id: 'svq-vy-day',
                 airline: 'Vueling',
@@ -926,12 +1233,50 @@ export const destinations = [
                 tag: 'Arrivo venerdì sera',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20SVQ%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa sotto il sedile (40×20×30 cm)',
-                baggageNoteTrolley: 'Trolley 10 kg in cabina (supplemento stimato ~20€/tratta)'
+                baggageNoteTrolley: 'Trolley 10 kg in cabina (supplemento stimato ~20€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'svq-vy-day-r1',
+                        time: '06:50 – 16:15',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (5h 35m)',
+                        priceBackpack: 320,
+                        priceTrolley: 360,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'svq-vy-day-r2',
+                        time: '09:30 – 16:15',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (2h 50m)',
+                        priceBackpack: 334,
+                        priceTrolley: 374,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'svq-vy-day-r3',
+                        time: '10:45 – 16:15',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (1h 35m)',
+                        priceBackpack: 349,
+                        priceTrolley: 389,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'svq-vy-day-r4',
+                        time: '16:15 – 21:05',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (1h 10m)',
+                        priceBackpack: 407,
+                        priceTrolley: 447,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '06:50 – 16:15',
                 recommended: false,
                 id: 'svq-vy-night',
                 airline: 'Vueling',
@@ -944,12 +1289,59 @@ export const destinations = [
                 tag: 'Il più economico, notte in aeroporto',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20SVQ%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa sotto il sedile (40×20×30 cm)',
-                baggageNoteTrolley: 'Trolley 10 kg in cabina (supplemento stimato ~20€/tratta)'
+                baggageNoteTrolley: 'Trolley 10 kg in cabina (supplemento stimato ~20€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'svq-vy-night-r1',
+                        time: '06:50 – 16:15',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (5h 35m)',
+                        priceBackpack: 250,
+                        priceTrolley: 290,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'svq-vy-night-r2',
+                        time: '22:15 – 09:20 (+1)',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN notturno',
+                        priceBackpack: 252,
+                        priceTrolley: 292,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'svq-vy-night-r3',
+                        time: '09:30 – 16:15',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (2h 50m)',
+                        priceBackpack: 264,
+                        priceTrolley: 304,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'svq-vy-night-r4',
+                        time: '10:45 – 16:15',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (1h 35m)',
+                        priceBackpack: 279,
+                        priceTrolley: 319,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'svq-vy-night-r5',
+                        time: '16:15 – 21:05',
+                        airline: 'Vueling',
+                        route: '1 scalo BCN (1h 10m)',
+                        priceBackpack: 337,
+                        priceTrolley: 377,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '09:40 – 12:25',
                 recommended: false,
                 id: 'svq-fr',
                 airline: 'Ryanair',
@@ -962,7 +1354,18 @@ export const destinations = [
                 tag: 'Unico diretto',
                 bookingUrl: 'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-26&dateIn=2027-03-29&originIata=NAP&destinationIata=SVQ',
                 baggageNoteBackpack: 'Solo borsa piccola sotto il sedile (40×20×25 cm)',
-                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)'
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'svq-fr-r1',
+                        time: '09:40 – 12:25',
+                        airline: 'Ryanair',
+                        route: 'Diretto',
+                        priceBackpack: 365,
+                        priceTrolley: 415,
+                        separateTickets: false
+                    }
+                ]
             }
         ],
         accommodations: [
@@ -1087,7 +1490,7 @@ export const destinations = [
         flag: '🇳🇱',
         airportCode: 'AMS',
         rank: 5,
-        badge: '💸 #5 Fuori budget • da ~510€',
+        badge: '💸 #5 Fuori budget',
         valueScore: 7.2,
         proximityScore: '9.0/10 • Oud-West Canali / Leidseplein',
         weatherMarch: '12°C / 4°C • Inizio stagione tulipani',
@@ -1098,8 +1501,8 @@ export const destinations = [
             'https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?auto=format&fit=crop&w=1200&q=80',
             'https://images.unsplash.com/photo-1576924542622-772281b13aa8?auto=format&fit=crop&w=1200&q=80'
         ],
-        description: 'Amsterdam ha voli diretti economici (Transavia, easyJet) da 182–211€ A/R, ma a Pasqua gli alloggi per 6 con voto ≥ 8 e molte recensioni partono da circa 1.967€ totali (328€ a testa). Quelli più economici sono ostelli o strutture nuove senza recensioni, che abbiamo escluso. Totale da circa 510€ a persona (verificato il 7 dicembre 2026).',
-        whyChoose: 'Volo diretto economico, ma con alloggi affidabili si supera il tetto massimo di 500€ a persona.',
+        description: 'Voli diretti economici, ma a Pasqua gli alloggi affidabili per 6 costano molto.',
+        whyChoose: 'Volo economico, ma alloggi oltre il budget.',
         airportTransfer: 'Treno diretto NS da Schiphol ad Amsterdam Centraal ogni 10 minuti (17 min, ~5,90€ a tratta = ~12€ A/R) o bus 397 Express diretto a Leidseplein.',
         nightlife: {
             rating: 'Eccellente',
@@ -1173,13 +1576,13 @@ export const destinations = [
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg/960px-Amsterdam%2C_Vondelpark%2C_at_the_pond-2.jpg'
             }
         ],
-        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Amsterdam%2C+Paesi+Bassi&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&no_rooms=3',
+        bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Amsterdam&dest_id=-2140479&dest_type=city&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&group_children=0&no_rooms=1&selected_currency=EUR&nflt=review_score%3D80',
         airbnbSearchUrl: 'https://www.airbnb.it/s/Amsterdam--Paesi-Bassi/homes?checkin=2027-03-26&checkout=2027-03-29&adults=6',
         flights: [
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '09:35 – 12:00',
                 recommended: true,
                 id: 'ams-u2-am',
                 airline: 'easyJet',
@@ -1192,12 +1595,32 @@ export const destinations = [
                 tag: 'Venerdì pieno ad Amsterdam',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa sotto il sedile (45×36×20 cm)',
-                baggageNoteTrolley: 'Bagaglio a mano grande in cappelliera (supplemento stimato ~25€/tratta)'
+                baggageNoteTrolley: 'Bagaglio a mano grande in cappelliera (supplemento stimato ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'ams-u2-am-r1',
+                        time: '09:35 – 12:00',
+                        airline: 'easyJet',
+                        route: 'Diretto',
+                        priceBackpack: 211,
+                        priceTrolley: 261,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'ams-u2-am-r2',
+                        time: '20:15 – 22:40',
+                        airline: 'easyJet',
+                        route: 'Diretto',
+                        priceBackpack: 310,
+                        priceTrolley: 360,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: '05:00 – 07:25 (unico ritorno a questo prezzo)',
+                returnTime: '05:00 – 07:25',
                 recommended: false,
                 id: 'ams-hv',
                 airline: 'Transavia',
@@ -1210,12 +1633,23 @@ export const destinations = [
                 tag: 'Il più economico, ma ritorno all’alba',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa sotto il sedile (40×30×20 cm)',
-                baggageNoteTrolley: 'Trolley in cabina (supplemento stimato ~25€/tratta)'
+                baggageNoteTrolley: 'Trolley in cabina (supplemento stimato ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'ams-hv-r1',
+                        time: '05:00 – 07:25',
+                        airline: 'Transavia',
+                        route: 'Diretto',
+                        priceBackpack: 182,
+                        priceTrolley: 232,
+                        separateTickets: false
+                    }
+                ]
             },
             {
                 departureDate: 'Ven 26 Marzo',
                 returnDate: 'Lun 29 Marzo',
-                returnTime: 'orario a scelta (vedi link)',
+                returnTime: '09:35 – 12:00',
                 recommended: false,
                 id: 'ams-u2-pm',
                 airline: 'easyJet',
@@ -1228,7 +1662,27 @@ export const destinations = [
                 tag: 'Partenza pomeridiana',
                 bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
                 baggageNoteBackpack: 'Borsa sotto il sedile (45×36×20 cm)',
-                baggageNoteTrolley: 'Bagaglio a mano grande in cappelliera (supplemento stimato ~25€/tratta)'
+                baggageNoteTrolley: 'Bagaglio a mano grande in cappelliera (supplemento stimato ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'ams-u2-pm-r1',
+                        time: '09:35 – 12:00',
+                        airline: 'easyJet',
+                        route: 'Diretto',
+                        priceBackpack: 210,
+                        priceTrolley: 260,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'ams-u2-pm-r2',
+                        time: '20:15 – 22:40',
+                        airline: 'easyJet',
+                        route: 'Diretto',
+                        priceBackpack: 309,
+                        priceTrolley: 359,
+                        separateTickets: false
+                    }
+                ]
             }
         ],
         accommodations: [
