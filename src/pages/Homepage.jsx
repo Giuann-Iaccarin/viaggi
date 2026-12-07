@@ -35,6 +35,8 @@ export default function Homepage() {
     const [selectedImage, setSelectedImage] = useState(null);
 
     const { meta, destinations } = travelData;
+    const targetBudget = meta.targetBudgetPerPerson || 400;
+    const maxBudget = meta.budgetPerPerson || 500;
 
     const getFlightPrice = (flight) =>
         baggageMode === 'trolley' ? flight.priceTrolley : flight.priceBackpack;
@@ -77,7 +79,7 @@ export default function Homepage() {
 
     const sortedDestinations = [...destinations].sort((a, b) => {
         if (sortBy === 'price') {
-            return getBestComboForCity(a).minTotalPerPerson - getBestComboForCity(b).minTotalPerPerson;
+            return getBestComboForCity(a).recTotalPerPerson - getBestComboForCity(b).recTotalPerPerson;
         }
         return a.rank - b.rank;
     });
@@ -93,7 +95,6 @@ export default function Homepage() {
         const flightPrice = getFlightPrice(flight);
         const totalPerPerson = flightPrice + stay.pricePerPerson;
         const totalGroup = totalPerPerson * meta.guests;
-        const diffFromBudget = meta.budgetPerPerson - totalPerPerson;
 
         return {
             flight,
@@ -101,9 +102,34 @@ export default function Homepage() {
             flightPrice,
             totalPerPerson,
             totalGroup,
-            diffFromBudget,
-            withinBudget: totalPerPerson <= meta.budgetPerPerson
+            withinTarget: totalPerPerson <= targetBudget,
+            withinMax: totalPerPerson <= maxBudget
         };
+    };
+
+    const renderBudgetPill = (totalPP) => {
+        if (totalPP <= targetBudget) {
+            return (
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Entro {targetBudget}€ (-{targetBudget - totalPP}€)
+                </span>
+            );
+        }
+        if (totalPP <= maxBudget) {
+            return (
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Entro {maxBudget}€ (+{totalPP - targetBudget}€ su {targetBudget}€)
+                </span>
+            );
+        }
+        return (
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
+                <AlertTriangle className="w-3.5 h-3.5" />
+                +{totalPP - maxBudget}€ oltre {maxBudget}€
+            </span>
+        );
     };
 
     const renderBaggageToggle = () => (
@@ -155,7 +181,7 @@ export default function Homepage() {
                                             Viaggio Marzo 2027
                                         </h1>
                                         <span className="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full">
-                                            Max {meta.budgetPerPerson}€ / persona
+                                            Target {targetBudget}€ (Max {maxBudget}€)
                                         </span>
                                     </div>
                                     <p className="text-xs sm:text-sm text-blue-200">
@@ -184,19 +210,20 @@ export default function Homepage() {
                             <div className="max-w-4xl">
                                 <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm text-cyan-200 mb-4">
                                     <Sparkles className="w-4 h-4 text-amber-300" />
-                                    <span>Preventivi completi Volo + Alloggio Cozycozy (Zero Ostelli)</span>
+                                    <span>Preventivi aggiornati per 6 Persone • Obiettivo ≤ 400€ (Max 500€)</span>
                                 </div>
                                 <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
                                     5 Mete a Confronto per il Gruppo da{' '}
                                     <span className="text-transparent bg-clip-text bg-linear-to-r from-cyan-300 to-amber-300">
-                                        8 Persone
+                                        {meta.guests} Persone
                                     </span>
                                 </h2>
                                 <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed mb-6">
-                                    Confronto aggiornato per <strong>Venerdì 26 – Lunedì 29 Marzo 2027 (3 notti)</strong>{' '}
-                                    con partenza da <strong>Napoli (NAP)</strong>. Tutte le strutture provengono da{' '}
-                                    <strong>Cozycozy</strong> (solo interi appartamenti per 8 ospiti o hotel/aparthotel
-                                    centralissimi con 4 camere private, esclusi gli ostelli).
+                                    Confronto per <strong>Venerdì 26 – Lunedì 29 Marzo 2027 (3 notti)</strong>{' '}
+                                    con partenza da <strong>Napoli (NAP)</strong>. Tutte le strutture sono state
+                                    trovate tramite Cozycozy e collegate direttamente a{' '}
+                                    <strong>Booking.com</strong> e <strong>Airbnb</strong> (solo appartamenti interi
+                                    per 6 ospiti o hotel/aparthotel centrali con 2–3 camere private, zero ostelli).
                                 </p>
 
                                 {/* Pill Info */}
@@ -207,20 +234,20 @@ export default function Homepage() {
                                     </div>
                                     <div className="flex items-center gap-2 px-3.5 py-2 bg-white/10 rounded-xl border border-white/10">
                                         <Users className="w-4 h-4 text-cyan-300" />
-                                        <span>8 Adulti (prezzi a persona e ×8)</span>
+                                        <span>{meta.guests} Adulti (prezzi a persona e ×{meta.guests})</span>
                                     </div>
-                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-white/10 rounded-xl border border-white/10">
-                                        <Home className="w-4 h-4 text-cyan-300" />
-                                        <span>Cozycozy • Centro Città • No Ostelli</span>
+                                    <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 text-emerald-200 rounded-xl border border-emerald-400/30 font-semibold">
+                                        <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+                                        <span>Target ≤ {targetBudget}€ • Tetto max {maxBudget}€</span>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Nota Pasqua / Semana Santa */}
+                            {/* Nota Pasqua / Vantaggio 6 persone */}
                             <div className="mt-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-300/30 flex items-start gap-3 max-w-4xl">
                                 <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
                                 <p className="text-xs sm:text-sm text-amber-100 leading-relaxed">
-                                    <strong>Nota importante sulle date:</strong> {meta.easterNote}
+                                    <strong>Nota importante:</strong> {meta.easterNote}
                                 </p>
                             </div>
                         </div>
@@ -233,7 +260,7 @@ export default function Homepage() {
                                 <div>
                                     <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
                                         <Award className="w-6 h-6 text-indigo-600" />
-                                        Classifica Rapida Qualità / Prezzo & Vicinanza al Centro
+                                        Classifica Rapida Qualità / Prezzo ({meta.guests} Persone)
                                     </h3>
                                     <p className="text-sm text-slate-600 mt-1">
                                         Prezzi calcolati in modalità{' '}
@@ -242,7 +269,7 @@ export default function Homepage() {
                                                 ? 'Zainetto + Trolley 10 kg'
                                                 : 'Solo Zainetto'}
                                         </strong>{' '}
-                                        • Clicca su una riga per aprire tutti i voli e gli alloggi Cozycozy
+                                        • Verde = entro {targetBudget}€ • Giallo = tra {targetBudget}€ e {maxBudget}€
                                     </p>
                                 </div>
 
@@ -255,7 +282,7 @@ export default function Homepage() {
                                     >
                                         <option value="all">Tutti gli alloggi (Case + Hotel)</option>
                                         <option value="house">Solo Case / Appartamenti interi</option>
-                                        <option value="hotel">Solo Hotel (4 camere private)</option>
+                                        <option value="hotel">Solo Hotel / Suite (camere private)</option>
                                     </select>
 
                                     <select
@@ -287,11 +314,11 @@ export default function Homepage() {
                                         <tr className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
                                             <th className="py-3.5 px-5">Meta</th>
                                             <th className="py-3.5 px-4">Volo A/R ({baggageMode === 'trolley' ? 'con Trolley' : 'Zainetto'})</th>
-                                            <th className="py-3.5 px-4">Casa/Hotel Cozycozy (3 notti)</th>
+                                            <th className="py-3.5 px-4">Casa/Hotel (3 notti ÷ {meta.guests})</th>
                                             <th className="py-3.5 px-4">Posizione Centro</th>
                                             <th className="py-3.5 px-4">Totale / Persona</th>
-                                            <th className="py-3.5 px-4">Totale 8 Persone</th>
-                                            <th className="py-3.5 px-5 text-right">Budget ≤ 500€</th>
+                                            <th className="py-3.5 px-4">Totale {meta.guests} Persone</th>
+                                            <th className="py-3.5 px-5 text-right">Target {targetBudget}€ / Max {maxBudget}€</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100 text-sm">
@@ -300,7 +327,6 @@ export default function Homepage() {
                                             const flightPrice = getFlightPrice(combo.recommendedFlight);
                                             const stayPrice = combo.recommendedStay.pricePerPerson;
                                             const totalPP = combo.recTotalPerPerson;
-                                            const withinBudget = totalPP <= meta.budgetPerPerson;
 
                                             return (
                                                 <tr
@@ -331,7 +357,7 @@ export default function Homepage() {
                                                     <td className="py-4 px-4">
                                                         <div className="font-bold text-slate-900">{stayPrice}€</div>
                                                         <div className="text-xs text-slate-500 truncate max-w-52">
-                                                            {combo.recommendedStay.type} ({combo.recommendedStay.priceTotal}€÷8)
+                                                            {combo.recommendedStay.platform} ({combo.recommendedStay.priceTotal}€÷{meta.guests})
                                                         </div>
                                                     </td>
                                                     <td className="py-4 px-4">
@@ -349,17 +375,7 @@ export default function Homepage() {
                                                         {(totalPP * meta.guests).toLocaleString('it-IT')}€
                                                     </td>
                                                     <td className="py-4 px-5 text-right">
-                                                        {withinBudget ? (
-                                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                                                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                                                -{meta.budgetPerPerson - totalPP}€ sotto budget
-                                                            </span>
-                                                        ) : (
-                                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
-                                                                <AlertTriangle className="w-3.5 h-3.5" />
-                                                                +{totalPP - meta.budgetPerPerson}€ oltre 500€
-                                                            </span>
-                                                        )}
+                                                        {renderBudgetPill(totalPP)}
                                                     </td>
                                                 </tr>
                                             );
@@ -377,7 +393,7 @@ export default function Homepage() {
                                         Schede Preventivo per Destinazione
                                     </h3>
                                     <p className="text-slate-600 text-sm sm:text-base">
-                                        Clicca su una meta per simulare le combinazioni di volo + casa/hotel Cozycozy
+                                        Clicca su una meta per simulare le combinazioni di volo + casa/hotel per {meta.guests} persone
                                     </p>
                                 </div>
                             </div>
@@ -389,8 +405,9 @@ export default function Homepage() {
                                     const stay = combo.recommendedStay;
                                     const flightPrice = getFlightPrice(flight);
                                     const totalPP = combo.recTotalPerPerson;
-                                    const budgetPct = Math.min(100, Math.round((totalPP / meta.budgetPerPerson) * 100));
-                                    const withinBudget = totalPP <= meta.budgetPerPerson;
+                                    const budgetPct = Math.min(100, Math.round((totalPP / maxBudget) * 100));
+                                    const withinTarget = totalPP <= targetBudget;
+                                    const withinMax = totalPP <= maxBudget;
 
                                     return (
                                         <div
@@ -438,7 +455,7 @@ export default function Homepage() {
                                                                 {totalPP}€
                                                             </div>
                                                             <div className="text-[11px] text-slate-300">
-                                                                {(totalPP * meta.guests).toLocaleString('it-IT')}€ per 8
+                                                                {(totalPP * meta.guests).toLocaleString('it-IT')}€ per {meta.guests}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -450,28 +467,40 @@ export default function Homepage() {
                                                         {city.whyChoose}
                                                     </p>
 
-                                                    {/* Barra Budget 500€ */}
+                                                    {/* Barra Budget Target 400€ / Max 500€ */}
                                                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
                                                         <div className="flex items-center justify-between text-xs font-bold mb-2">
                                                             <span className="text-slate-700">
-                                                                Impatto sul budget max ({meta.budgetPerPerson}€/persona)
+                                                                Target {targetBudget}€ (Max {maxBudget}€)
                                                             </span>
                                                             <span
                                                                 className={
-                                                                    withinBudget ? 'text-emerald-700' : 'text-red-600'
+                                                                    withinTarget
+                                                                        ? 'text-emerald-700'
+                                                                        : withinMax
+                                                                          ? 'text-amber-700'
+                                                                          : 'text-red-600'
                                                                 }
                                                             >
-                                                                {withinBudget
-                                                                    ? `Risparmi ${meta.budgetPerPerson - totalPP}€ a testa`
-                                                                    : `Sfora di ${totalPP - meta.budgetPerPerson}€ a testa`}
+                                                                {withinTarget
+                                                                    ? `✅ Entro i ${targetBudget}€ (-${targetBudget - totalPP}€)`
+                                                                    : withinMax
+                                                                      ? `👍 Tra ${targetBudget}€ e ${maxBudget}€ (-${maxBudget - totalPP}€ dal max)`
+                                                                      : `⚠️ Sfora i ${maxBudget}€ di ${totalPP - maxBudget}€`}
                                                             </span>
                                                         </div>
-                                                        <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                                        <div className="relative w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                                            {/* Tacca visiva dei 400€ (80% di 500€) */}
+                                                            <div
+                                                                className="absolute top-0 bottom-0 w-0.5 bg-slate-900/40 z-10"
+                                                                style={{ left: '80%' }}
+                                                                title="Soglia 400€"
+                                                            />
                                                             <div
                                                                 className={`h-full rounded-full transition-all duration-500 ${
-                                                                    !withinBudget
+                                                                    !withinMax
                                                                         ? 'bg-red-500'
-                                                                        : totalPP > 440
+                                                                        : !withinTarget
                                                                           ? 'bg-amber-500'
                                                                           : 'bg-linear-to-r from-emerald-500 to-cyan-500'
                                                                 }`}
@@ -480,7 +509,7 @@ export default function Homepage() {
                                                         </div>
                                                     </div>
 
-                                                    {/* Box Combinazione Consigliata: Volo + Cozycozy */}
+                                                    {/* Box Combinazione Consigliata: Volo + Alloggio */}
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                                         <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/70">
                                                             <div className="flex items-center justify-between mb-1.5">
@@ -523,7 +552,7 @@ export default function Homepage() {
                                                                 {stay.distanceFromCenter}
                                                             </div>
                                                             <div className="text-xs text-slate-500 mt-0.5">
-                                                                Tot. 8 ospiti: {stay.priceTotal}€ • {stay.platform}
+                                                                Tot. {meta.guests} ospiti: {stay.priceTotal}€ • {stay.platform}
                                                             </div>
                                                             <div className="mt-2 inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-white text-purple-800 border border-purple-200">
                                                                 {stay.type}
@@ -537,7 +566,7 @@ export default function Homepage() {
                                             <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                                                 <div className="text-xs text-slate-600 font-medium">
                                                     {city.flights.length} opzioni volo • {city.accommodations.length}{' '}
-                                                    alloggi Cozycozy
+                                                    alloggi diretti
                                                 </div>
                                                 <span className="text-sm font-extrabold text-indigo-600 group-hover:translate-x-1 transition-transform">
                                                     Apri preventivo completo →
@@ -618,13 +647,13 @@ export default function Homepage() {
                             </div>
                         </div>
 
-                        {/* SIMULATORE PREVENTIVO LIVE PER 8 PERSONE */}
+                        {/* SIMULATORE PREVENTIVO LIVE PER 6 PERSONE */}
                         <section className="bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-indigo-500/30">
                             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                                 <div className="space-y-2">
                                     <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
                                         <Sparkles className="w-4 h-4" />
-                                        Preventivo Selezionato • Clicca su un volo o alloggio sotto per cambiarlo
+                                        Preventivo Selezionato ({meta.guests} Persone) • Clicca su un volo o alloggio sotto per cambiarlo
                                     </div>
                                     <h3 className="text-2xl sm:text-3xl font-black">
                                         {active.flight.airline} + {active.stay.name}
@@ -640,7 +669,7 @@ export default function Homepage() {
                                             <strong className="text-white">
                                                 {active.stay.pricePerPerson}€ / persona
                                             </strong>{' '}
-                                            ({active.stay.priceTotal}€ tot. per 8)
+                                            ({active.stay.priceTotal}€ tot. per {meta.guests})
                                         </span>
                                     </div>
                                 </div>
@@ -654,24 +683,31 @@ export default function Homepage() {
                                             {active.totalPerPerson}€
                                         </div>
                                         <div className="text-xs text-blue-200 mt-0.5">
-                                            Gruppo 8 persone:{' '}
+                                            Gruppo {meta.guests} persone:{' '}
                                             <strong>{active.totalGroup.toLocaleString('it-IT')}€</strong>
                                         </div>
                                     </div>
 
                                     <div className="pl-4 border-l border-white/15">
-                                        {active.withinBudget ? (
+                                        {active.withinTarget ? (
                                             <div className="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
-                                                ✅ Sotto i 500€
+                                                ✅ Sotto i {targetBudget}€!
                                                 <div className="text-sm font-black text-white mt-0.5">
-                                                    -{active.diffFromBudget}€ / testa
+                                                    -{targetBudget - active.totalPerPerson}€ / testa
+                                                </div>
+                                            </div>
+                                        ) : active.withinMax ? (
+                                            <div className="px-3.5 py-2 rounded-xl bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold">
+                                                👍 Entro i {maxBudget}€
+                                                <div className="text-sm font-black text-white mt-0.5">
+                                                    -{maxBudget - active.totalPerPerson}€ dal max
                                                 </div>
                                             </div>
                                         ) : (
                                             <div className="px-3.5 py-2 rounded-xl bg-red-500/25 border border-red-400/40 text-red-200 text-xs font-bold">
-                                                ⚠️ Oltre budget 500€
+                                                ⚠️ Oltre {maxBudget}€
                                                 <div className="text-sm font-black text-white mt-0.5">
-                                                    +{Math.abs(active.diffFromBudget)}€ / testa
+                                                    +{active.totalPerPerson - maxBudget}€ / testa
                                                 </div>
                                             </div>
                                         )}
@@ -801,7 +837,7 @@ export default function Homepage() {
                                                 onClick={(e) => e.stopPropagation()}
                                                 className="mt-5 inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
                                             >
-                                                <span>Verifica volo per 8 persone</span>
+                                                <span>Verifica volo per {meta.guests} persone</span>
                                                 <ExternalLink className="w-3.5 h-3.5" />
                                             </a>
                                         </div>
@@ -810,17 +846,17 @@ export default function Homepage() {
                             </div>
                         </section>
 
-                        {/* SEZIONE 2: ALLOGGI PER 8 PERSONE (LINK DIRETTI PIATTAFORME UFFICIALI) */}
+                        {/* SEZIONE 2: ALLOGGI PER 6 PERSONE (LINK DIRETTI PIATTAFORME UFFICIALI) */}
                         <section className="space-y-4">
                             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                                 <div>
                                     <h3 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
                                         <Home className="w-6 h-6 text-purple-600" />
-                                        2. Scegli Casa o Hotel (8 Persone • Zero Ostelli)
+                                        2. Scegli Casa o Hotel ({meta.guests} Persone • Zero Ostelli)
                                     </h3>
                                     <p className="text-sm text-slate-600">
-                                        3 notti (26–29 Marzo 2027) • Trovate con Cozycozy e collegate direttamente
-                                        alla piattaforma ufficiale di prenotazione
+                                        3 notti (26–29 Marzo 2027) • Trovate con Cozycozy e collegate direttamente a
+                                        Booking.com e Airbnb per {meta.guests} ospiti
                                     </p>
                                 </div>
 
@@ -831,7 +867,7 @@ export default function Homepage() {
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-md transition"
                                     >
-                                        <span>Cerca tutti su Booking.com (8 ospiti)</span>
+                                        <span>Cerca tutti su Booking.com ({meta.guests} ospiti)</span>
                                         <ExternalLink className="w-4 h-4" />
                                     </a>
                                     <a
@@ -840,7 +876,7 @@ export default function Homepage() {
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-md transition"
                                     >
-                                        <span>Cerca tutti su Airbnb (8 ospiti)</span>
+                                        <span>Cerca tutti su Airbnb ({meta.guests} ospiti)</span>
                                         <ExternalLink className="w-4 h-4" />
                                     </a>
                                 </div>
@@ -922,7 +958,7 @@ export default function Homepage() {
                                                 <div className="flex items-baseline justify-between">
                                                     <div>
                                                         <div className="text-xs text-slate-500">
-                                                            Totale 3 notti (8 ospiti)
+                                                            Totale 3 notti ({meta.guests} ospiti)
                                                         </div>
                                                         <div className="text-base font-extrabold text-slate-800">
                                                             {stay.priceTotal}€ totali
@@ -961,7 +997,7 @@ export default function Homepage() {
                                 <div className="flex items-center gap-2.5 mb-3">
                                     <Train className="w-6 h-6 text-indigo-600" />
                                     <h4 className="text-lg font-extrabold text-slate-900">
-                                        Aeroporto → Centro (×8)
+                                        Aeroporto → Centro (×{meta.guests})
                                     </h4>
                                 </div>
                                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -1028,10 +1064,10 @@ export default function Homepage() {
             <footer className="mt-16 bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
                     <div>
-                        Preventivi Gruppo 8 Persone • <strong>Ven 26 – Lun 29 Marzo 2027</strong> • Partenza da Napoli (NAP)
+                        Preventivi Gruppo {meta.guests} Persone • <strong>Ven 26 – Lun 29 Marzo 2027</strong> • Partenza da Napoli (NAP)
                     </div>
                     <div>
-                        Alloggi selezionati tramite <strong>Cozycozy</strong> (Solo Case/Appartamenti e Hotel • No Ostelli)
+                        Link ufficiali diretti su <strong>Booking.com</strong> e <strong>Airbnb</strong> (Solo Case/Appartamenti e Hotel • No Ostelli)
                     </div>
                 </div>
             </footer>
