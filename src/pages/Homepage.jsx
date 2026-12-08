@@ -66,6 +66,7 @@ export default function Homepage() {
     const [selectedImage, setSelectedImage] = useState(null);
     const [optionsOpen, setOptionsOpen] = useState(false);
     const [copiedQuote, setCopiedQuote] = useState(false);
+    const [itineraryOpen, setItineraryOpen] = useState(false);
 
     const { meta } = travelData;
     // 'genius' = prezzi con account Booking Genius 2 | 'public' = stessa tariffa senza sconto Genius
@@ -358,16 +359,17 @@ export default function Homepage() {
                             Alloggi
                         </a>
                         <a
-                            href="#madrid-itinerary-section"
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/30 text-xs font-extrabold text-amber-200 transition"
-                        >
-                            <span>🗓️ Itinerari (36)</span>
-                        </a>
-                        <a
                             href="#final-quote-section"
                             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-extrabold text-emerald-200 transition"
                         >
-                            <span>📋 {active.totalPerPerson}€</span>
+                            <span>📋 Preventivo ({active.totalPerPerson}€)</span>
+                        </a>
+                        <a
+                            href="#madrid-itinerary-dropdown"
+                            onClick={() => setItineraryOpen(true)}
+                            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/30 text-xs font-extrabold text-amber-200 transition"
+                        >
+                            <span>🗓️ Itinerario</span>
                         </a>
                         <button
                             type="button"
@@ -430,16 +432,10 @@ export default function Homepage() {
                                         📍 {selectedCity.proximityScore}
                                     </span>
                                     <a
-                                        href="#madrid-itinerary-section"
-                                        className="px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold shadow transition"
-                                    >
-                                        🗓️ Vai agli Itinerari (36 combinazioni) ↓
-                                    </a>
-                                    <a
                                         href="#final-quote-section"
-                                        className="px-3.5 py-1 rounded-full bg-emerald-500/30 hover:bg-emerald-500/40 text-emerald-100 border border-emerald-300/30 backdrop-blur-sm transition"
+                                        className="px-3.5 py-1 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold shadow transition"
                                     >
-                                        📋 Vai al Preventivo Finale ({active.totalPerPerson}€) ↓
+                                        📋 Vai al Preventivo & Itinerario ({active.totalPerPerson}€) ↓
                                     </a>
                                 </div>
                             </div>
@@ -1013,18 +1009,7 @@ export default function Homepage() {
                     </div>
                 </section>
 
-                {/* ITINERARIO COMPLETO PER MADRID (TUTTE LE 36 COMBINAZIONI VOLO + RITORNO + ALLOGGIO) */}
-                <MadridItinerarySection
-                    city={selectedCity}
-                    active={active}
-                    baggageMode={baggageMode}
-                    guests={meta.guests}
-                    targetBudget={targetBudget}
-                    maxBudget={maxBudget}
-                    onSelectCombination={handleSelectMadridCombo}
-                />
-
-                {/* ULTIMA SEZIONE: PROSPETTO PREVENTIVO COMPLETO */}
+                {/* ULTIMA SEZIONE UNIFICATA: PROSPETTO PREVENTIVO + DROPDOWN ITINERARIO SU MISURA */}
                 <section
                     id="final-quote-section"
                     className="bg-white rounded-3xl shadow-2xl border-2 border-indigo-600/30 overflow-hidden scroll-mt-20"
@@ -1035,7 +1020,7 @@ export default function Homepage() {
                             <div>
                                 <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-1.5">
                                     <FileText className="w-4 h-4" />
-                                    Prospetto Preventivo Completo • Riepilogo Finale
+                                    Preventivo & Itinerario su Misura • Riepilogo Finale
                                 </div>
                                 <h2 className="text-2xl sm:text-3xl font-black">
                                     Preventivo {selectedCity.flag} {selectedCity.name} — {meta.guests} Persone
@@ -1273,8 +1258,8 @@ export default function Homepage() {
                         {/* Azioni Dirette Prenotazione dal Preventivo */}
                         <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                             <div className="text-xs text-slate-500">
-                                💡 Puoi cambiare bagaglio da «Opzioni» in alto oppure selezionare un altro volo o
-                                alloggio qui sopra per aggiornare sia l’itinerario sia questo prospetto.
+                                💡 Cambia volo, ritorno o alloggio qui sopra per aggiornare sia il preventivo sia
+                                l’itinerario espandibile qui sotto.
                             </div>
                             <div className="flex flex-wrap items-center gap-3">
                                 <a
@@ -1302,6 +1287,19 @@ export default function Homepage() {
                             </div>
                         </div>
                     </div>
+
+                    {/* DROPDOWN ESPANDIBILE: ITINERARIO SU MISURA PER LA COMBINAZIONE SELEZIONATA */}
+                    <MadridItinerarySection
+                        city={selectedCity}
+                        active={active}
+                        baggageMode={baggageMode}
+                        guests={meta.guests}
+                        targetBudget={targetBudget}
+                        maxBudget={maxBudget}
+                        isOpen={itineraryOpen}
+                        onToggle={() => setItineraryOpen((o) => !o)}
+                        onSelectCombination={handleSelectMadridCombo}
+                    />
                 </section>
             </main>
 
