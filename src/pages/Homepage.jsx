@@ -31,6 +31,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import travelData from '../data/travelData';
 import { CITY_CENTERS, SELECTION_CRITERIA, evaluateStay } from '../data/selection';
+import MadridItinerarySection from './MadridItinerarySection';
 
 function SelectionCriteriaBox({ cityId }) {
     const c = SELECTION_CRITERIA;
@@ -287,6 +288,28 @@ export default function Homepage() {
         }, 60);
     };
 
+    const jumpToMadridItinerary = () => {
+        if (selectedCityId !== 'madrid') {
+            setSelectedCityId('madrid');
+        }
+        setTimeout(() => {
+            const el = document.getElementById('madrid-itinerary-section');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+    };
+
+    const handleSelectMadridCombo = (flightId, returnId, stayId) => {
+        if (flightId) {
+            setCustomFlightByCity((prev) => ({ ...prev, madrid: flightId }));
+        }
+        if (flightId && returnId) {
+            setCustomReturnByFlight((prev) => ({ ...prev, [flightId]: returnId }));
+        }
+        if (stayId) {
+            setCustomStayByCity((prev) => ({ ...prev, madrid: stayId }));
+        }
+    };
+
     const copyQuoteToClipboard = (city, active) => {
         const bagLabel = baggageMode === 'trolley' ? 'Zainetto + Trolley 10kg' : 'Solo Zainetto';
         const text = [
@@ -444,6 +467,13 @@ export default function Homepage() {
                     <div className="flex items-center gap-2 shrink-0">
                         <button
                             type="button"
+                            onClick={jumpToMadridItinerary}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-extrabold text-emerald-200 cursor-pointer"
+                        >
+                            <span>🇪🇸 Itinerari Madrid</span>
+                        </button>
+                        <button
+                            type="button"
                             onClick={jumpToComparison}
                             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-cyan-200 cursor-pointer"
                         >
@@ -493,6 +523,15 @@ export default function Homepage() {
                                 ≤ {targetBudget}€ (max {maxBudget}
                                 €)
                             </p>
+                            <div className="mt-4">
+                                <button
+                                    type="button"
+                                    onClick={jumpToMadridItinerary}
+                                    className="inline-flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-2xl bg-linear-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg transition cursor-pointer"
+                                >
+                                    <span>🇪🇸 Meta scelta: Madrid — Apri gli Itinerari per tutte le 36 combinazioni →</span>
+                                </button>
+                            </div>
                             <details className="mt-3 text-xs sm:text-sm text-blue-100/80">
                                 <summary className="cursor-pointer font-semibold text-amber-200">
                                     ⚠️ Pasqua: prezzi alti • come calcoliamo i prezzi
@@ -1242,6 +1281,14 @@ export default function Homepage() {
                                         <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm">
                                             📍 {selectedCity.proximityScore}
                                         </span>
+                                        {selectedCity.id === 'madrid' && (
+                                            <a
+                                                href="#madrid-itinerary-section"
+                                                className="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold shadow transition"
+                                            >
+                                                🗓️ Vai agli Itinerari (36 combinazioni) ↓
+                                            </a>
+                                        )}
                                         <a
                                             href="#final-quote-section"
                                             className="px-3 py-1 rounded-full bg-emerald-500/30 hover:bg-emerald-500/40 text-emerald-100 border border-emerald-300/30 backdrop-blur-sm transition"
@@ -1818,6 +1865,19 @@ export default function Homepage() {
                                 ))}
                             </div>
                         </section>
+
+                        {/* ITINERARIO COMPLETO PER MADRID (TUTTE LE 36 COMBINAZIONI VOLO + RITORNO + ALLOGGIO) */}
+                        {selectedCity.id === 'madrid' && (
+                            <MadridItinerarySection
+                                city={selectedCity}
+                                active={active}
+                                baggageMode={baggageMode}
+                                guests={meta.guests}
+                                targetBudget={targetBudget}
+                                maxBudget={maxBudget}
+                                onSelectCombination={handleSelectMadridCombo}
+                            />
+                        )}
 
                         {/* ULTIMA SEZIONE DELLA META: PROSPETTO PREVENTIVO COMPLETO (STILE PREVENTIVO AGENZIA) */}
                         <section
