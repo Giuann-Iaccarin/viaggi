@@ -12,13 +12,9 @@ export const SELECTION_CRITERIA = {
     priorWeight: 100
 };
 
-// Punto di riferimento "centro" per ogni città
+// Punto di riferimento "centro" per Madrid
 export const CITY_CENTERS = {
-    madrid: { name: 'Puerta del Sol', lat: 40.4169, lon: -3.7035 },
-    lisbona: { name: 'Rossio', lat: 38.7139, lon: -9.1394 },
-    valencia: { name: 'Plaça de l’Ajuntament', lat: 39.4697, lon: -0.3763 },
-    amsterdam: { name: 'Piazza Dam', lat: 52.3731, lon: 4.8926 },
-    siviglia: { name: 'Cattedrale', lat: 37.3858, lon: -5.9931 }
+    madrid: { name: 'Puerta del Sol', lat: 40.4169, lon: -3.7035 }
 };
 
 export const distanceKm = (a, b) => {
