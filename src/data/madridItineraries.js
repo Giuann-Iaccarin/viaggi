@@ -273,14 +273,14 @@ function buildSunday(flightId, stayId) {
               : 'Camminate 10–12 min da casa passando per Tirso de Molina ed entrate nel cuore del mercato domenicale El Rastro.';
 
     const sunsetStep = alreadyDidDebod
-        ? 'Salite al 360° Rooftop Bar dell’Hotel Riu Plaza España o sull’Azotea del Círculo de Bellas Artes (~5,50€) per vedere tutta la Gran Vía dall’alto al tramonto delle 20:36 (con la nuova ora legale!).'
+        ? 'Dal Bernabéu prendete la Metro Linea 10 diretta in 8 min fino a Plaza de España e salite alla Terrazza 360° dell’Hotel Riu Plaza España (27° piano con passerella di vetro sospesa a 100 m, ingresso ~10€) per aperitivo e tramonto delle 20:36 su tutta la Gran Vía!'
         : stayId === 'mad-copla-liria'
-          ? 'Passeggiata lungo la Gran Vía fino a Plaza de España: aperitivo panoramico sul Rooftop Riu Plaza España (a 400 m da casa!) e tramonto delle 20:36 al Tempio di Debod (a 6 min a piedi da Copla Liria).'
-          : 'Percorrete la Gran Vía, salite all’Azotea del Círculo de Bellas Artes (o Rooftop Riu Plaza España) e ammirate il tramonto delle 20:36 al Tempio di Debod.';
+          ? 'Dal Bernabéu prendete la Metro Linea 10 diretta in 8 min a Plaza de España (a 400 m da casa!): salite alla Terrazza 360° dell’Hotel Riu Plaza España (27° piano con passerella in vetro sospesa, ~10€) e poi camminate 5 min fino al Tempio di Debod per il tramonto delle 20:36.'
+          : 'Dal Bernabéu prendete la Metro Linea 10 diretta in 8 min a Plaza de España: salite alla Terrazza 360° dell’Hotel Riu Plaza España (27° piano con passerella in vetro sospesa, ~10€), ammirate il tramonto delle 20:36 al vicino Tempio di Debod (5 min a piedi) e scendete lungo la Gran Vía illuminata.';
 
     return {
-        dayTitle: 'Domenica 28 Marzo (Pasqua) • El Rastro, Plaza Mayor, Santiago Bernabéu & Tempio di Debod',
-        badge: 'Pasqua + Bernabéu',
+        dayTitle: 'Domenica 28 Marzo (Pasqua) • El Rastro, Plaza Mayor, Bernabéu, Terrazza Riu & Tempio di Debod',
+        badge: 'Pasqua + Bernabéu & Riu',
         steps: [
             {
                 time: '10:00 – 11:45',
@@ -298,7 +298,7 @@ function buildSunday(flightId, stayId) {
                 detail: 'Il rito domenicale madrileno: giro di taverne tra Casa Lucas, Txirimiri, Juana La Loca ed El Viajero (e passaggio al Mercado de la Cebada).'
             },
             {
-                time: '15:45 – 18:30',
+                time: '15:45 – 18:15',
                 title: 'Tour Stadio Santiago Bernabéu & Museo del Real Madrid',
                 detail:
                     stayId === 'mad-copla-liria'
@@ -306,10 +306,10 @@ function buildSunday(flightId, stayId) {
                         : 'Metro L10 (da Alonso Martínez/Tribunales) o Cercanías da Sol/Pirámides a Nuevos Ministerios in 12 min fino a Santiago Bernabéu: visita al Museo del Real Madrid con le 15 Champions League, vista panoramica sul nuovo stadio e Mega-Store (~35€ online su realmadrid.com).'
             },
             {
-                time: '19:00 – 00:30',
+                time: '18:30 – 00:30',
                 title: alreadyDidDebod
-                    ? 'Gran Vía, Rooftop Panoramico & Ultima Cena di Gruppo'
-                    : 'Gran Vía, Rooftop, Tramonto al Tempio di Debod & Ultima Cena di Gruppo',
+                    ? 'Terrazza 360° Hotel Riu Plaza España, Gran Vía & Ultima Cena di Gruppo'
+                    : 'Terrazza 360° Hotel Riu Plaza España, Tramonto al Tempio di Debod & Ultima Cena',
                 detail: `${sunsetStep} Poi cena finale prenotata per 6 tra Gran Vía, Puerta del Sol e Huertas (es. Rosi La Loca, Inclán Brutal Bar o Arrocería Marina Ventura).`
             }
         ]

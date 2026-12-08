@@ -144,11 +144,19 @@ export const destinations = [
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/MNCARS_05.jpg/960px-MNCARS_05.jpg'
             },
             {
-                name: 'Gran Vía & Rooftop Panoramici',
+                name: 'Terrazza 360° Hotel Riu Plaza España',
+                category: 'Rooftop & Passerella in Vetro',
+                ticket: '5€ lun–ven 11–17 • 10€ sera e weekend',
+                duration: '1h 15m • 27° piano su Plaza de España',
+                description: 'Il rooftop bar a 360° più spettacolare di Madrid al 27° piano dello storico Edificio España, celebre per la passerella di vetro sospesa nel vuoto a 100 metri d’altezza con vista su Palazzo Reale, Gran Vía e Tempio di Debod.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Edificio_Espa%C3%B1a_%28Madrid%29_04.jpg/960px-Edificio_Espa%C3%B1a_%28Madrid%29_04.jpg'
+            },
+            {
+                name: 'Gran Vía & Azotea Círculo de Bellas Artes',
                 category: 'Skyline & Shopping',
-                ticket: 'Passeggiata gratis (Rooftop ~5,50–10€)',
+                ticket: 'Passeggiata gratis (Azotea ~5,50€)',
                 duration: '1h 30m • Pieno Centro',
-                description: 'La "Broadway madrilena" dall’Edificio Metrópolis a Plaza de España, con le spettacolari terrazze panoramiche Azotea del Círculo de Bellas Artes e 360° Riu Plaza España.',
+                description: 'La "Broadway madrilena" dall’iconico Edificio Metrópolis a Callao e Plaza de España, con teatri, flagship store e la terrazza dell’Azotea del Círculo de Bellas Artes.',
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/MADRID_100206_UDCI_019.jpg/960px-MADRID_100206_UDCI_019.jpg'
             },
             {
