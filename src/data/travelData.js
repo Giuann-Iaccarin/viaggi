@@ -64,52 +64,100 @@ export const destinations = [
         ],
         attractions: [
             {
-                name: 'Palazzo Reale di Madrid',
+                name: 'Palazzo Reale di Madrid (Royal Palace)',
                 category: 'Icona Imperdibile',
                 ticket: '14€ (Gratis lun–gio 17:00–19:00)',
                 duration: '1h 30m • 10 min a piedi da Sol',
-                description: 'Il più grande palazzo reale funzionante d’Europa occidentale, con oltre 3.000 stanze sfarzose, l’Armeria Reale e i Giardini di Sabatini.',
+                description: 'Il più grande palazzo reale funzionante d’Europa occidentale, con oltre 3.000 stanze sfarzose, l’Armeria Reale, la Cattedrale dell’Almudena accanto e i Giardini di Sabatini.',
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg/960px-Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg'
-            },
-            {
-                name: 'Museo del Prado (& Reina Sofía)',
-                category: 'Arte & Cultura',
-                ticket: '15€ (Gratis tutti i giorni ultime 2h!)',
-                duration: '2h • Paseo del Prado',
-                description: 'Uno dei musei d’arte più celebri al mondo con Velázquez, Goya e Bosch; a 10 minuti c’è anche il Reina Sofía col celebre Guernica di Picasso.',
-                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg/960px-Museo_del_Prado_2016_%2825185969599%29.jpg'
             },
             {
                 name: 'Parco del Retiro & Palazzo di Cristallo',
                 category: 'Parco UNESCO',
                 ticket: 'Gratis (barche sul lago ~8€ a barca)',
                 duration: '2h • 15 min da Sol',
-                description: 'Il polmone verde di Madrid: perfetto in 6 amici per noleggiare le barchette a remi sul lago artificiale e visitare lo scenografico Palacio de Cristal.',
+                description: 'Il polmone verde di Madrid (El Retiro Park): perfetto in 6 amici per noleggiare 2 barchette a remi sul lago grande e visitare lo scenografico Palacio de Cristal.',
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/MADRID_051116_MXALX_041.jpg/960px-MADRID_051116_MXALX_041.jpg'
             },
             {
-                name: 'Plaza Mayor & Mercado de San Miguel',
-                category: 'Cuore Storico',
-                ticket: 'Gratis',
-                duration: '1h 30m • Sotto casa',
-                description: 'La monumentale piazza porticata del Seicento dove gustare il bocadillo de calamares, a due passi dallo storico mercato gastronomico in ferro e vetro.',
-                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Madrid_Plaza_Mayor_%2848733706273%29.jpg/960px-Madrid_Plaza_Mayor_%2848733706273%29.jpg'
-            },
-            {
-                name: 'Gran Vía & Rooftop Círculo de Bellas Artes',
-                category: 'Skyline & Shopping',
-                ticket: 'Passeggiata gratis (Rooftop ~5,50€)',
-                duration: '1h 30m • Pieno Centro',
-                description: 'La "Broadway madrilena" con l’iconico Edificio Metrópolis, negozi, teatri e le terrazze panoramiche più spettacolari sulla città.',
-                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/MADRID_100206_UDCI_019.jpg/960px-MADRID_100206_UDCI_019.jpg'
-            },
-            {
-                name: 'Tempio di Debod',
+                name: 'Tempio di Debod (Temple of Debod)',
                 category: 'Tramonto Top',
                 ticket: 'Gratis',
                 duration: '1h • Vicino a Plaza de España',
-                description: 'Autentico tempio dell’Antico Egitto del II secolo a.C. donato alla Spagna e ricostruito su una collina panoramica: il miglior tramonto di Madrid.',
+                description: 'Autentico tempio dell’Antico Egitto del II secolo a.C. donato alla Spagna e ricostruito su una collina panoramica con specchi d’acqua: il miglior tramonto di Madrid.',
                 image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg/960px-2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg'
+            },
+            {
+                name: 'Plaza Mayor',
+                category: 'Cuore Storico',
+                ticket: 'Gratis (Tamborrada Pasqua dom ore 12:00)',
+                duration: '1h • Centro Storico',
+                description: 'La monumentale piazza porticata del Seicento con la statua di Filippo III: tappa obbligata per il classico bocadillo de calamares e la Tamborrada di Pasqua.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Madrid_Plaza_Mayor_%2848733706273%29.jpg/960px-Madrid_Plaza_Mayor_%2848733706273%29.jpg'
+            },
+            {
+                name: 'Puerta del Sol (Km 0 & Statua dell’Orso)',
+                category: 'Centro Nevralgico',
+                ticket: 'Gratis',
+                duration: '45m • Cuore di Madrid',
+                description: 'La piazza simbolo di Madrid con la targa del Chilometro Zero delle strade spagnole, l’orologio della Real Casa de Correos, l’insegna Tío Pepe e la statua de El Oso y el Madroño.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Puerta_del_Sol_%28Madrid%29_11.jpg/960px-Puerta_del_Sol_%28Madrid%29_11.jpg'
+            },
+            {
+                name: 'Mercado de San Miguel (& El Rastro)',
+                category: 'Mercato & Tapas',
+                ticket: 'Ingresso gratis (tapas 2–6€)',
+                duration: '1h • Accanto a Plaza Mayor',
+                description: 'Storico mercato coperto in ferro e vetro del 1916 per jamón ibérico, croquetas, ostriche e vermut; la domenica mattina si abbina all’immenso mercato all’aperto di El Rastro.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Mercado_de_San_Miguel_%28Madrid%29_04.jpg/960px-Mercado_de_San_Miguel_%28Madrid%29_04.jpg'
+            },
+            {
+                name: 'Stadio Santiago Bernabéu & Museo Real Madrid',
+                category: 'Calcio & Leggenda',
+                ticket: 'Tour ~35€ online (realmadrid.com)',
+                duration: '1h 45m • Metro L10 Santiago Bernabéu',
+                description: 'Il nuovo futuristico Bernabéu ristrutturato e il Museo ufficiale del Real Madrid: sala trofei con le 15 Champions League, Palloni d’Oro, vista panoramica sul campo e Mega-Store.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Estadio_Santiago_Bernab%C3%A9u_39.jpg/960px-Estadio_Santiago_Bernab%C3%A9u_39.jpg'
+            },
+            {
+                name: 'Teatro Kapital (Club a 7 Piani)',
+                category: 'Vita Notturna Iconica',
+                ticket: '~22–25€ in prevendita con drink',
+                duration: 'Sabato Notte • Calle de Atocha 125',
+                description: 'La discoteca più famosa d’Europa ricavata in un ex teatro: 7 piani indipendenti con generi diversi (main room con megaschermi e CO2, reggaeton, hip-hop, karaoke e terrazza lounge).',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Teatro_Kapital_Madrid.jpg/960px-Teatro_Kapital_Madrid.jpg'
+            },
+            {
+                name: 'Museo del Prado',
+                category: 'Arte & Capolavori',
+                ticket: '15€ (Gratis tutti i giorni ultime 2h!)',
+                duration: '2h • Paseo del Prado',
+                description: 'Una delle pinacoteche più importanti al mondo: ospita Las Meninas di Velázquez, il 3 Maggio 1808 di Goya, Il Giardino delle Delizie di Bosch, Raffaello, Tiziano e Rubens.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg/960px-Museo_del_Prado_2016_%2825185969599%29.jpg'
+            },
+            {
+                name: 'Museo Reina Sofía (Guernica di Picasso)',
+                category: 'Arte Contemporanea',
+                ticket: '12€ (Gratis lun/mer–sab 19–21, dom 12:30–14:30)',
+                duration: '1h 30m • Atocha (10 min dal Prado)',
+                description: 'Custodisce il monumentale Guernica di Pablo Picasso, capolavoro assoluto del Novecento, insieme alle opere surrealiste di Salvador Dalí e Joan Miró.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/MNCARS_05.jpg/960px-MNCARS_05.jpg'
+            },
+            {
+                name: 'Gran Vía & Rooftop Panoramici',
+                category: 'Skyline & Shopping',
+                ticket: 'Passeggiata gratis (Rooftop ~5,50–10€)',
+                duration: '1h 30m • Pieno Centro',
+                description: 'La "Broadway madrilena" dall’Edificio Metrópolis a Plaza de España, con le spettacolari terrazze panoramiche Azotea del Círculo de Bellas Artes e 360° Riu Plaza España.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/MADRID_100206_UDCI_019.jpg/960px-MADRID_100206_UDCI_019.jpg'
+            },
+            {
+                name: 'Plaza de Cibeles & Puerta de Alcalá',
+                category: 'Monumenti Simbolo',
+                ticket: 'Esterno gratis (Mirador Cibeles 3€)',
+                duration: '45m • Tra Gran Vía e Retiro',
+                description: 'La celebre fontana dove il Real Madrid festeggia i trofei davanti al maestoso Palacio de Cibeles, a due passi dalla monumentale Puerta de Alcalá all’ingresso del Retiro.',
+                image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Puerta_de_Alcal%C3%A1_Madrid_04.JPG/960px-Puerta_de_Alcal%C3%A1_Madrid_04.JPG'
             }
         ],
         bookingSearchUrl: 'https://www.booking.com/searchresults.it.html?ss=Madrid&dest_id=-390625&dest_type=city&checkin=2027-03-26&checkout=2027-03-29&group_adults=6&group_children=0&no_rooms=1&selected_currency=EUR&nflt=review_score%3D80',

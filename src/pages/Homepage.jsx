@@ -493,7 +493,7 @@ export default function Homepage() {
                                         <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
                                             {att.name}
                                         </h3>
-                                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
                                             {att.description}
                                         </p>
                                     </div>

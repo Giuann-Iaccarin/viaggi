@@ -222,26 +222,26 @@ function buildSaturday(flightId, stayId) {
 
     const afternoonReturn =
         stayId === 'mad-copla-liria'
-            ? 'Rientro rapido con Metro L3 a Ventura Rodríguez (2 min da casa) per doccia; serata a piedi tra Chueca e Malasaña (8 min da casa!) o discoteca Teatro Kapital (7 piani, diretta con L3 fino a Lavapiés/Atocha).'
+            ? 'Rientro rapido con Metro L3 a Ventura Rodríguez (2 min da casa) per doccia; cena e pre-serata tra Malasaña/Chueca, poi serata clou al Teatro Kapital (7 piani di musica in Calle de Atocha 125: Metro L3 diretta o 2 taxi ~4€ a testa; prevendita online ~22–25€ con drink entro le 01:00).'
             : stayId === 'mad-plenora'
-              ? 'Da Atocha (8 min dal Prado) treno Cercanías fino a Pirámides in 5 minuti per doccia a Plenora; alle 22:00 Metro L5 per Chueca/Malasaña o taxi di 5 min per Teatro Kapital (rientro notturno in 2 Uber ~3,50€ a testa).'
-              : 'Dal Prado tornate a piedi a casa in soli 10 minuti attraversando Huertas! Doccia e serata a piedi tra Chueca/Malasaña (12 min) o discoteca Teatro Kapital (12 min a piedi verso Atocha).';
+              ? 'Da Atocha (8 min dal Prado) treno Cercanías fino a Pirámides in 5 minuti per doccia a Plenora; cena a La Latina/Huertas e serata clou al Teatro Kapital (7 piani di musica in Calle de Atocha 125, a 5 min di Uber da casa ~3,50€ a testa; prevendita online ~22–25€ con drink).'
+              : 'Dal Prado tornate a piedi a casa in soli 10 minuti attraversando Huertas! Doccia, cena tra Plaza Santa Ana e Huertas e serata clou al Teatro Kapital (7 piani di musica in Calle de Atocha 125, raggiungibile in 12 min a piedi da casa; prevendita online ~22–25€ con drink).';
 
     return {
-        dayTitle: 'Sabato 27 Marzo • Centro Storico, Parco del Retiro, Prado & Sabato Notte',
-        badge: 'Giornata Clou',
+        dayTitle: 'Sabato 27 Marzo • Palazzo Reale, Sol, Plaza Mayor, San Miguel, Retiro, Prado & Teatro Kapital',
+        badge: 'Giornata Clou + Kapital',
         steps: [
             {
                 time: '09:30 – 12:45',
                 title: alreadyDidPalace
-                    ? 'San Ginés, Sol, Plaza Mayor, San Miguel & Barrio de las Letras'
-                    : 'Palazzo Reale, Almudena, San Miguel, Plaza Mayor & Puerta del Sol',
+                    ? 'Puerta del Sol (Km 0), Plaza Mayor, Mercado de San Miguel & San Ginés'
+                    : 'Palazzo Reale, Almudena, Mercado de San Miguel, Plaza Mayor & Puerta del Sol',
                 detail: morningMove
             },
             {
                 time: '13:00 – 14:30',
-                title: 'Pranzo Tipico Madrileno',
-                detail: 'Bocadillo de calamares da La Campana (Plaza Mayor), Takos al Pastor o tapas abbondanti da El Tigre / Casa Toni.'
+                title: 'Pranzo Tipico tra Plaza Mayor e Mercado de San Miguel',
+                detail: 'Bocadillo de calamares da La Campana (Plaza Mayor), tapas gourmet al Mercado de San Miguel oppure Takos al Pastor / El Tigre.'
             },
             {
                 time: '15:00 – 17:45',
@@ -254,8 +254,8 @@ function buildSaturday(flightId, stayId) {
                 detail: 'Ingresso gratuito serale mettendosi in coda alle 17:35 (oppure biglietto online 15€ senza attesa per Velázquez, Goya e Bosch).'
             },
             {
-                time: '20:30 – Tardi',
-                title: 'Doccia, Cena & Movida del Sabato (Attenzione: stanotte scatta l’ora legale!)',
+                time: '21:00 – Notte',
+                title: 'Cena, Pre-Serata & Notte al Teatro Kapital (7 Piani! • Stanotte scatta l’ora legale)',
                 detail: afternoonReturn
             }
         ]
@@ -279,8 +279,8 @@ function buildSunday(flightId, stayId) {
           : 'Percorrete la Gran Vía, salite all’Azotea del Círculo de Bellas Artes (o Rooftop Riu Plaza España) e ammirate il tramonto delle 20:36 al Tempio di Debod.';
 
     return {
-        dayTitle: 'Domenica 28 Marzo (Pasqua) • El Rastro, Tamborrada, Cava Baja & Tramonto sulla Gran Vía',
-        badge: 'Pasqua a Madrid',
+        dayTitle: 'Domenica 28 Marzo (Pasqua) • El Rastro, Plaza Mayor, Santiago Bernabéu & Tempio di Debod',
+        badge: 'Pasqua + Bernabéu',
         steps: [
             {
                 time: '10:00 – 11:45',
@@ -293,24 +293,24 @@ function buildSunday(flightId, stayId) {
                 detail: 'A mezzogiorno in punto in Plaza Mayor sfilano le confraternite coi tamburi per la spettacolare Tamborrada de Resurrección (gratis!).'
             },
             {
-                time: '13:00 – 15:30',
+                time: '13:00 – 15:15',
                 title: 'Vermut & Tapas Crawl in Calle Cava Baja (La Latina)',
-                detail: 'Il rito domenicale madrileno: giro di taverne tra Casa Lucas, Txirimiri, Juana La Loca ed El Viajero.'
+                detail: 'Il rito domenicale madrileno: giro di taverne tra Casa Lucas, Txirimiri, Juana La Loca ed El Viajero (e passaggio al Mercado de la Cebada).'
             },
             {
-                time: '16:00 – 18:30',
-                title: alreadyDidDebod
-                    ? 'Museo Reina Sofía (Guernica) + Tour Stadio Bernabéu'
-                    : 'Museo Reina Sofía (Guernica di Picasso) oppure Tour Stadio Bernabéu',
+                time: '15:45 – 18:30',
+                title: 'Tour Stadio Santiago Bernabéu & Museo del Real Madrid',
                 detail:
                     stayId === 'mad-copla-liria'
-                        ? 'Reina Sofía ad Atocha (Guernica), oppure Metro Linea 10 diretta da Plaza de España in 10 min fino al nuovo Stadio Santiago Bernabéu!'
-                        : 'A piedi/metro ad Atocha per vedere il Guernica di Picasso al Reina Sofía (12€, o gratis dom 12:30–14:30), oppure Metro per lo Stadio Santiago Bernabéu.'
+                        ? 'Metro Linea 10 diretta da Plaza de España / Tribunales in 10 min fino a Santiago Bernabéu: visita al Museo del Real Madrid (le 15 Champions League e i Palloni d’Oro), vista panoramica sul nuovo stadio retrattile e Mega-Store ufficiale (~35€ online su realmadrid.com).'
+                        : 'Metro L10 (da Alonso Martínez/Tribunales) o Cercanías da Sol/Pirámides a Nuevos Ministerios in 12 min fino a Santiago Bernabéu: visita al Museo del Real Madrid con le 15 Champions League, vista panoramica sul nuovo stadio e Mega-Store (~35€ online su realmadrid.com).'
             },
             {
                 time: '19:00 – 00:30',
-                title: 'Gran Vía, Rooftop Panoramico & Ultima Cena di Gruppo',
-                detail: `${sunsetStep} Poi cena finale prenotata per 6 (es. Rosi La Loca, Inclán Brutal Bar o Arrocería Marina Ventura).`
+                title: alreadyDidDebod
+                    ? 'Gran Vía, Rooftop Panoramico & Ultima Cena di Gruppo'
+                    : 'Gran Vía, Rooftop, Tramonto al Tempio di Debod & Ultima Cena di Gruppo',
+                detail: `${sunsetStep} Poi cena finale prenotata per 6 tra Gran Vía, Puerta del Sol e Huertas (es. Rosi La Loca, Inclán Brutal Bar o Arrocería Marina Ventura).`
             }
         ]
     };
@@ -386,13 +386,13 @@ function buildMonday(returnOption, stayId) {
             },
             {
                 time: '10:30 – 13:30',
-                title: 'Shopping (Negozi Aperti!) o Museo Thyssen GRATIS (12:00–16:00)',
-                detail: 'A Madrid il Lunedì di Pasquetta è feriale: shopping su Calle Fuencarral, Chueca, Gran Vía o Salamanca, e ingresso gratuito del lunedì al Museo Thyssen-Bornemisza (12:00–16:00)!'
+                title: 'Museo Reina Sofía (Guernica), Thyssen GRATIS (12–16) & Shopping',
+                detail: 'A Madrid il Lunedì di Pasquetta è feriale (negozi tutti aperti!): Guernica di Picasso al Reina Sofía (12€) o ingresso gratuito del lunedì al Thyssen (12:00–16:00), più shopping su Gran Vía e Calle Fuencarral.'
             },
             {
                 time: '13:45 – 16:45',
-                title: 'Ultimo Pranzo di Tapas & Churros da San Ginés',
-                detail: 'Pranzo al sole in terrazza, churros con chocolate da San Ginés e ultima caña prima di ritirare i bagagli dal locker entro le 17:00.'
+                title: 'Ultimo Pranzo al Mercado de San Miguel & Churros a Puerta del Sol',
+                detail: 'Ultime tapas al Mercado de San Miguel / Plaza Mayor, churros con chocolate da San Ginés e foto finale a Puerta del Sol prima di ritirare i bagagli dal locker entro le 17:00.'
             },
             {
                 time: '17:15 – 18:00',
@@ -438,14 +438,15 @@ export function buildMadridItinerary(flight, returnOption, stay) {
             flight.id === 'mad-ib'
                 ? 'Palazzo Reale: prenotate online per Venerdì 26 marzo ore 10:45/11:00 (14€).'
                 : 'Palazzo Reale: prenotate online per Sabato 27 marzo ore 09:45–10:30 (14€).',
+            'Tour Santiago Bernabéu & Museo Real Madrid: prenotate online lo slot di Domenica 28 ore 16:00 su realmadrid.com (~35€).',
+            'Teatro Kapital (Sabato notte): acquistate la prevendita online con drink incluso (~22–25€, ingresso entro le 01:00) per saltare la fila di Pasqua.',
             flight.id === 'mad-fr'
                 ? `Arrivo notturno (23:10): avvisate subito ${stay.name} su Booking per il self check-in dopo mezzanotte!`
                 : stay.id === 'mad-jardin-angel' && flight.id === 'mad-w6'
                   ? 'Venerdì Santo sera: vie attorno a Sol chiuse alle auto 19:00–23:30, fate fermare i taxi a Plaza Neptuno / lato Prado (4 min a piedi).'
-                  : 'Museo del Prado: sabato gratis 18:00–20:00 (in fila alle 17:35) oppure salta-fila 15€ online.',
-            retClass.kind.startsWith('eve')
-                ? 'Lunedì con volo serale: il Museo Thyssen-Bornemisza è GRATIS il lunedì dalle 12:00 alle 16:00 (prenotabile online)!'
-                : 'Reina Sofía (Guernica): prenotate online 2 settimane prima (12€, o fascia gratis domenica 12:30–14:30).'
+                  : retClass.kind.startsWith('eve')
+                    ? 'Lunedì con volo serale: Guernica al Reina Sofía (12€) o Museo Thyssen GRATIS il lunedì 12:00–16:00!'
+                    : 'Museo del Prado: sabato gratis 18:00–20:00 (in fila alle 17:35) oppure salta-fila 15€ online.'
         ],
         days: [
             buildFriday(flight.id, stay.id),
