@@ -111,6 +111,7 @@ export default function MadridItineraryDropdown({
                         Andata <strong>{active.flight.airline}</strong> ({active.flight.departureTime}) • Ritorno{' '}
                         <strong>{currentRet?.airline}</strong> ({currentRet?.time}) • Alloggio{' '}
                         <strong>{active.stay.name}</strong>
+                        {active.stay.centerBadge ? ` (${active.stay.centerBadge})` : ''}
                     </div>
                 </div>
 
@@ -324,8 +325,13 @@ export default function MadridItineraryDropdown({
                                                     <td className="py-2.5 px-3">
                                                         <div className="font-bold text-slate-900">{c.stay.name}</div>
                                                         <div className="text-xs text-slate-500 flex items-center gap-1">
-                                                            <MapPin className="w-3 h-3" />
-                                                            {c.stay.pricePerPerson}€/testa
+                                                            <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
+                                                            <span>
+                                                                {c.stay.centerBadge
+                                                                    ? `${c.stay.centerBadge} • `
+                                                                    : ''}
+                                                                {c.stay.pricePerPerson}€/testa
+                                                            </span>
                                                         </div>
                                                     </td>
                                                     <td className="py-2.5 px-3 font-bold text-slate-700">

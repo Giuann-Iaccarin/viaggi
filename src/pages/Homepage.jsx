@@ -743,23 +743,45 @@ export default function Homepage() {
                                                 <Star className="w-3.5 h-3.5 fill-current" />
                                                 {stay.rating}
                                             </div>
+                                            {stay.centerBadge && (
+                                                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600/95 text-white shadow-lg flex items-center gap-1.5">
+                                                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                                                    <span>{stay.centerBadge}</span>
+                                                </div>
+                                            )}
                                         </div>
 
                                         <div className="p-5 space-y-3">
-                                            <div className="flex items-start justify-between gap-2">
-                                                <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
-                                                    {stay.name}
-                                                </h3>
-                                                {isSelected && (
-                                                    <span className="shrink-0 text-xs font-extrabold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-md">
-                                                        ✓ Nel preventivo
-                                                    </span>
+                                            <div>
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
+                                                        {stay.name}
+                                                    </h3>
+                                                    {isSelected && (
+                                                        <span className="shrink-0 text-xs font-extrabold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-md">
+                                                            ✓ Nel preventivo
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                {stay.zone && (
+                                                    <div className="text-xs text-slate-500 font-semibold mt-0.5">
+                                                        {stay.zone}
+                                                    </div>
                                                 )}
                                             </div>
 
-                                            <div className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                                                <MapPin className="w-3.5 h-3.5 shrink-0" />
-                                                <span>{stay.distanceFromCenter}</span>
+                                            <div className="text-xs bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl space-y-0.5">
+                                                <div className="font-extrabold text-emerald-800 flex items-center gap-1.5">
+                                                    <MapPin className="w-3.5 h-3.5 shrink-0 text-emerald-600" />
+                                                    <span>
+                                                        Distanza dal centro: {stay.centerBadge || stay.distanceFromCenter}
+                                                    </span>
+                                                </div>
+                                                {stay.walkingToCenter && (
+                                                    <div className="text-[11px] font-medium text-emerald-900/80 pl-5">
+                                                        🚶 {stay.walkingToCenter}
+                                                    </div>
+                                                )}
                                             </div>
 
                                             <p className="text-xs text-slate-600 font-medium">
@@ -1107,7 +1129,7 @@ export default function Homepage() {
                                     >
                                         {selectedCity.accommodations.map((st) => (
                                             <option key={st.id} value={st.id}>
-                                                {st.name} • {st.pricePerPerson}€ a testa
+                                                {st.name} • {st.centerBadge} • {st.pricePerPerson}€ a testa
                                             </option>
                                         ))}
                                     </select>
@@ -1204,10 +1226,12 @@ export default function Homepage() {
                                         </td>
                                         <td className="py-4 px-4 align-top text-xs sm:text-sm text-slate-700 space-y-1">
                                             <div>
-                                                <strong>3 notti</strong> (Check-in Ven 26/03 – Check-out Lun 29/03) •{' '}
-                                                <span className="text-emerald-700 font-semibold">
-                                                    {active.stay.distanceFromCenter}
-                                                </span>
+                                                <strong>3 notti</strong> (Check-in Ven 26/03 – Check-out Lun 29/03)
+                                                {active.stay.zone ? ` • ${active.stay.zone}` : ''}
+                                            </div>
+                                            <div className="text-emerald-700 font-bold flex items-center gap-1">
+                                                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                                                <span>Distanza dal centro: {active.stay.distanceFromCenter}</span>
                                             </div>
                                             <div className="text-xs text-slate-500">
                                                 {active.stay.roomsConfig}
