@@ -14,7 +14,7 @@ import { useState } from 'react';
 import { buildMadridItinerary, listAllMadridCombinations } from '../data/madridItineraries';
 
 export default function MadridItineraryDropdown({
-    period,
+    city,
     active,
     baggageMode,
     guests,
@@ -27,27 +27,20 @@ export default function MadridItineraryDropdown({
     const [showMatrix, setShowMatrix] = useState(false);
     const [copiedCode, setCopiedCode] = useState(null);
 
-    if (!period || !active) return null;
+    if (!city || city.id !== 'madrid') return null;
 
     const currentRet = active.flight.returnChoice || active.flight.returnOptions?.[0];
-    const activePlan = buildMadridItinerary(
-        active.flight,
-        currentRet,
-        active.stay,
-        period.id,
-        period.flights,
-        period.accommodations
-    );
-    const allCombos = listAllMadridCombinations(period, baggageMode);
+    const activePlan = buildMadridItinerary(active.flight, currentRet, active.stay);
+    const allCombos = showMatrix ? listAllMadridCombinations(city, baggageMode) : [];
 
     const copyItinerary = (e) => {
         if (e) e.stopPropagation();
         const bagLabel = baggageMode === 'trolley' ? 'Zainetto + Trolley 10kg' : 'Solo Zainetto';
         const lines = [
-            `🇪🇸 ITINERARIO MADRID (${period.label}) — COMBO #${activePlan.code} (${guests} persone)`,
-            `✈️ Andata ${active.flight.departureDate}: ${active.flight.airline} ${active.flight.departureTime} (${activePlan.outboundTerminal})`,
-            `✈️ Ritorno ${active.flight.returnDate}: ${currentRet.airline} ${currentRet.time} (${activePlan.inboundTerminal})`,
-            `🏠 Alloggio: ${active.stay.name} (${active.stay.centerBadge || ''}) — ${activePlan.stayInfo.address}`,
+            `🇪🇸 ITINERARIO MADRID — COMBINAZIONE #${activePlan.code} (26–29 Marzo 2027 • ${guests} persone)`,
+            `✈️ Andata Ven 26/03: ${active.flight.airline} ${active.flight.departureTime} (${activePlan.outboundTerminal})`,
+            `✈️ Ritorno Lun 29/03: ${currentRet.airline} ${currentRet.time} (${activePlan.inboundTerminal})`,
+            `🏠 Alloggio: ${active.stay.name} — ${activePlan.stayInfo.address}`,
             `💰 Totale (${bagLabel}): ${active.totalPerPerson}€/persona (${active.totalPerPerson * guests}€ tot. per ${guests}) • ~${activePlan.netHours}h a Madrid`,
             ``
         ];
@@ -105,14 +98,14 @@ export default function MadridItineraryDropdown({
                 <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-black">
-                            🗓️ Itinerario {period.shortLabel} • Combo #{activePlan.code}
+                            🗓️ Itinerario Combinazione #{activePlan.code}
                         </span>
                         <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">
                             ~{activePlan.netHours} ore effettive a Madrid
                         </span>
                     </div>
                     <div className="text-base sm:text-lg font-black text-slate-900">
-                        Itinerario su misura per {period.label}
+                        Itinerario giorno per giorno per la combinazione selezionata
                     </div>
                     <div className="text-xs sm:text-sm text-slate-600">
                         Andata <strong>{active.flight.airline}</strong> ({active.flight.departureTime}) • Ritorno{' '}
@@ -154,7 +147,7 @@ export default function MadridItineraryDropdown({
                                 <span>
                                     {showMatrix
                                         ? 'Torna all’itinerario attivo'
-                                        : `Confronta le ${allCombos.length} combinazioni di questo periodo`}
+                                        : 'Confronta le 36 combinazioni'}
                                 </span>
                             </button>
 
@@ -178,11 +171,14 @@ export default function MadridItineraryDropdown({
                         </div>
                     </div>
 
-                    {/* Nota Calendario del Periodo */}
+                    {/* Nota Pasqua / Ora Legale */}
                     <div className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-950 flex items-start gap-2.5">
                         <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                         <div>
-                            <strong>Contesto date ({period.label}):</strong> {period.calendarContext}
+                            <strong>Promemoria date:</strong> Ven 26/03 è <strong>Venerdì Santo</strong> (processioni in
+                            centro 19:00–23:30) • Notte Sab 27→Dom 28 scatta l’<strong>ora legale</strong>{' '}
+                            (02:00→03:00) • Dom 28 ore 12:00 <strong>Tamborrada in Plaza Mayor</strong> • Lun 29 a
+                            Madrid è <strong>giorno feriale con tutti i negozi aperti</strong>!
                         </div>
                     </div>
 
@@ -260,7 +256,7 @@ export default function MadridItineraryDropdown({
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div>
                                     <h4 className="text-base font-black text-slate-900">
-                                        Tutte le {allCombos.length} Combinazioni ({period.label})
+                                        Tutte le 36 Combinazioni (1A – 9D)
                                     </h4>
                                     <p className="text-xs text-slate-600">
                                         Clicca su una riga per applicarla subito al preventivo qui sopra e vedere il
@@ -277,8 +273,8 @@ export default function MadridItineraryDropdown({
                                     <thead>
                                         <tr className="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
                                             <th className="py-2.5 px-3">Cod.</th>
-                                            <th className="py-2.5 px-3">Andata ({period.checkinLabel})</th>
-                                            <th className="py-2.5 px-3">Ritorno ({period.checkoutLabel})</th>
+                                            <th className="py-2.5 px-3">Andata (Ven 26)</th>
+                                            <th className="py-2.5 px-3">Ritorno (Lun 29)</th>
                                             <th className="py-2.5 px-3">Alloggio</th>
                                             <th className="py-2.5 px-3">Ore</th>
                                             <th className="py-2.5 px-3 text-right">Totale / Persona</th>
