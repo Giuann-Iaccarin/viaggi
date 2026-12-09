@@ -33,7 +33,7 @@ import { buildMadridItinerary } from '../data/madridItineraries';
 import { CITY_CENTERS, SELECTION_CRITERIA, evaluateStay } from '../data/selection';
 import MadridItinerarySection from './MadridItinerarySection';
 
-const CUSTOM_PRICES_STORAGE_KEY = 'madrid_custom_stay_prices_v1';
+const CUSTOM_PRICES_STORAGE_KEY = 'madrid_custom_stay_prices_v2';
 const VALID_PERIOD_IDS = new Set(travelData.periods.map((p) => p.id));
 
 const readPeriodFromHash = () => {
@@ -76,7 +76,7 @@ export default function Homepage() {
     const { meta, madrid } = travelData;
 
     const [activePeriodId, setActivePeriodIdState] = useState(readPeriodFromHash);
-    const [comparedPeriodIds, setComparedPeriodIds] = useState(['19-22', '26-29', '27-30']);
+    const [comparedPeriodIds, setComparedPeriodIds] = useState(() => travelData.periods.map((p) => p.id));
     const [compareBasis, setCompareBasis] = useState('selected'); // 'selected' | 'cheapest'
 
     const [baggageMode, setBaggageMode] = useState('backpack'); // 'backpack' | 'trolley'
@@ -158,7 +158,7 @@ export default function Homepage() {
         return () => window.removeEventListener('keydown', onKey);
     }, [selectedImage]);
 
-    // Calcola tutti e 3 i periodi con tariffe volo/ritorno e alloggi aggiornate
+    // Calcola tutti i periodi con tariffe volo/ritorno e alloggi aggiornate
     const computedPeriods = useMemo(() => {
         return travelData.periods.map((p) => {
             const flights = p.flights.map((f) => {
@@ -348,7 +348,7 @@ export default function Homepage() {
     const copyComparisonToClipboard = () => {
         const bagLabel = baggageMode === 'trolley' ? 'Zainetto + Trolley 10kg' : 'Solo Zainetto';
         const lines = [
-            `⚖️ CONFRONTO 3 DATE MADRID — MARZO 2027 (${meta.guests} persone da Napoli • ${bagLabel})`,
+            `⚖️ CONFRONTO DATE MADRID — MARZO 2027 (${meta.guests} persone da Napoli • ${bagLabel})`,
             ``
         ];
 
@@ -528,7 +528,7 @@ export default function Homepage() {
             id="top"
             className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50/40 to-indigo-50/70 text-slate-900 pb-20"
         >
-            {/* HEADER STICKY CON SWITCH RAPIDO DELLE 3 DATE E ACCESSO AL CONFRONTO / PREVENTIVO */}
+            {/* HEADER STICKY CON SWITCH RAPIDO DELLE DATE E ACCESSO AL CONFRONTO / PREVENTIVO */}
             <header className="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md text-white shadow-lg border-b border-white/10">
                 <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
                     <a href="#top" className="flex items-center gap-2 min-w-0">
@@ -538,7 +538,7 @@ export default function Homepage() {
                         </span>
                     </a>
 
-                    {/* Switcher compatto 3 date su desktop */}
+                    {/* Switcher compatto date su desktop */}
                     <div className="hidden xl:inline-flex items-center p-1 rounded-xl bg-white/10 border border-white/10 gap-1">
                         {periodSummaries.map((s) => {
                             const isCur = s.period.id === activePeriod.id;
@@ -565,7 +565,7 @@ export default function Homepage() {
                             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-400/20 hover:bg-cyan-400/30 border border-cyan-300/30 text-xs font-extrabold text-cyan-200 transition"
                         >
                             <Scale className="w-3.5 h-3.5" />
-                            <span className="hidden sm:inline">Confronta 3 Date</span>
+                            <span className="hidden sm:inline">Confronta {travelData.periods.length} Date</span>
                             <span className="sm:hidden">Date</span>
                         </a>
                         <a
@@ -645,7 +645,7 @@ export default function Homepage() {
                                         {madrid.flag} Meta Scelta: Madrid • {meta.guests} Persone da Napoli
                                     </span>
                                     <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-400/20 text-cyan-200 border border-cyan-300/30 backdrop-blur-sm">
-                                        3 Opzioni di Date a Confronto (Marzo 2027)
+                                        {travelData.periods.length} Opzioni di Date a Confronto (Marzo 2027)
                                     </span>
                                 </div>
                                 <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
@@ -659,7 +659,7 @@ export default function Homepage() {
                                         href="#confronto-date"
                                         className="px-4 py-2 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold shadow-lg transition"
                                     >
-                                        ⚖️ Confronta i 3 Periodi & Risparmi ↓
+                                        ⚖️ Confronta i {travelData.periods.length} Periodi & Risparmi ↓
                                     </a>
                                     <a
                                         href="#final-quote-section"
@@ -678,8 +678,12 @@ export default function Homepage() {
                         </div>
                     </div>
 
-                    {/* SELETTORE PRINCIPALE A 3 CARD DEI PERIODI */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {/* SELETTORE PRINCIPALE A CARD DEI PERIODI (3 o 4) */}
+                    <div
+                        className={`grid grid-cols-1 gap-4 ${
+                            travelData.periods.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'
+                        }`}
+                    >
                         {periodSummaries.map((s) => {
                             const isSelected = s.period.id === activePeriod.id;
                             const d = s.selected;
@@ -768,10 +772,10 @@ export default function Homepage() {
                                     Confronto Date & Calcolo Risparmio Automatico
                                 </div>
                                 <h2 className="text-2xl sm:text-3xl font-black">
-                                    Paragona i 3 Weekend di Marzo 2027
+                                    Paragona i {travelData.periods.length} Weekend di Marzo 2027
                                 </h2>
                                 <p className="text-xs sm:text-sm text-blue-200 mt-1">
-                                    Attiva o disattiva 2 o 3 periodi qui sotto per confrontare prezzi, risparmio netto
+                                    Attiva o disattiva i periodi qui sotto (minimo 2) per confrontare prezzi, risparmio netto
                                     sul gruppo di {meta.guests}, ferie richieste e operativi dei voli diretti.
                                 </p>
                             </div>
@@ -822,7 +826,7 @@ export default function Homepage() {
                             </div>
                         </div>
 
-                        {/* Pillole filtro 2 o 3 date da confrontare */}
+                        {/* Pillole filtro date da confrontare (min 2) */}
                         <div className="flex flex-wrap items-center gap-2 pt-1">
                             <span className="text-xs font-bold text-blue-200 mr-1">Date nel confronto (min 2):</span>
                             {travelData.periods.map((p) => {

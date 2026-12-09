@@ -1,4 +1,5 @@
-// Generatore completo degli itinerari di Madrid per tutte le combinazioni e tutti e 3 i periodi:
+// Generatore completo degli itinerari di Madrid per tutte le combinazioni e tutti e 4 i periodi:
+// - '05-08' : Ven 5 – Lun 8 Marzo 2027 (Weekend ordinario • nessuna festa)
 // - '19-22' : Ven 19 – Lun 22 Marzo 2027 (Pre-Pasqua • Festa di San José & Domenica delle Palme)
 // - '26-29' : Ven 26 – Lun 29 Marzo 2027 (Pasqua Classica • Venerdì Santo → Pasquetta)
 // - '27-30' : Sab 27 – Mar 30 Marzo 2027 (Pasqua Sab→Mar • Sabato Santo → Martedì)
@@ -53,6 +54,38 @@ export const STAY_LOGISTICS = {
             '2 Taxi da Plaza Santa Ana / Calle Sevilla diretti al Terminal 1 (33€×2 = 11€ a testa, 25 min) oppure Bus Express 203 H24 da Plaza de Cibeles (8 min a piedi, 5€).',
         toAirportT4:
             'Camminate 4 min fino alla stazione di Puerta del Sol e prendete il treno Cercanías C3 o C4 DIRETTO fino ad Aeropuerto T4 senza cambi in 25 minuti (~2,60€ a testa)!'
+    },
+    'mad-central-suites': {
+        shortName: 'Apartment in the Centre',
+        address: 'Calle Apodaca 5 (Malasaña / Bilbao, 50 m da Calle Fuencarral)',
+        metro: 'Bilbao (Linee 1 e 4, 2 min a piedi) e Tribunal (Linee 1 e 10, 2 min a piedi)',
+        lockerSpot: 'Locker automatici in zona Fuencarral / Gran Vía (~5€ al giorno)',
+        strengths:
+            'Nel cuore di Malasaña e a 5 min da Chueca: Metro L1 diretta per Sol (5 min), L10 da Tribunal diretta per Plaza de España e per il Bernabéu (10 min); Gran Vía a 10 min a piedi.',
+        fromAirportT1:
+            '2 Taxi ufficiali a tariffa fissa centro (33€×2 = 11€ a testa, 25 min fino al portone), oppure Metro L8 → Nuevos Ministerios → L10 fino a Tribunal (~5€, 35 min).',
+        fromAirportT4:
+            '2 Taxi fissi (33€×2 = 11€ a testa, 25 min) oppure Metro L8 da T4 → Nuevos Ministerios → L10 fino a Tribunal (~5€, 40 min).',
+        toAirportT1:
+            '2 Taxi da Calle Apodaca (33€×2 = 11€ a testa, 25 min) oppure Metro L10 da Tribunal → Nuevos Ministerios + L8 fino ad Aeropuerto T1-T2-T3.',
+        toAirportT4:
+            '2 Taxi da Calle Apodaca (33€×2 = 11€ a testa, 25 min) oppure Metro L10 da Tribunal → Nuevos Ministerios + L8 fino ad Aeropuerto T4.'
+    },
+    'mad-eric-vokel-atocha': {
+        shortName: 'Eric Vökel Atocha Suites',
+        address: 'Calle Vizcaya 9 (Atocha / Arganzuela)',
+        metro: 'Palos de la Frontera (Linea 3, 5 min a piedi) e stazione di Atocha (Linea 1 + Cercanías, 10 min a piedi)',
+        lockerSpot: 'Deposito bagagli gratuito alla reception dell’aparthotel',
+        strengths:
+            'Deposito bagagli gratuito e reception; Metro L3 diretta per Sol in 7 min, Prado e Reina Sofía a 15 min a piedi, Lavapiés a 10 min; Cercanías da Atocha diretto per il Terminal 4.',
+        fromAirportT1:
+            '2 Taxi ufficiali a tariffa fissa (33€×2 = 11€ a testa, 25 min), oppure Bus Express 203 fino ad Atocha (5€) + 10 min a piedi.',
+        fromAirportT4:
+            'Treno Cercanías C1 o C10 DIRETTO da Aeropuerto T4 fino ad Atocha senza cambi (~25 min, ~2,60€ a testa) + 10 min a piedi, oppure 2 Taxi fissi (33€×2).',
+        toAirportT1:
+            'Bus Express 203 da Atocha (10 min a piedi, 5€) diretto al Terminal 1, oppure 2 Taxi (33€×2 = 11€ a testa, 25 min).',
+        toAirportT4:
+            'Da Atocha (10 min a piedi) treno Cercanías C1 o C10 DIRETTO fino ad Aeropuerto T4 senza cambi (~25 min, ~2,60€ a testa).'
     }
 };
 
@@ -94,18 +127,65 @@ function classifyReturn(returnOption) {
     return { kind: 'evening', terminal, isT4, depH, depTime, arrTime }; // 19:55 / 20:00 / 20:15
 }
 
+// Cena della prima sera vicino a ciascun alloggio
+const FIRST_NIGHT_DINNER = {
+    'mad-copla-liria':
+        'A 8 min a piedi da casa cenate da Pez Tortilla a Malasaña e scendete lungo Gran Vía fino a Puerta del Sol e Plaza Mayor.',
+    'mad-plenora':
+        'Metro L5 da Pirámides/Marqués de Vadillo e in 4 min siete nelle taverne storiche di Calle Cava Baja (La Latina) e a Plaza Mayor!',
+    'mad-jardin-angel':
+        'A 4 min a piedi da casa siete a Puerta del Sol e a 80 m in Plaza Santa Ana: tapas e cocktail sotto casa senza prendere mezzi!',
+    'mad-central-suites':
+        'Siete già a Malasaña: tapas tra Plaza del Dos de Mayo e Calle Fuencarral (2 min da casa), poi giù a piedi lungo Gran Vía fino a Sol.',
+    'mad-eric-vokel-atocha':
+        'A piedi in 10 min siete a Lavapiés e Calle Argumosa per le tapas, oppure Metro L3 da Palos de la Frontera a Sol in 7 min.'
+};
+
 // ============================================================================
-// ITINERARIO VEN–LUN (19–22 MARZO PRE-PASQUA & 26–29 MARZO PASQUA)
+// ITINERARIO VEN–LUN (5–8 MARZO, 19–22 MARZO PRE-PASQUA & 26–29 MARZO PASQUA)
 // ============================================================================
+// Etichette giorni e tramonto reale a Madrid (ora solare CET fino al 28/03, poi ora legale)
+const FRI_MON_CALENDAR = {
+    '05-08': {
+        fri: 'Venerdì 5 Marzo',
+        sat: 'Sabato 6 Marzo',
+        sun: 'Domenica 7 Marzo',
+        mon: 'Lunedì 8 Marzo',
+        sunsetFri: '19:09',
+        sunsetSun: '19:12',
+        festive: null
+    },
+    '19-22': {
+        fri: 'Venerdì 19 Marzo • Festa di San José',
+        sat: 'Sabato 20 Marzo',
+        sun: 'Domenica 21 Marzo (Domenica delle Palme)',
+        mon: 'Lunedì 22 Marzo',
+        sunsetFri: '19:27',
+        sunsetSun: '19:29',
+        festive: 'San José'
+    },
+    '26-29': {
+        fri: 'Venerdì 26 Marzo • Venerdì Santo',
+        sat: 'Sabato 27 Marzo',
+        sun: 'Domenica 28 Marzo (Pasqua)',
+        mon: 'Lunedì 29 Marzo',
+        sunsetFri: '19:34',
+        sunsetSun: '20:36 (nuova ora legale!)',
+        festive: null
+    }
+};
+
 function buildFriMonDays(periodId, flight, outClass, retClass, returnOption, stayId) {
     const isEaster = periodId === '26-29';
-    const stay = STAY_LOGISTICS[stayId];
-    const friLabel = isEaster ? 'Venerdì 26 Marzo • Venerdì Santo' : 'Venerdì 19 Marzo • Festa di San José';
-    const satLabel = isEaster ? 'Sabato 27 Marzo' : 'Sabato 20 Marzo';
-    const sunLabel = isEaster ? 'Domenica 28 Marzo (Pasqua)' : 'Domenica 21 Marzo (Domenica delle Palme)';
-    const monLabel = isEaster ? 'Lunedì 29 Marzo' : 'Lunedì 22 Marzo';
-    const sunsetFri = '19:30';
-    const sunsetSun = isEaster ? '20:36 (nuova ora legale!)' : '19:29';
+    const stay = STAY_LOGISTICS[stayId] || STAY_LOGISTICS['mad-copla-liria'];
+    const cal = FRI_MON_CALENDAR[periodId] || FRI_MON_CALENDAR['26-29'];
+    const isSanJose = cal.festive === 'San José';
+    const friLabel = cal.fri;
+    const satLabel = cal.sat;
+    const sunLabel = cal.sun;
+    const monLabel = cal.mon;
+    const sunsetFri = cal.sunsetFri;
+    const sunsetSun = cal.sunsetSun;
 
     // --- VENERDÌ ---
     let day1;
@@ -142,10 +222,12 @@ function buildFriMonDays(periodId, flight, outClass, retClass, returnOption, sta
                     time: '18:30 – 00:30',
                     title: isEaster
                         ? 'Tramonto al Tempio di Debod, Processioni del Venerdì Santo & Cena'
-                        : 'Tramonto al Tempio di Debod, Festa di San José & Cena di Tapas',
+                        : isSanJose
+                          ? 'Tramonto al Tempio di Debod, Festa di San José & Cena di Tapas'
+                          : 'Tramonto al Tempio di Debod & Cena di Tapas',
                     detail: isEaster
                         ? `Tramonto delle ${sunsetFri} al Tempio di Debod, poi discesa tra Plaza Mayor e Puerta del Sol per vedere le suggestive processioni del Venerdì Santo e cena tra La Latina / Malasaña.`
-                        : `Tramonto delle ${sunsetFri} al Tempio di Debod, aperitivo in centro nel clima festivo di San José e cena di tapas tra La Latina, Plaza Santa Ana e Malasaña.`
+                        : `Tramonto delle ${sunsetFri} al Tempio di Debod, aperitivo in centro${isSanJose ? ' nel clima festivo di San José' : ''} e cena di tapas tra La Latina, Plaza Santa Ana e Malasaña.`
                 }
             ]
         };
@@ -168,13 +250,8 @@ function buildFriMonDays(periodId, flight, outClass, retClass, returnOption, sta
                     time: '21:05 – 01:30',
                     title: isEaster
                         ? 'Cena di Tapas, Processioni a Sol/Plaza Mayor & Prima Serata'
-                        : 'Cena di Tapas per San José & Prima Movida Madrilena',
-                    detail:
-                        stayId === 'mad-copla-liria'
-                            ? 'A 8 min a piedi da casa cenate da Pez Tortilla a Malasaña e scendete lungo Gran Vía fino a Puerta del Sol e Plaza Mayor.'
-                            : stayId === 'mad-plenora'
-                              ? 'Metro L5 da Pirámides/Marqués de Vadillo e in 4 min siete nelle taverne storiche di Calle Cava Baja (La Latina) e a Plaza Mayor!'
-                              : 'A 4 min a piedi da casa siete a Puerta del Sol e a 80 m in Plaza Santa Ana: tapas e cocktail sotto casa senza prendere mezzi!'
+                        : `Cena di Tapas${isSanJose ? ' per San José' : ''} & Prima Movida Madrilena`,
+                    detail: FIRST_NIGHT_DINNER[stayId] || FIRST_NIGHT_DINNER['mad-copla-liria']
                 }
             ]
         };
@@ -627,8 +704,8 @@ export function buildMadridItinerary(flight, returnOption, stay, periodId = '26-
     const outClass = classifyOutbound(flight);
     const retClass = classifyReturn(ret);
 
-    // Ore effettive a Madrid (3 notti = 72h base; -1h cambio ora legale nei periodi 26-29 e 27-30)
-    const dstLoss = periodId === '19-22' ? 0 : 1;
+    // Ore effettive a Madrid (3 notti = 72h base; -1h cambio ora legale solo nei periodi 26-29 e 27-30)
+    const dstLoss = periodId === '26-29' || periodId === '27-30' ? 1 : 0;
     const netHours = Math.max(36, Math.round(72 - outClass.arrH + retClass.depH - dstLoss));
 
     const days =

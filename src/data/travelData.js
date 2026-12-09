@@ -1,7 +1,9 @@
-// Dati Madrid per Gruppo di 6 Persone da Napoli (NAP) su 3 opzioni di date a Marzo 2027:
-// 1) Ven 19 – Lun 22 Marzo 2027 (Weekend pre-Pasqua • Festa di San José a Madrid)
-// 2) Ven 26 – Lun 29 Marzo 2027 (Weekend di Pasqua • Venerdì Santo → Pasquetta)
-// 3) Sab 27 – Mar 30 Marzo 2027 (Pasqua spostata +1g • Sabato Santo → Martedì)
+// Dati Madrid per Gruppo di 6 Persone da Napoli (NAP) su 4 opzioni di date a Marzo 2027
+// (voli Google Voli + alloggi Booking.com Genius 2 verificati il 9 dicembre 2026):
+// 1) Ven 5 – Lun 8 Marzo 2027 (Weekend ordinario • il più economico)
+// 2) Ven 19 – Lun 22 Marzo 2027 (Weekend pre-Pasqua • Festa di San José a Madrid)
+// 3) Ven 26 – Lun 29 Marzo 2027 (Weekend di Pasqua • Venerdì Santo → Pasquetta)
+// 4) Sab 27 – Mar 30 Marzo 2027 (Pasqua spostata +1g • Sabato Santo → Martedì)
 
 export const tripMeta = {
     title: 'Madrid • Confronto Date & Preventivi Marzo 2027',
@@ -14,11 +16,11 @@ export const tripMeta = {
     baselinePeriodId: '26-29',
     lastUpdated: 'Aggiornato il 9 dicembre 2026',
     priceSources:
-        'Tariffe Ryanair verificate live via API ufficiale Ryanair (9 dic 2026) per tutte e 3 le date • Alloggi 26–29 Mar verificati su Booking.com (7 dic 2026); per 19–22 e 27–30 Mar stime stagionali modificabili a mano dopo apertura del link diretto Booking.',
+        'Voli diretti NAP ⇄ MAD: prezzi A/R a persona per ogni combinazione andata/ritorno verificati su Google Voli il 9 dic 2026 • Alloggi: tutti e 4 i periodi verificati su Booking.com (account Genius 2) il 9 dic 2026 per 6 adulti, tasse incluse.',
     selectionNote: 'Alloggi: voto ≥ 8.0, almeno 100 recensioni, entro 3 km da Puerta del Sol, niente ostelli.',
     geniusNote: 'Prezzi Genius: applicabili se prenota chi ha un account Booking Genius livello 2.',
     cancellationNote: 'Non rimborsabile costa meno ma non si annulla; cancellazione gratuita costa di più.',
-    flightNote: 'Prezzo volo = A/R a persona, tariffa base o con trolley 10 kg stimato, in base al ritorno scelto.'
+    flightNote: 'Prezzo volo = A/R a persona (Google Voli), tariffa base o con trolley 10 kg (supplemento compagnia), in base al ritorno scelto.'
 };
 
 export const madridBase = {
@@ -37,7 +39,7 @@ export const madridBase = {
         'https://images.unsplash.com/photo-1574556462575-eb106a5865a0?auto=format&fit=crop&w=1200&q=80'
     ],
     description:
-        'Confronta i 3 periodi di Marzo 2027 per 6 persone da Napoli (19–22 Pre-Pasqua, 26–29 Pasqua Ven–Lun, 27–30 Pasqua Sab–Mar): scopri subito quanto risparmi su voli e alloggi, i giorni di ferie richiesti e l’itinerario su misura.',
+        'Confronta 4 weekend di Marzo 2027 per 6 persone da Napoli (5–8 il più economico, 19–22 Pre-Pasqua, 26–29 Pasqua Ven–Lun, 27–30 Pasqua Sab–Mar): quanto risparmi su voli e alloggi, ferie richieste e itinerario su misura.',
     airportTransfer:
         'Metro Linea 8 o Cercanías C1/C3/C4/C10 in 25 min (~3–5€ a testa, ~8–10€ A/R), oppure 2 Taxi/Uber a tariffa fissa centro (33€ × 2 = 11€ a testa a tratta).',
     nightlife: {
@@ -184,7 +186,7 @@ export const madridBase = {
     ]
 };
 
-// Metadati base dei 3 alloggi (coordinate, recensioni, foto, distanza dal centro)
+// Metadati base degli alloggi (coordinate, recensioni, foto, distanza dal centro)
 const BASE_STAYS = {
     copla: {
         platform: 'Booking.com',
@@ -198,15 +200,15 @@ const BASE_STAYS = {
         distanceFromCenter:
             '1,4 km dal centro (Puerta del Sol) • 18 min a piedi o 4 min Metro L3 • 500 m da Plaza de España / Gran Vía',
         roomsConfig: 'Appartamento climatizzato con cucina e lavastoviglie, terrazza solarium, ascensore',
-        rating: '9.0/10 • 846 rec.',
+        rating: '9.1/10 • 854 rec.',
         highlights: [
             'Valutazione 9.0 su 846 recensioni',
             'A 400 m dalla Terrazza Riu e 6 min dal Tempio di Debod',
             'Ascensore e terrazza solarium'
         ],
         image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/896033317.jpg?k=cb15c889296f2aef911b4b41a61058cd800f427f709a031b19ded9d9e68a6079&o=&a=8132308',
-        reviewScore: 9.0,
-        reviewCount: 846,
+        reviewScore: 9.1,
+        reviewCount: 854,
         lat: 40.427282,
         lon: -3.713429,
         slug: 'copla-liria'
@@ -260,6 +262,56 @@ const BASE_STAYS = {
         lat: 40.415233,
         lon: -3.701373,
         slug: 'el-jardin-del-angel-sauce'
+    },
+    centralSuites: {
+        platform: 'Booking.com',
+        id: 'mad-central-suites',
+        name: 'Apartment in the Centre',
+        type: 'Intero appartamento (2 camere)',
+        category: 'house',
+        zone: 'Malasaña / Bilbao • Calle Apodaca 5',
+        centerBadge: '1,2 km dal centro (Sol)',
+        walkingToCenter: '15 min a piedi da Sol (5 min in Metro L1 da Tribunal) • 50 m da Calle Fuencarral',
+        distanceFromCenter:
+            '1,2 km dal centro (Puerta del Sol) • 15 min a piedi o 5 min Metro L1 da Tribunal • tra Malasaña e Chueca',
+        roomsConfig: 'Appartamento con 2 camere da letto per 6 adulti • cucina con lavastoviglie e lavatrice • balcone • A/C • ascensore',
+        rating: '8.2/10 • 850 rec.',
+        highlights: [
+            '8.2 su 850 recensioni',
+            'Metro Bilbao e Tribunal a 2 min a piedi',
+            'Cancellazione gratuita disponibile'
+        ],
+        image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/10510183.jpg?k=e39b254f95ac18ec130fc61852cc40863ab7c7e572bd68487000ebb96ae1e6a1&o=&a=8132308',
+        reviewScore: 8.2,
+        reviewCount: 850,
+        lat: 40.427295,
+        lon: -3.701026,
+        slug: 'madrid-central-suites'
+    },
+    ericVokel: {
+        platform: 'Booking.com',
+        id: 'mad-eric-vokel-atocha',
+        name: 'Eric Vökel Atocha Suites',
+        type: 'Aparthotel (appartamento 2 camere)',
+        category: 'house',
+        zone: 'Atocha / Arganzuela • Calle Vizcaya 9',
+        centerBadge: '1,5 km dal centro (Sol)',
+        walkingToCenter: '20 min a piedi da Sol (7 min in Metro L3 da Palos de la Frontera) • 10 min a piedi da Atocha',
+        distanceFromCenter:
+            '1,5 km dal centro (Puerta del Sol) • 20 min a piedi o 7 min Metro L3 • 10 min a piedi dalla stazione di Atocha',
+        roomsConfig: 'Appartamento con 2 camere e cucina attrezzata • reception tutti i giorni • piscina sul tetto • deposito bagagli gratuito',
+        rating: '8.8/10 • 1135 rec.',
+        highlights: [
+            '8.8 su oltre 1.100 recensioni',
+            'Deposito bagagli gratuito e reception',
+            'Cercanías C1/C10 da Atocha diretto al Terminal 4'
+        ],
+        image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/207729858.jpg?k=6122ac2a0cf80c87ebb60db8883fc48b4f16b48fb94f8170d52bbc4d1d4b54ff&o=&a=8132308',
+        reviewScore: 8.8,
+        reviewCount: 1135,
+        lat: 40.404793,
+        lon: -3.694584,
+        slug: 'eric-vapkel-atocha-suites'
     }
 };
 
@@ -274,13 +326,281 @@ const makeSearchAirbnbUrl = (checkin, checkout) =>
 
 export const datePeriods = [
     // =========================================================================
-    // OPZIONE 1: VEN 19 – LUN 22 MARZO 2027 (WEEKEND PRIMA DI PASQUA)
+    // OPZIONE 1: VEN 5 – LUN 8 MARZO 2027 (WEEKEND ORDINARIO • IL PIÙ ECONOMICO)
+    // =========================================================================
+    {
+        id: '05-08',
+        shortLabel: '5–8 Mar (Ven–Lun)',
+        label: 'Ven 5 – Lun 8 Marzo 2027',
+        tag: '💸 Il Più Economico in assoluto',
+        colorTheme: 'teal',
+        daysPattern: 'fri-mon',
+        checkin: '2027-03-05',
+        checkout: '2027-03-08',
+        checkinLabel: 'Ven 05/03',
+        checkoutLabel: 'Lun 08/03',
+        workdaysOffItaly: '2 giorni di ferie (Ven 5 + Lun 8), oppure 1 partendo ven sera',
+        workdaysCount: 2,
+        directAirlinesCount: 3,
+        directAirlinesNote: 'Tutte e 3 attive (Ryanair 2 voli/g + Wizz Air + Iberia)',
+        calendarContext: 'Weekend normale di inizio marzo: nessuna festa in Spagna o in Italia, voli ai minimi stagionali e niente cambio dell’ora (tramonto ~19:10).',
+        pros: [
+            'Voli diretti più bassi di tutti: da 82€ A/R a persona (Ryanair 20:25 + Wizz Air 20:00)',
+            'Copla Liria 665€ per 6 (111€/testa): il totale scende sotto 200€ a persona',
+            'Niente folla di Semana Santa: musei, Bernabéu e Kapital senza code'
+        ],
+        cons: [
+            '2 giorni di ferie (Lun 8 non è festivo)',
+            'Più fresco (circa 16°C di giorno, 4°C di notte) e niente processioni pasquali',
+            'Plenora e El Jardín del Ángel non hanno appartamenti per 6: sostituiti da Apartment in the Centre ed Eric Vökel Atocha'
+        ],
+        bookingSearchUrl: makeSearchBookingUrl('2027-03-05', '2027-03-08'),
+        airbnbSearchUrl: makeSearchAirbnbUrl('2027-03-05', '2027-03-08'),
+        flights: [
+            {
+                id: 'p05-fr-eve',
+                recommended: true,
+                airline: 'Ryanair (Sera)',
+                flightCode: 'Ryanair • NAP → MAD T1',
+                direct: true,
+                stopsLabel: 'Diretto (2h 45m)',
+                departureDate: 'Ven 5 Marzo',
+                returnDate: 'Lun 8 Marzo',
+                departureTime: '20:25 – 23:10',
+                returnTime: '20:00 – 22:35',
+                priceBackpack: 82,
+                priceTrolley: 137,
+                tag: '💸 Il più economico (82€ A/R)',
+                verifiedLive: true,
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-05%20through%202027-03-08&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×20×25 cm sotto il sedile',
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'p05-fr-eve-r1',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto • MAD T1 • biglietti separati',
+                        priceBackpack: 82,
+                        priceTrolley: 137,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p05-fr-eve-r2',
+                        time: '17:25 – 20:00',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1',
+                        priceBackpack: 105,
+                        priceTrolley: 155,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'p05-fr-eve-r3',
+                        time: '11:45 – 14:20',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 138,
+                        priceTrolley: 163,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p05-fr-eve-r4',
+                        time: '19:55 – 22:30',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 187,
+                        priceTrolley: 212,
+                        separateTickets: true
+                    }
+                ]
+            },
+            {
+                id: 'p05-w6',
+                recommended: false,
+                airline: 'Wizz Air',
+                flightCode: 'Wizz Air • NAP → MAD T1',
+                direct: true,
+                stopsLabel: 'Diretto (2h 50m)',
+                departureDate: 'Ven 5 Marzo',
+                returnDate: 'Lun 8 Marzo',
+                departureTime: '16:25 – 19:15',
+                returnTime: '20:00 – 22:35',
+                priceBackpack: 106,
+                priceTrolley: 166,
+                tag: 'Partenza ven pomeriggio + ritorno lun sera',
+                verifiedLive: true,
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-05%20through%202027-03-08&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×30×20 cm sotto il sedile',
+                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento ~30€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'p05-w6-r1',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto • MAD T1',
+                        priceBackpack: 106,
+                        priceTrolley: 166,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'p05-w6-r2',
+                        time: '17:25 – 20:00',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1 • biglietti separati',
+                        priceBackpack: 129,
+                        priceTrolley: 184,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p05-w6-r3',
+                        time: '11:45 – 14:20',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 162,
+                        priceTrolley: 192,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p05-w6-r4',
+                        time: '19:55 – 22:30',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 211,
+                        priceTrolley: 241,
+                        separateTickets: true
+                    }
+                ]
+            },
+            {
+                id: 'p05-fr-morn',
+                recommended: false,
+                airline: 'Ryanair (Mattina)',
+                flightCode: 'Ryanair • NAP → MAD T1',
+                direct: true,
+                stopsLabel: 'Diretto (2h 45m)',
+                departureDate: 'Ven 5 Marzo',
+                returnDate: 'Lun 8 Marzo',
+                departureTime: '09:05 – 11:50',
+                returnTime: '20:00 – 22:35',
+                priceBackpack: 107,
+                priceTrolley: 162,
+                tag: 'Venerdì pieno (arrivo 11:50)',
+                verifiedLive: true,
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-05%20through%202027-03-08&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×20×25 cm sotto il sedile',
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento ~25€/tratta)',
+                returnOptions: [
+                    {
+                        id: 'p05-fr-morn-r1',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto • MAD T1 • biglietti separati',
+                        priceBackpack: 107,
+                        priceTrolley: 162,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p05-fr-morn-r2',
+                        time: '17:25 – 20:00',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1',
+                        priceBackpack: 129,
+                        priceTrolley: 179,
+                        separateTickets: false
+                    },
+                    {
+                        id: 'p05-fr-morn-r3',
+                        time: '11:45 – 14:20',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 163,
+                        priceTrolley: 188,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p05-fr-morn-r4',
+                        time: '19:55 – 22:30',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 212,
+                        priceTrolley: 237,
+                        separateTickets: true
+                    }
+                ]
+            }
+        ],
+        accommodations: [
+            {
+                ...BASE_STAYS.copla,
+                recommended: true,
+                priceTotal: 665,
+                pricePerPerson: 111,
+                link: makeBookingUrl(BASE_STAYS.copla.slug, '2027-03-05', '2027-03-08'),
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 5–8 marzo: non rimborsabile 665€. Totale 3 notti, tasse incluse.',
+                prices: {
+                    genius: {
+                        free: null,
+                        nr: 665
+                    },
+                    public: {
+                        free: null,
+                        nr: 665
+                    }
+                }
+            },
+            {
+                ...BASE_STAYS.centralSuites,
+                recommended: false,
+                priceTotal: 694,
+                pricePerPerson: 116,
+                link: makeBookingUrl(BASE_STAYS.centralSuites.slug, '2027-03-05', '2027-03-08'),
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 5–8 marzo: cancellazione gratuita 627€ (pubblico 694€). Totale 3 notti, tasse incluse. Sostituisce Plenora (non disponibile per 6).',
+                prices: {
+                    genius: {
+                        free: 627,
+                        nr: null
+                    },
+                    public: {
+                        free: 694,
+                        nr: null
+                    }
+                }
+            },
+            {
+                ...BASE_STAYS.ericVokel,
+                recommended: false,
+                priceTotal: 838,
+                pricePerPerson: 140,
+                link: makeBookingUrl(BASE_STAYS.ericVokel.slug, '2027-03-05', '2027-03-08'),
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 5–8 marzo: cancellazione gratuita 838€ (pubblico 954€) • non rimborsabile 754€ (pubblico 838€). Totale 3 notti, tasse incluse. Sostituisce El Jardín del Ángel (non disponibile).',
+                prices: {
+                    genius: {
+                        free: 838,
+                        nr: 754
+                    },
+                    public: {
+                        free: 954,
+                        nr: 838
+                    }
+                }
+            }
+        ]
+    },
+
+    // =========================================================================
+    // OPZIONE 2: VEN 19 – LUN 22 MARZO 2027 (SAN JOSÉ • PRE-PASQUA)
     // =========================================================================
     {
         id: '19-22',
         shortLabel: '19–22 Mar (Ven–Lun)',
         label: 'Ven 19 – Lun 22 Marzo 2027',
-        tag: '💰 Più Economico (Pre-Pasqua)',
+        tag: '💰 Pre-Pasqua (San José)',
         colorTheme: 'emerald',
         daysPattern: 'fri-mon',
         checkin: '2027-03-19',
@@ -291,75 +611,72 @@ export const datePeriods = [
         workdaysCount: 2,
         directAirlinesCount: 3,
         directAirlinesNote: 'Tutte e 3 attive (Ryanair 2 voli/g + Wizz Air + Iberia)',
-        calendarContext:
-            'Ven 19/03 a Madrid è San José (festa regionale) e Dom 21 è Domenica delle Palme, ma in Italia non è Pasqua: voli da Napoli molto più bassi e nessun cambio ora legale!',
+        calendarContext: 'Ven 19/03 a Madrid è San José (festa regionale) e Dom 21 è la Domenica delle Palme; in Italia nessun ponte. Niente cambio dell’ora.',
         pros: [
-            'Massimo risparmio (~75–90€ a persona, ~450–540€ sul gruppo di 6!)',
-            'Volo Ryanair mattina 09:05 + ritorno 17:25 a soli 186€ A/R (tariffa live verificata!)',
-            'Niente cambio ora legale (non perdete 1 ora di sonno sabato notte) e meno code ai musei'
+            'Wizz Air andata 16:25 + Ryanair ritorno 17:25 a 123€ A/R (biglietti separati)',
+            'Copla Liria 723€ o El Jardín del Ángel 704€ (cancellazione gratuita) per 6',
+            'Niente cambio ora legale e meno code che a Pasqua'
         ],
         cons: [
-            'Richiede 2 giorni di ferie in Italia (Lun 22 non è festivo, a differenza di Pasquetta)',
-            'Non c’è la Tamborrada di Pasqua del 28 marzo (ma c’è la festa di San José ven 19)'
+            '2 giorni di ferie (Lun 22 non è festivo)',
+            'Plenora non ha appartamenti per 6: sostituito da Apartment in the Centre'
         ],
         bookingSearchUrl: makeSearchBookingUrl('2027-03-19', '2027-03-22'),
         airbnbSearchUrl: makeSearchAirbnbUrl('2027-03-19', '2027-03-22'),
         flights: [
             {
-                id: 'p19-fr-morn',
+                id: 'p19-w6',
                 recommended: true,
-                airline: 'Ryanair (Mattina)',
-                flightCode: 'FR1330 • NAP ⇄ MAD',
+                airline: 'Wizz Air',
+                flightCode: 'Wizz Air • NAP → MAD T1',
                 direct: true,
-                stopsLabel: 'Diretto (2h 45m)',
+                stopsLabel: 'Diretto (2h 50m)',
                 departureDate: 'Ven 19 Marzo',
                 returnDate: 'Lun 22 Marzo',
-                departureTime: '09:05 – 11:50',
+                departureTime: '16:25 – 19:15',
                 returnTime: '17:25 – 20:00',
-                priceBackpack: 186,
-                priceTrolley: 236,
-                tag: '⭐ Top Qualità/Prezzo (4 giorni pieni!)',
+                priceBackpack: 123,
+                priceTrolley: 178,
+                tag: '💸 Il più economico (123€ A/R)',
                 verifiedLive: true,
-                bookingUrl:
-                    'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-19&dateIn=2027-03-22&originIata=NAP&destinationIata=MAD',
-                baggageNoteBackpack:
-                    'Tariffa live Ryanair (112,99€ andata + 72,99€ ritorno): borsa piccola 40×20×25 cm',
-                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)',
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-19%20through%202027-03-22&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×30×20 cm sotto il sedile',
+                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento ~30€/tratta)',
                 returnOptions: [
                     {
-                        id: 'p19-frm-r1',
+                        id: 'p19-w6-r1',
                         time: '17:25 – 20:00',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto • Live',
-                        priceBackpack: 186,
-                        priceTrolley: 236,
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1 • biglietti separati',
+                        priceBackpack: 123,
+                        priceTrolley: 178,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p19-w6-r2',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto • MAD T1',
+                        priceBackpack: 175,
+                        priceTrolley: 235,
                         separateTickets: false
                     },
                     {
-                        id: 'p19-frm-r2',
-                        time: '20:00 – 22:35',
-                        airline: 'Wizz Air',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 193,
-                        priceTrolley: 248,
-                        separateTickets: true
-                    },
-                    {
-                        id: 'p19-frm-r3',
-                        time: '11:45 – 14:20',
-                        airline: 'Iberia (IB979)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 218,
-                        priceTrolley: 243,
-                        separateTickets: true
-                    },
-                    {
-                        id: 'p19-frm-r4',
+                        id: 'p19-w6-r3',
                         time: '19:55 – 22:30',
-                        airline: 'Iberia (IB981)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 243,
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 238,
                         priceTrolley: 268,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p19-w6-r4',
+                        time: '11:45 – 14:20',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 251,
+                        priceTrolley: 281,
                         separateTickets: true
                     }
                 ]
@@ -368,115 +685,112 @@ export const datePeriods = [
                 id: 'p19-fr-eve',
                 recommended: false,
                 airline: 'Ryanair (Sera)',
-                flightCode: 'FR1307 • NAP ⇄ MAD',
+                flightCode: 'Ryanair • NAP → MAD T1',
                 direct: true,
                 stopsLabel: 'Diretto (2h 45m)',
                 departureDate: 'Ven 19 Marzo',
                 returnDate: 'Lun 22 Marzo',
                 departureTime: '20:25 – 23:10',
                 returnTime: '17:25 – 20:00',
-                priceBackpack: 165,
-                priceTrolley: 215,
-                tag: '💸 Volo Live Più Economico (Zero ferie ven!)',
+                priceBackpack: 166,
+                priceTrolley: 216,
+                tag: 'Partenza ven sera (zero ferie venerdì)',
                 verifiedLive: true,
-                bookingUrl:
-                    'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-19&dateIn=2027-03-22&originIata=NAP&destinationIata=MAD',
-                baggageNoteBackpack:
-                    'Tariffa live Ryanair (92,19€ andata + 72,99€ ritorno): borsa piccola 40×20×25 cm',
-                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)',
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-19%20through%202027-03-22&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×20×25 cm sotto il sedile',
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento ~25€/tratta)',
                 returnOptions: [
                     {
-                        id: 'p19-fre-r1',
+                        id: 'p19-fr-eve-r1',
                         time: '17:25 – 20:00',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto • Live',
-                        priceBackpack: 165,
-                        priceTrolley: 215,
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1',
+                        priceBackpack: 166,
+                        priceTrolley: 216,
                         separateTickets: false
                     },
                     {
-                        id: 'p19-fre-r2',
+                        id: 'p19-fr-eve-r2',
                         time: '20:00 – 22:35',
                         airline: 'Wizz Air',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 172,
-                        priceTrolley: 227,
+                        route: 'Diretto • MAD T1 • biglietti separati',
+                        priceBackpack: 218,
+                        priceTrolley: 273,
                         separateTickets: true
                     },
                     {
-                        id: 'p19-fre-r3',
-                        time: '11:45 – 14:20',
-                        airline: 'Iberia (IB979)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 197,
-                        priceTrolley: 222,
-                        separateTickets: true
-                    },
-                    {
-                        id: 'p19-fre-r4',
+                        id: 'p19-fr-eve-r3',
                         time: '19:55 – 22:30',
-                        airline: 'Iberia (IB981)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 222,
-                        priceTrolley: 247,
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 281,
+                        priceTrolley: 306,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p19-fr-eve-r4',
+                        time: '11:45 – 14:20',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 294,
+                        priceTrolley: 319,
                         separateTickets: true
                     }
                 ]
             },
             {
-                id: 'p19-w6',
+                id: 'p19-fr-morn',
                 recommended: false,
-                airline: 'Wizz Air',
-                flightCode: 'W4 • NAP ⇄ MAD',
+                airline: 'Ryanair (Mattina)',
+                flightCode: 'Ryanair • NAP → MAD T1',
                 direct: true,
-                stopsLabel: 'Diretto (2h 50m)',
+                stopsLabel: 'Diretto (2h 45m)',
                 departureDate: 'Ven 19 Marzo',
                 returnDate: 'Lun 22 Marzo',
-                departureTime: '16:25 – 19:15',
-                returnTime: '20:00 – 22:35',
-                priceBackpack: 158,
-                priceTrolley: 218,
-                tag: 'Partenza ven pomeriggio + lun sera',
-                verifiedLive: false,
-                bookingUrl:
-                    'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-19%20through%202027-03-22&curr=EUR&hl=it',
-                baggageNoteBackpack: 'Stima tariffa base pre-Pasqua (zainetto 40×30×20 cm): verifica su Google Voli',
-                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento stimato ~30€/tratta)',
+                departureTime: '09:05 – 11:50',
+                returnTime: '17:25 – 20:00',
+                priceBackpack: 186,
+                priceTrolley: 236,
+                tag: 'Venerdì pieno (arrivo 11:50)',
+                verifiedLive: true,
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-19%20through%202027-03-22&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×20×25 cm sotto il sedile',
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento ~25€/tratta)',
                 returnOptions: [
                     {
-                        id: 'p19-w6-r1',
-                        time: '20:00 – 22:35',
-                        airline: 'Wizz Air',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 158,
-                        priceTrolley: 218,
+                        id: 'p19-fr-morn-r1',
+                        time: '17:25 – 20:00',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1',
+                        priceBackpack: 186,
+                        priceTrolley: 236,
                         separateTickets: false
                     },
                     {
-                        id: 'p19-w6-r2',
-                        time: '17:25 – 20:00',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto • Mix',
-                        priceBackpack: 151,
-                        priceTrolley: 206,
+                        id: 'p19-fr-morn-r2',
+                        time: '20:00 – 22:35',
+                        airline: 'Wizz Air',
+                        route: 'Diretto • MAD T1 • biglietti separati',
+                        priceBackpack: 238,
+                        priceTrolley: 293,
                         separateTickets: true
                     },
                     {
-                        id: 'p19-w6-r3',
-                        time: '11:45 – 14:20',
-                        airline: 'Iberia (IB979)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 183,
-                        priceTrolley: 213,
-                        separateTickets: true
-                    },
-                    {
-                        id: 'p19-w6-r4',
+                        id: 'p19-fr-morn-r3',
                         time: '19:55 – 22:30',
-                        airline: 'Iberia (IB981)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 208,
-                        priceTrolley: 238,
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 301,
+                        priceTrolley: 326,
+                        separateTickets: true
+                    },
+                    {
+                        id: 'p19-fr-morn-r4',
+                        time: '11:45 – 14:20',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 314,
+                        priceTrolley: 339,
                         separateTickets: true
                     }
                 ]
@@ -486,53 +800,68 @@ export const datePeriods = [
             {
                 ...BASE_STAYS.copla,
                 recommended: true,
-                priceTotal: 585,
-                pricePerPerson: 98,
+                priceTotal: 723,
+                pricePerPerson: 121,
                 link: makeBookingUrl(BASE_STAYS.copla.slug, '2027-03-19', '2027-03-22'),
-                verifiedOn: 'Stima pre-Pasqua (-23%)',
-                isEstimate: true,
-                priceNote:
-                    'Stima pre-Pasqua (~-23% rispetto ai 760€ verificati a Pasqua). Clicca sul link Booking 19–22 Mar e modifica qui il prezzo esatto se diverso.',
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 19–22 marzo: non rimborsabile 723€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: null, nr: 585 },
-                    public: { free: null, nr: 585 }
+                    genius: {
+                        free: null,
+                        nr: 723
+                    },
+                    public: {
+                        free: null,
+                        nr: 723
+                    }
                 }
             },
             {
-                ...BASE_STAYS.plenora,
+                ...BASE_STAYS.centralSuites,
                 recommended: false,
-                priceTotal: 595,
-                pricePerPerson: 99,
-                link: makeBookingUrl(BASE_STAYS.plenora.slug, '2027-03-19', '2027-03-22'),
-                verifiedOn: 'Stima pre-Pasqua (-23%)',
-                isEstimate: true,
-                priceNote:
-                    'Stima pre-Pasqua (~-23% rispetto ai 773€/845€ verificati a Pasqua). Clicca sul link Booking 19–22 Mar per il prezzo live.',
+                priceTotal: 808,
+                pricePerPerson: 135,
+                link: makeBookingUrl(BASE_STAYS.centralSuites.slug, '2027-03-19', '2027-03-22'),
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 19–22 marzo: cancellazione gratuita 729€ (pubblico 808€). Totale 3 notti, tasse incluse. Sostituisce Plenora (non disponibile per 6).',
                 prices: {
-                    genius: { free: 650, nr: 595 },
-                    public: { free: 650, nr: 595 }
+                    genius: {
+                        free: 729,
+                        nr: null
+                    },
+                    public: {
+                        free: 808,
+                        nr: null
+                    }
                 }
             },
             {
                 ...BASE_STAYS.jardin,
                 recommended: false,
-                priceTotal: 630,
-                pricePerPerson: 105,
+                priceTotal: 704,
+                pricePerPerson: 117,
                 link: makeBookingUrl(BASE_STAYS.jardin.slug, '2027-03-19', '2027-03-22'),
-                verifiedOn: 'Stima pre-Pasqua (-23%)',
-                isEstimate: true,
-                priceNote:
-                    'Stima pre-Pasqua (~-23% rispetto agli 816€ verificati a Pasqua). Clicca sul link Booking 19–22 Mar per il prezzo live.',
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 19–22 marzo: cancellazione gratuita 704€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: 630, nr: null },
-                    public: { free: 630, nr: null }
+                    genius: {
+                        free: 704,
+                        nr: null
+                    },
+                    public: {
+                        free: 704,
+                        nr: null
+                    }
                 }
             }
         ]
     },
 
     // =========================================================================
-    // OPZIONE 2: VEN 26 – LUN 29 MARZO 2027 (PASQUA CLASSICA VEN–LUN)
+    // OPZIONE 3: VEN 26 – LUN 29 MARZO 2027 (PASQUA CLASSICA VEN–LUN)
     // =========================================================================
     {
         id: '26-29',
@@ -549,45 +878,43 @@ export const datePeriods = [
         workdaysCount: 1,
         directAirlinesCount: 3,
         directAirlinesNote: 'Tutte e 3 attive (Wizz Air + Ryanair + Iberia)',
-        calendarContext:
-            'Weekend clou di Pasqua (Semana Santa): processioni del Venerdì Santo, Tamborrada domenica ore 12:00 in Plaza Mayor e Lunedì di Pasquetta feriale a Madrid con tutti i negozi aperti!',
+        calendarContext: 'Weekend di Pasqua (Semana Santa): processioni del Venerdì Santo, Tamborrada domenica in Plaza Mayor; Lunedì 29 a Madrid è feriale con negozi aperti.',
         pros: [
-            '1 solo giorno di ferie in Italia (o 0,5 se partite con Wizz Air 16:25 / Ryanair 20:25!)',
-            'Prezzi alloggi e voli tutti verificati entro i 340–350€ a persona (sotto il target 400€)',
-            'Wizz Air operativa sia all’andata (16:25) sia al ritorno serale (20:00)'
+            '1 solo giorno di ferie (mezzo se partite ven pomeriggio/sera)',
+            'Wizz Air sia all’andata (16:25) sia al ritorno serale (20:00)',
+            'Tutti e 3 gli alloggi originali disponibili per 6'
         ],
         cons: [
-            'Tariffe di alta stagione pasquale (+60–80€/testa rispetto al 19–22 marzo)',
-            'Notte Sab 27→Dom 28 scatta l’ora legale (si dorme 1 ora in meno, ma tramonto alle 20:36!)'
+            'Tariffe di alta stagione: voli da 205€ A/R',
+            'Notte Sab 27 → Dom 28 scatta l’ora legale (1 ora di sonno in meno)'
         ],
         bookingSearchUrl: makeSearchBookingUrl('2027-03-26', '2027-03-29'),
         airbnbSearchUrl: makeSearchAirbnbUrl('2027-03-26', '2027-03-29'),
         flights: [
             {
-                departureDate: 'Ven 26 Marzo',
-                returnDate: 'Lun 29 Marzo',
-                returnTime: '20:00 – 22:35',
-                recommended: true,
                 id: 'mad-w6',
+                recommended: true,
                 airline: 'Wizz Air',
-                flightCode: 'W4 • NAP ⇄ MAD',
+                flightCode: 'Wizz Air • NAP → MAD T1',
                 direct: true,
                 stopsLabel: 'Diretto (2h 50m)',
+                departureDate: 'Ven 26 Marzo',
+                returnDate: 'Lun 29 Marzo',
                 departureTime: '16:25 – 19:15',
+                returnTime: '20:00 – 22:35',
                 priceBackpack: 215,
                 priceTrolley: 275,
                 tag: '⭐ Consigliato: arrivo ven sera + lun pieno',
                 verifiedLive: true,
-                bookingUrl:
-                    'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
-                baggageNoteBackpack: 'Solo borsa piccola sotto il sedile (40×30×20 cm)',
-                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento stimato ~30€/tratta)',
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×30×20 cm sotto il sedile',
+                baggageNoteTrolley: 'Wizz Priority con trolley 10 kg (supplemento ~30€/tratta)',
                 returnOptions: [
                     {
                         id: 'mad-w6-r1',
                         time: '20:00 – 22:35',
                         airline: 'Wizz Air',
-                        route: 'Diretto',
+                        route: 'Diretto • MAD T1',
                         priceBackpack: 215,
                         priceTrolley: 275,
                         separateTickets: false
@@ -595,8 +922,8 @@ export const datePeriods = [
                     {
                         id: 'mad-w6-r2',
                         time: '12:50 – 15:25',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1 • biglietti separati',
                         priceBackpack: 244,
                         priceTrolley: 299,
                         separateTickets: true
@@ -605,7 +932,7 @@ export const datePeriods = [
                         id: 'mad-w6-r3',
                         time: '11:30 – 14:05',
                         airline: 'Iberia Express',
-                        route: 'Diretto',
+                        route: 'Diretto • MAD T4 • biglietti separati',
                         priceBackpack: 260,
                         priceTrolley: 290,
                         separateTickets: true
@@ -614,7 +941,7 @@ export const datePeriods = [
                         id: 'mad-w6-r4',
                         time: '20:15 – 22:45',
                         airline: 'Iberia Express',
-                        route: 'Diretto',
+                        route: 'Diretto • MAD T4 • biglietti separati',
                         priceBackpack: 319,
                         priceTrolley: 349,
                         separateTickets: true
@@ -622,90 +949,86 @@ export const datePeriods = [
                 ]
             },
             {
-                departureDate: 'Ven 26 Marzo',
-                returnDate: 'Lun 29 Marzo',
-                returnTime: '20:00 – 22:35',
-                recommended: false,
                 id: 'mad-fr',
+                recommended: false,
                 airline: 'Ryanair',
-                flightCode: 'FR1307 • NAP ⇄ MAD',
+                flightCode: 'Ryanair • NAP → MAD T1',
                 direct: true,
                 stopsLabel: 'Diretto (2h 45m)',
-                departureDateShort: 'Ven 26',
+                departureDate: 'Ven 26 Marzo',
+                returnDate: 'Lun 29 Marzo',
                 departureTime: '20:25 – 23:10',
-                priceBackpack: 206,
-                priceTrolley: 261,
+                returnTime: '20:00 – 22:35',
+                priceBackpack: 205,
+                priceTrolley: 260,
                 tag: 'Il più economico di Pasqua',
                 verifiedLive: true,
-                bookingUrl:
-                    'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-26&dateIn=2027-03-29&originIata=NAP&destinationIata=MAD',
-                baggageNoteBackpack:
-                    'Andata FR1307 live 114,99€ (ritorno Wizz 20:00 o FR1306 12:50 live 118,39€ = 233€ tutto Ryanair)',
-                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)',
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×20×25 cm sotto il sedile',
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento ~25€/tratta)',
                 returnOptions: [
                     {
                         id: 'mad-fr-r1',
                         time: '20:00 – 22:35',
                         airline: 'Wizz Air',
-                        route: 'Diretto',
-                        priceBackpack: 206,
-                        priceTrolley: 261,
+                        route: 'Diretto • MAD T1 • biglietti separati',
+                        priceBackpack: 205,
+                        priceTrolley: 260,
                         separateTickets: true
                     },
                     {
                         id: 'mad-fr-r2',
                         time: '12:50 – 15:25',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto • Live 233€',
-                        priceBackpack: 233,
-                        priceTrolley: 283,
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1',
+                        priceBackpack: 234,
+                        priceTrolley: 284,
                         separateTickets: false
                     },
                     {
                         id: 'mad-fr-r3',
                         time: '11:30 – 14:05',
                         airline: 'Iberia Express',
-                        route: 'Diretto',
-                        priceBackpack: 251,
-                        priceTrolley: 276,
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 250,
+                        priceTrolley: 275,
                         separateTickets: true
                     },
                     {
                         id: 'mad-fr-r4',
                         time: '20:15 – 22:45',
                         airline: 'Iberia Express',
-                        route: 'Diretto',
-                        priceBackpack: 310,
-                        priceTrolley: 335,
+                        route: 'Diretto • MAD T4 • biglietti separati',
+                        priceBackpack: 309,
+                        priceTrolley: 334,
                         separateTickets: true
                     }
                 ]
             },
             {
-                departureDate: 'Ven 26 Marzo',
-                returnDate: 'Lun 29 Marzo',
-                returnTime: '20:00 – 22:35',
-                recommended: false,
                 id: 'mad-ib',
+                recommended: false,
                 airline: 'Iberia',
-                flightCode: 'IB982 • NAP ⇄ MAD',
+                flightCode: 'Iberia • NAP → MAD T4',
                 direct: true,
                 stopsLabel: 'Diretto (2h 45m)',
+                departureDate: 'Ven 26 Marzo',
+                returnDate: 'Lun 29 Marzo',
                 departureTime: '06:00 – 08:45',
+                returnTime: '20:00 – 22:35',
                 priceBackpack: 261,
                 priceTrolley: 291,
                 tag: 'Venerdì pieno a Madrid (arrivo 08:45)',
                 verifiedLive: true,
-                bookingUrl:
-                    'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
-                baggageNoteBackpack: 'Borsa personale + trolley 8 kg di solito inclusi nella tariffa Light (verificare)',
-                baggageNoteTrolley: 'Trolley 8 kg di solito incluso nella tariffa base (verificare)',
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-26%20through%202027-03-29&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Bagaglio a mano Iberia di norma incluso anche nella tariffa base',
+                baggageNoteTrolley: 'Bagaglio a mano Iberia incluso nella tariffa (verificare la tariffa scelta)',
                 returnOptions: [
                     {
                         id: 'mad-ib-r1',
                         time: '20:00 – 22:35',
                         airline: 'Wizz Air',
-                        route: 'Diretto',
+                        route: 'Diretto • MAD T1 • biglietti separati',
                         priceBackpack: 261,
                         priceTrolley: 291,
                         separateTickets: true
@@ -714,7 +1037,7 @@ export const datePeriods = [
                         id: 'mad-ib-r2',
                         time: '11:30 – 14:05',
                         airline: 'Iberia',
-                        route: 'Diretto',
+                        route: 'Diretto • MAD T4',
                         priceBackpack: 288,
                         priceTrolley: 288,
                         separateTickets: false
@@ -722,8 +1045,8 @@ export const datePeriods = [
                     {
                         id: 'mad-ib-r3',
                         time: '12:50 – 15:25',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1 • biglietti separati',
                         priceBackpack: 290,
                         priceTrolley: 315,
                         separateTickets: true
@@ -732,7 +1055,7 @@ export const datePeriods = [
                         id: 'mad-ib-r4',
                         time: '20:15 – 22:45',
                         airline: 'Iberia',
-                        route: 'Diretto',
+                        route: 'Diretto • MAD T4',
                         priceBackpack: 343,
                         priceTrolley: 343,
                         separateTickets: false
@@ -744,31 +1067,41 @@ export const datePeriods = [
             {
                 ...BASE_STAYS.copla,
                 recommended: true,
-                priceTotal: 760,
-                pricePerPerson: 127,
-                link: 'https://www.booking.com/hotel/es/copla-liria.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                verifiedOn: '7 dicembre 2026',
+                priceTotal: 777,
+                pricePerPerson: 130,
+                link: makeBookingUrl(BASE_STAYS.copla.slug, '2027-03-26', '2027-03-29'),
+                verifiedOn: '9 dicembre 2026',
                 isEstimate: false,
-                priceNote:
-                    'Prezzo Booking.com verificato (6 adulti, 3 notti). Se è variato nelle ultime ore, puoi aggiornarlo col tasto «Modifica prezzo».',
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 26–29 marzo: non rimborsabile 777€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: null, nr: 760 },
-                    public: { free: null, nr: 760 }
+                    genius: {
+                        free: null,
+                        nr: 777
+                    },
+                    public: {
+                        free: null,
+                        nr: 777
+                    }
                 }
             },
             {
                 ...BASE_STAYS.plenora,
                 recommended: false,
-                priceTotal: 773,
-                pricePerPerson: 129,
-                link: 'https://www.booking.com/hotel/es/premium-apartments-in-the-madrid-rio-area-your-home-in-the-center-of-the-city.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                verifiedOn: '7 dicembre 2026',
+                priceTotal: 768,
+                pricePerPerson: 128,
+                link: makeBookingUrl(BASE_STAYS.plenora.slug, '2027-03-26', '2027-03-29'),
+                verifiedOn: '9 dicembre 2026',
                 isEstimate: false,
-                priceNote:
-                    'Prezzo Booking.com verificato (6 adulti, 3 notti). Se è variato nelle ultime ore, puoi aggiornarlo col tasto «Modifica prezzo».',
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 26–29 marzo: cancellazione gratuita 840€ • non rimborsabile 768€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: 845, nr: 773 },
-                    public: { free: 845, nr: 773 }
+                    genius: {
+                        free: 840,
+                        nr: 768
+                    },
+                    public: {
+                        free: 840,
+                        nr: 768
+                    }
                 }
             },
             {
@@ -776,21 +1109,26 @@ export const datePeriods = [
                 recommended: false,
                 priceTotal: 816,
                 pricePerPerson: 136,
-                link: 'https://www.booking.com/hotel/es/el-jardin-del-angel-sauce.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                verifiedOn: '7 dicembre 2026',
+                link: makeBookingUrl(BASE_STAYS.jardin.slug, '2027-03-26', '2027-03-29'),
+                verifiedOn: '9 dicembre 2026',
                 isEstimate: false,
-                priceNote:
-                    'Prezzo Booking.com verificato (6 adulti, 3 notti). Se è variato nelle ultime ore, puoi aggiornarlo col tasto «Modifica prezzo».',
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 26–29 marzo: cancellazione gratuita 816€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: 816, nr: null },
-                    public: { free: 816, nr: null }
+                    genius: {
+                        free: 816,
+                        nr: null
+                    },
+                    public: {
+                        free: 816,
+                        nr: null
+                    }
                 }
             }
         ]
     },
 
     // =========================================================================
-    // OPZIONE 3: SAB 27 – MAR 30 MARZO 2027 (PASQUA SPOSTATA SABATO–MARTEDÌ)
+    // OPZIONE 4: SAB 27 – MAR 30 MARZO 2027 (PASQUA SAB–MAR)
     // =========================================================================
     {
         id: '27-30',
@@ -806,17 +1144,16 @@ export const datePeriods = [
         workdaysOffItaly: '1 solo giorno di ferie (Mar 30 • Ven 26 libero!)',
         workdaysCount: 1,
         directAirlinesCount: 2,
-        directAirlinesNote: 'Solo Ryanair + Iberia (⚠️ Wizz Air NON vola Sabato e Martedì!)',
-        calendarContext:
-            'Ideale se venerdì 26 lavorate tutti: partenza Sabato mattina 08:45 (arrivo 11:30!), Domenica di Pasqua + Lunedì 29 intero e serata libera a Madrid senza volo di rientro a Pasquetta!',
+        directAirlinesNote: 'Solo Ryanair + Iberia (Wizz Air non vola sabato e martedì)',
+        calendarContext: 'Utile se venerdì 26 lavorate: partenza sabato mattina, Pasqua e Pasquetta intere a Madrid, rientro martedì.',
         pros: [
-            'Zero ferie Venerdì 26 (serve solo Martedì 30, perché Lun 29 in Italia è Pasquetta!)',
-            'Alloggio più economico di ~15€/testa (la notte feriale Lun→Mar costa meno del Venerdì Santo)',
-            'Orario top Ryanair Sabato 08:45–11:30 + Lunedì 29 intera giornata e serata a Madrid!'
+            'Zero ferie venerdì (serve solo martedì 30)',
+            'Alloggi più economici di Pasqua: El Jardín del Ángel 622€, Plenora 650€ per 6',
+            'Ryanair sabato 08:45 → arrivo 11:30'
         ],
         cons: [
-            '⚠️ Wizz Air NON opera di Sabato né di Martedì: partendo con Ryanair (254€ live) non si risparmia sul totale rispetto al 26–29 (+24€/testa)',
-            'Attenzione al 2° volo Ryanair Sab 16:15 (FR1330): quasi esaurito a 429,99€ solo andata!'
+            'Voli cari: unico ritorno Ryanair martedì 14:00, da 254€ A/R',
+            'Wizz Air non opera sabato e martedì; il 2° Ryanair sabato 16:15 costa 541€ A/R'
         ],
         bookingSearchUrl: makeSearchBookingUrl('2027-03-27', '2027-03-30'),
         airbnbSearchUrl: makeSearchAirbnbUrl('2027-03-27', '2027-03-30'),
@@ -825,7 +1162,7 @@ export const datePeriods = [
                 id: 'p27-fr-morn',
                 recommended: true,
                 airline: 'Ryanair (Sabato Mattina)',
-                flightCode: 'FR1307 • NAP ⇄ MAD',
+                flightCode: 'Ryanair • NAP → MAD T1',
                 direct: true,
                 stopsLabel: 'Diretto (2h 45m)',
                 departureDate: 'Sab 27 Marzo',
@@ -834,40 +1171,20 @@ export const datePeriods = [
                 returnTime: '14:00 – 16:35',
                 priceBackpack: 254,
                 priceTrolley: 304,
-                tag: '⭐ Miglior Volo Sab–Mar (Tariffa Live)',
+                tag: '⭐ Miglior volo Sab–Mar',
                 verifiedLive: true,
-                bookingUrl:
-                    'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-27&dateIn=2027-03-30&originIata=NAP&destinationIata=MAD',
-                baggageNoteBackpack:
-                    'Tariffa live Ryanair (142,59€ sab 08:45 + 110,99€ mar 14:00): borsa piccola 40×20×25 cm',
-                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento stimato ~25€/tratta)',
+                bookingUrl: 'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-27&dateIn=2027-03-30&originIata=NAP&destinationIata=MAD',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×20×25 cm sotto il sedile',
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento ~25€/tratta)',
                 returnOptions: [
                     {
-                        id: 'p27-frm-r1',
+                        id: 'p27-fr-morn-r1',
                         time: '14:00 – 16:35',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto • Live',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1',
                         priceBackpack: 254,
                         priceTrolley: 304,
                         separateTickets: false
-                    },
-                    {
-                        id: 'p27-frm-r2',
-                        time: '11:45 – 14:20',
-                        airline: 'Iberia (IB979)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 268,
-                        priceTrolley: 293,
-                        separateTickets: true
-                    },
-                    {
-                        id: 'p27-frm-r3',
-                        time: '19:55 – 22:30',
-                        airline: 'Iberia (IB981)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 292,
-                        priceTrolley: 317,
-                        separateTickets: true
                     }
                 ]
             },
@@ -875,48 +1192,37 @@ export const datePeriods = [
                 id: 'p27-ib-morn',
                 recommended: false,
                 airline: 'Iberia (Sabato Alba)',
-                flightCode: 'IB982 • NAP ⇄ MAD',
+                flightCode: 'Iberia • NAP → MAD T4',
                 direct: true,
                 stopsLabel: 'Diretto (2h 45m)',
                 departureDate: 'Sab 27 Marzo',
                 returnDate: 'Mar 30 Marzo',
                 departureTime: '06:00 – 08:45',
-                returnTime: '14:00 – 16:35',
-                priceBackpack: 266,
-                priceTrolley: 291,
+                returnTime: '11:30 – 14:05',
+                priceBackpack: 393,
+                priceTrolley: 393,
                 tag: 'Sabato intero dalle 08:45 (T4)',
-                verifiedLive: false,
-                bookingUrl:
-                    'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-27%20through%202027-03-30&curr=EUR&hl=it',
-                baggageNoteBackpack:
-                    'Stima andata Iberia 06:00 + ritorno a scelta (trolley 8 kg spesso incluso su tratta Iberia)',
-                baggageNoteTrolley: 'Trolley 8 kg solitamente incluso su tratta Iberia ( +25€ se ritorno Ryanair)',
+                verifiedLive: true,
+                bookingUrl: 'https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20NAP%20on%202027-03-27%20through%202027-03-30&curr=EUR&hl=it',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Bagaglio a mano Iberia di norma incluso anche nella tariffa base',
+                baggageNoteTrolley: 'Bagaglio a mano Iberia incluso nella tariffa (verificare la tariffa scelta)',
                 returnOptions: [
                     {
-                        id: 'p27-ibm-r1',
-                        time: '14:00 – 16:35',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto • Mix',
-                        priceBackpack: 266,
-                        priceTrolley: 291,
-                        separateTickets: true
-                    },
-                    {
-                        id: 'p27-ibm-r2',
-                        time: '11:45 – 14:20',
-                        airline: 'Iberia (IB979)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 278,
-                        priceTrolley: 278,
+                        id: 'p27-ib-morn-r1',
+                        time: '11:30 – 14:05',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4',
+                        priceBackpack: 393,
+                        priceTrolley: 393,
                         separateTickets: false
                     },
                     {
-                        id: 'p27-ibm-r3',
-                        time: '19:55 – 22:30',
-                        airline: 'Iberia (IB981)',
-                        route: 'Diretto • Stima',
-                        priceBackpack: 305,
-                        priceTrolley: 305,
+                        id: 'p27-ib-morn-r2',
+                        time: '20:15 – 22:45',
+                        airline: 'Iberia',
+                        route: 'Diretto • MAD T4',
+                        priceBackpack: 393,
+                        priceTrolley: 393,
                         separateTickets: false
                     }
                 ]
@@ -925,7 +1231,7 @@ export const datePeriods = [
                 id: 'p27-fr-aft',
                 recommended: false,
                 airline: 'Ryanair (Sabato Pomeriggio)',
-                flightCode: 'FR1330 • NAP ⇄ MAD',
+                flightCode: 'Ryanair • NAP → MAD T1',
                 direct: true,
                 stopsLabel: 'Diretto (2h 45m)',
                 departureDate: 'Sab 27 Marzo',
@@ -934,31 +1240,20 @@ export const datePeriods = [
                 returnTime: '14:00 – 16:35',
                 priceBackpack: 541,
                 priceTrolley: 591,
-                tag: '⚠️ Sconsigliato (Andata quasi esaurita: 430€!)',
+                tag: '⚠️ Quasi esaurito',
                 verifiedLive: true,
-                bookingUrl:
-                    'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-27&dateIn=2027-03-30&originIata=NAP&destinationIata=MAD',
-                baggageNoteBackpack:
-                    'Tariffa live verificata: FR1330 16:15 costa 429,99€ solo andata! Scegliete il volo delle 08:45 (142,59€).',
-                baggageNoteTrolley: 'Priority + trolley 10 kg (~25€/tratta)',
+                bookingUrl: 'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-27&dateIn=2027-03-30&originIata=NAP&destinationIata=MAD',
+                baggageNoteBackpack: 'Prezzo A/R Google Voli (9 dicembre 2026). Solo borsa piccola 40×20×25 cm sotto il sedile',
+                baggageNoteTrolley: 'Priority + trolley 10 kg in cabina (supplemento ~25€/tratta)',
                 returnOptions: [
                     {
-                        id: 'p27-fra-r1',
+                        id: 'p27-fr-aft-r1',
                         time: '14:00 – 16:35',
-                        airline: 'Ryanair (FR1306)',
-                        route: 'Diretto • Live',
+                        airline: 'Ryanair',
+                        route: 'Diretto • MAD T1',
                         priceBackpack: 541,
                         priceTrolley: 591,
                         separateTickets: false
-                    },
-                    {
-                        id: 'p27-fra-r2',
-                        time: '19:55 – 22:30',
-                        airline: 'Iberia (IB981)',
-                        route: 'Diretto • Mix',
-                        priceBackpack: 579,
-                        priceTrolley: 604,
-                        separateTickets: true
                     }
                 ]
             }
@@ -967,46 +1262,61 @@ export const datePeriods = [
             {
                 ...BASE_STAYS.copla,
                 recommended: true,
-                priceTotal: 670,
-                pricePerPerson: 112,
+                priceTotal: 695,
+                pricePerPerson: 116,
                 link: makeBookingUrl(BASE_STAYS.copla.slug, '2027-03-27', '2027-03-30'),
-                verifiedOn: 'Stima Sab–Mar (-12%)',
-                isEstimate: true,
-                priceNote:
-                    'Stima Sab–Mar (~-12% rispetto a Ven–Lun perché Lun 29→Mar 30 è notte feriale). Clicca sul link Booking 27–30 Mar per verificare il prezzo live.',
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 27–30 marzo: non rimborsabile 695€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: null, nr: 670 },
-                    public: { free: null, nr: 670 }
+                    genius: {
+                        free: null,
+                        nr: 695
+                    },
+                    public: {
+                        free: null,
+                        nr: 695
+                    }
                 }
             },
             {
                 ...BASE_STAYS.plenora,
                 recommended: false,
-                priceTotal: 685,
-                pricePerPerson: 114,
+                priceTotal: 650,
+                pricePerPerson: 108,
                 link: makeBookingUrl(BASE_STAYS.plenora.slug, '2027-03-27', '2027-03-30'),
-                verifiedOn: 'Stima Sab–Mar (-11%)',
-                isEstimate: true,
-                priceNote:
-                    'Stima Sab–Mar (~-11% rispetto a Ven–Lun). Clicca sul link Booking 27–30 Mar per verificare il prezzo live.',
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 27–30 marzo: cancellazione gratuita 709€ • non rimborsabile 650€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: 750, nr: 685 },
-                    public: { free: 750, nr: 685 }
+                    genius: {
+                        free: 709,
+                        nr: 650
+                    },
+                    public: {
+                        free: 709,
+                        nr: 650
+                    }
                 }
             },
             {
                 ...BASE_STAYS.jardin,
                 recommended: false,
-                priceTotal: 720,
-                pricePerPerson: 120,
+                priceTotal: 622,
+                pricePerPerson: 104,
                 link: makeBookingUrl(BASE_STAYS.jardin.slug, '2027-03-27', '2027-03-30'),
-                verifiedOn: 'Stima Sab–Mar (-12%)',
-                isEstimate: true,
-                priceNote:
-                    'Stima Sab–Mar (~-12% rispetto a Ven–Lun). Clicca sul link Booking 27–30 Mar per verificare il prezzo live.',
+                verifiedOn: '9 dicembre 2026',
+                isEstimate: false,
+                priceNote: 'Verificato su Booking.com il 9 dicembre 2026 per 6 adulti, 27–30 marzo: cancellazione gratuita 622€. Totale 3 notti, tasse incluse.',
                 prices: {
-                    genius: { free: 720, nr: null },
-                    public: { free: 720, nr: null }
+                    genius: {
+                        free: 622,
+                        nr: null
+                    },
+                    public: {
+                        free: 622,
+                        nr: null
+                    }
                 }
             }
         ]
