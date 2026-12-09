@@ -1,17 +1,7 @@
-// Generatore completo degli itinerari di Madrid (Ven 26 – Lun 29 Marzo 2027, 6 persone)
-// Copre tutte le 36 combinazioni: 3 voli di andata × 4 opzioni di ritorno × 3 alloggi.
-
-const GROUP_INDEX = {
-    'mad-w6__mad-copla-liria': 1,
-    'mad-w6__mad-plenora': 2,
-    'mad-w6__mad-jardin-angel': 3,
-    'mad-fr__mad-copla-liria': 4,
-    'mad-fr__mad-plenora': 5,
-    'mad-fr__mad-jardin-angel': 6,
-    'mad-ib__mad-copla-liria': 7,
-    'mad-ib__mad-plenora': 8,
-    'mad-ib__mad-jardin-angel': 9
-};
+// Generatore completo degli itinerari di Madrid per tutte le combinazioni e tutti e 3 i periodi:
+// - '19-22' : Ven 19 – Lun 22 Marzo 2027 (Pre-Pasqua • Festa di San José & Domenica delle Palme)
+// - '26-29' : Ven 26 – Lun 29 Marzo 2027 (Pasqua Classica • Venerdì Santo → Pasquetta)
+// - '27-30' : Sab 27 – Mar 30 Marzo 2027 (Pasqua Sab→Mar • Sabato Santo → Martedì)
 
 const RETURN_LETTER = ['A', 'B', 'C', 'D'];
 
@@ -22,9 +12,9 @@ export const STAY_LOGISTICS = {
         metro: 'Ventura Rodríguez (Linea 3 gialla, 2 min a piedi) e Plaza de España (Linee 3 e 10, 6 min a piedi)',
         lockerSpot: 'Locker automatici in zona Plaza de España / Calle de la Princesa (~5€ al giorno)',
         strengths:
-            'A piedi da Gran Vía (6 min), Tempio di Debod (6 min), Malasaña (8 min) e Palazzo Reale (12 min); fuori dai blocchi stradali delle processioni di Sol.',
+            'A piedi da Terrazza Riu Plaza España (5 min), Gran Vía (6 min), Tempio di Debod (6 min), Malasaña (8 min) e Palazzo Reale (12 min); Metro L10 diretta per il Bernabéu in 10 min.',
         fromAirportT1:
-            '2 Taxi ufficiali bianchi (3 persone per auto, tariffa fissa centro 33€×2 = 11€ a testa, 25 min fino al portone senza blocchi stradali), oppure Metro L8 → Nuevos Ministerios → L10 fino a Plaza de España (~5€).',
+            '2 Taxi ufficiali bianchi (3 persone per auto, tariffa fissa centro 33€×2 = 11€ a testa, 25 min fino al portone), oppure Metro L8 → Nuevos Ministerios → L10 fino a Plaza de España (~5€).',
         fromAirportT4:
             '2 Taxi ufficiali (33€×2 = 11€ a testa, 25 min) oppure Metro L8 da T4 → Nuevos Ministerios → L10 fino a Plaza de España (~5€, 35 min).',
         toAirportT1:
@@ -36,11 +26,11 @@ export const STAY_LOGISTICS = {
         shortName: 'Plenora Alejandro Dumas',
         address: 'Calle de Alejandro Dumas 30 (Arganzuela / Madrid Río)',
         metro: 'Pirámides (Linea 5 verde + Cercanías C1/C10, 8 min a piedi) e Marqués de Vadillo (Linea 5, 7 min)',
-        lockerSpot: 'Locker automatici alla Stazione di Atocha o Puerta del Sol (~5€, così lunedì non tornate a sud)',
+        lockerSpot: 'Locker automatici alla Stazione di Atocha o Puerta del Sol (~5€, così l’ultimo giorno non tornate a sud)',
         strengths:
             'Treno Cercanías C1/C10 diretto senza cambi da/per il T4; Linea 5 verde in 4 min a La Latina, 6 min a Ópera e 8 min a Gran Vía; domenica salita a piedi diretta a El Rastro.',
         fromAirportT1:
-            '2 Taxi ufficiali a tariffa fissa 33€×2 = 11€ a testa (vale anche qui perché siete dentro l’anello M-30!): 22 min via M-30 Sud evitando tutto il traffico del centro.',
+            '2 Taxi ufficiali a tariffa fissa 33€×2 = 11€ a testa (siete dentro l’anello M-30!): 22 min via M-30 Sud evitando tutto il traffico del centro.',
         fromAirportT4:
             'Treno Cercanías C1 o C10 DIRETTO da Aeropuerto T4 fino a Pirámides senza cambi (34 min, ~2,60€ a testa) + 8 min a piedi, oppure 2 Taxi fissi (33€×2).',
         toAirportT1:
@@ -51,113 +41,123 @@ export const STAY_LOGISTICS = {
     'mad-jardin-angel': {
         shortName: 'El Jardín del Ángel Sauce',
         address: 'Calle Núñez de Arce 14 (Huertas / Plaza Santa Ana / Sol)',
-        metro: 'Sol (Linee 1, 2, 3 + Cercanías C3/C4, 5 min a piedi), Sevilla (L2, 4 min) e Antón Martín (L1, 5 min)',
+        metro: 'Sol (Linee 1, 2, 3 + Cercanías C3/C4, 4 min a piedi), Sevilla (L2, 4 min) e Antón Martín (L1, 5 min)',
         lockerSpot: 'Locker automatici H24 tra Plaza Santa Ana, Calle Huertas e Puerta del Sol (a 100 m dal portone)',
         strengths:
-            '100% a piedi per tutto il weekend: Plaza Santa Ana a 80 metri, Sol a 5 min, Plaza Mayor a 8 min, Museo del Prado a 10 min e Retiro a 15 min.',
+            '260 metri da Puerta del Sol! Tutto a piedi: Plaza Santa Ana a 80 m, Sol a 4 min, Plaza Mayor a 6 min, Prado a 10 min e Teatro Kapital a 12 min a piedi.',
         fromAirportT1:
-            'Attenzione Venerdì Santo (19:00–23:30) alle vie chiuse attorno a Sol: con 2 Taxi fissi (33€×2 = 11€ a testa) fatevi lasciare a Plaza Cánovas del Castillo (Neptuno) / lato Prado + 4 min a piedi, oppure Bus Express 203 fino a Cibeles + 8 min a piedi.',
+            '2 Taxi fissi (33€×2 = 11€ a testa; il Venerdì Santo sera fatevi lasciare a Plaza Neptuno / lato Prado + 4 min a piedi per evitare le vie pedonali delle processioni), oppure Bus Express 203 fino a Cibeles + 8 min a piedi.',
         fromAirportT4:
-            'Treno Cercanías C3 o C4 DIRETTO da Aeropuerto T4 a Puerta del Sol senza cambi in 25 minuti (~2,60€ a testa) + 5 min a piedi!',
+            'Treno Cercanías C3 o C4 DIRETTO da Aeropuerto T4 a Puerta del Sol senza cambi in 25 minuti (~2,60€ a testa) + 4 min a piedi!',
         toAirportT1:
             '2 Taxi da Plaza Santa Ana / Calle Sevilla diretti al Terminal 1 (33€×2 = 11€ a testa, 25 min) oppure Bus Express 203 H24 da Plaza de Cibeles (8 min a piedi, 5€).',
         toAirportT4:
-            'Camminate 5 min fino alla stazione di Puerta del Sol e prendete il treno Cercanías C3 o C4 DIRETTO fino ad Aeropuerto T4 senza cambi in 25 minuti (~2,60€ a testa)!'
+            'Camminate 4 min fino alla stazione di Puerta del Sol e prendete il treno Cercanías C3 o C4 DIRETTO fino ad Aeropuerto T4 senza cambi in 25 minuti (~2,60€ a testa)!'
     }
 };
+
+const parseHour = (timeRange) => {
+    const m = (timeRange || '').match(/(\d{2}):(\d{2})/);
+    if (!m) return 12;
+    return Number(m[1]) + Number(m[2]) / 60;
+};
+
+const parseEndHour = (timeRange) => {
+    const parts = (timeRange || '').split('–').map((s) => s.trim());
+    return parseHour(parts[1] || parts[0]);
+};
+
+function classifyOutbound(flight) {
+    const airline = (flight?.airline || '').toLowerCase();
+    const isT4 = airline.includes('iberia');
+    const terminal = isT4 ? 'Terminal 4 (T4)' : 'Terminal 1 (T1)';
+    const depH = parseHour(flight?.departureTime);
+    const arrH = parseEndHour(flight?.departureTime);
+
+    if (depH < 7.5) return { kind: 'dawn', terminal, arrH }; // 06:00 -> 08:45
+    if (depH < 13) return { kind: 'morning', terminal, arrH }; // 08:45 / 09:05 -> 11:30 / 11:50
+    if (depH < 18.5) return { kind: 'afternoon', terminal, arrH }; // 16:15 / 16:25 -> 19:00 / 19:15
+    return { kind: 'night', terminal, arrH }; // 20:25 -> 23:10
+}
 
 function classifyReturn(returnOption) {
     const time = returnOption?.time || '';
     const airline = (returnOption?.airline || '').toLowerCase();
     const isT4 = airline.includes('iberia');
     const terminal = isT4 ? 'Terminal 4 (T4)' : 'Terminal 1 (T1)';
+    const depH = parseHour(time);
+    const [depTime = '20:00', arrTime = '22:35'] = time.split('–').map((s) => s.trim());
 
-    if (time.startsWith('11:30')) {
-        return { kind: 'early_t4', terminal: 'Terminal 4 (T4)', depTime: '11:30', arrTime: '14:05' };
-    }
-    if (time.startsWith('12:50')) {
-        return { kind: 'noon_t1', terminal: 'Terminal 1 (T1)', depTime: '12:50', arrTime: '15:25' };
-    }
-    if (time.startsWith('20:15')) {
-        return { kind: 'eve_t4', terminal: 'Terminal 4 (T4)', depTime: '20:15', arrTime: '22:45' };
-    }
-    return { kind: 'eve_t1', terminal, depTime: '20:00', arrTime: '22:35' };
+    if (depH < 12.2) return { kind: 'early', terminal, isT4, depH, depTime, arrTime }; // 11:30 / 11:45
+    if (depH < 15.0) return { kind: 'midday', terminal, isT4, depH, depTime, arrTime }; // 12:50 / 14:00
+    if (depH < 18.5) return { kind: 'late_aft', terminal, isT4, depH, depTime, arrTime }; // 17:25 (Mon 22 Mar!)
+    return { kind: 'evening', terminal, isT4, depH, depTime, arrTime }; // 19:55 / 20:00 / 20:15
 }
 
-function buildFriday(flightId, stayId) {
+// ============================================================================
+// ITINERARIO VEN–LUN (19–22 MARZO PRE-PASQUA & 26–29 MARZO PASQUA)
+// ============================================================================
+function buildFriMonDays(periodId, flight, outClass, retClass, returnOption, stayId) {
+    const isEaster = periodId === '26-29';
     const stay = STAY_LOGISTICS[stayId];
+    const friLabel = isEaster ? 'Venerdì 26 Marzo • Venerdì Santo' : 'Venerdì 19 Marzo • Festa di San José';
+    const satLabel = isEaster ? 'Sabato 27 Marzo' : 'Sabato 20 Marzo';
+    const sunLabel = isEaster ? 'Domenica 28 Marzo (Pasqua)' : 'Domenica 21 Marzo (Domenica delle Palme)';
+    const monLabel = isEaster ? 'Lunedì 29 Marzo' : 'Lunedì 22 Marzo';
+    const sunsetFri = '19:30';
+    const sunsetSun = isEaster ? '20:36 (nuova ora legale!)' : '19:29';
 
-    if (flightId === 'mad-ib') {
-        // Iberia 06:00 - 08:45 (T4) -> Venerdì intero!
-        const morningStart =
-            stayId === 'mad-jardin-angel'
-                ? 'Treno Cercanías C3/C4 diretto dal T4 a Sol in 25 min (~2,60€): lasciate le valigie in un locker tra Sol e Plaza Santa Ana (a 100 m da casa) e fate colazione con churros da San Ginés.'
-                : stayId === 'mad-plenora'
-                  ? 'Treno Cercanías C1/C10 diretto dal T4 ad Atocha o Pirámides (~2,60€): lasciate i bagagli nei locker di Atocha/Ópera così siete già in centro e fate colazione.'
-                  : 'Dal T4 prendete 2 Taxi (11€ a testa) o Metro L8+L10 fino a Plaza de España: lasciate i bagagli nei locker di Plaza de España / Calle Princesa e fate colazione.';
-
-        const eveningMove =
-            stayId === 'mad-copla-liria'
-                ? 'Uscite riposati da Copla Liria: a 6 min a piedi avete il Tempio di Debod per il tramonto delle 19:35, poi scendete lungo Gran Vía fino a Sol/Plaza Mayor per vedere le processioni del Venerdì Santo e cenate a Malasaña (rientro a piedi in 8 min).'
-                : stayId === 'mad-plenora'
-                  ? 'Da Pirámides prendete la Linea 5 fino a Plaza de España/Ópera per il tramonto delle 19:35 al Tempio di Debod, poi assistete alle processioni del Venerdì Santo tra Calle Mayor e Sol e cenate con tapas a La Latina (a 2 fermate L5 da casa).'
-                  : 'Passeggiata (o 2 fermate L3 da Sol) fino al Tempio di Debod per il tramonto delle 19:35, poi rientrate a piedi tra Plaza Mayor, Sol e Huertas per vedere le processioni del Venerdì Santo e cenare sotto casa in Plaza Santa Ana.';
-
-        return {
-            dayTitle: 'Venerdì 26 Marzo • Venerdì Santo (Giornata Piena fin dal Mattino!)',
-            badge: 'Bonus Giorno Intero',
+    // --- VENERDÌ ---
+    let day1;
+    if (outClass.kind === 'dawn' || outClass.kind === 'morning') {
+        const isDawn = outClass.kind === 'dawn';
+        day1 = {
+            dayTitle: `${friLabel} (${isDawn ? 'Giornata Intera dalle 08:45!' : 'Arrivo Mattina 11:50 • Giornata Piena!'})`,
+            badge: isDawn ? 'Venerdì Pieno (T4)' : 'Top Orario 09:05 (T1)',
             steps: [
                 {
-                    time: '04:15 – 08:45',
-                    title: 'Volo Iberia NAP → MAD (Arrivo Terminal 4)',
-                    detail: 'Decollo alle 06:00 da Napoli Capodichino e atterraggio alle 08:45 al Terminal 4 di Madrid Barajas.'
+                    time: flight.departureTime,
+                    title: `Volo ${flight.airline} NAP → MAD (${outClass.terminal})`,
+                    detail: isDawn
+                        ? 'Decollo alle 06:00 da Napoli e arrivo alle 08:45 al Terminal 4 di Madrid.'
+                        : 'Partenza comodissima alle 09:05 da Napoli (senza sveglia all’alba!) e arrivo al Terminal 1 alle 11:50.'
                 },
                 {
-                    time: '09:10 – 10:30',
-                    title: 'Trasferimento dal T4, Locker Bagagli & Colazione',
-                    detail: morningStart
+                    time: isDawn ? '09:15 – 13:15' : '12:15 – 14:45',
+                    title: isDawn
+                        ? 'Locker Bagagli, Colazione & Palazzo Reale + Almudena'
+                        : 'Trasferimento in Centro, Locker Bagagli & Pranzo di Tapas',
+                    detail: isDawn
+                        ? `Lasciate i bagagli nei locker (${stay.lockerSpot}), churros da San Ginés e visita subito del Palazzo Reale (14€, slot 11:00) e Cattedrale dell’Almudena.`
+                        : `${outClass.terminal.includes('T4') ? stay.fromAirportT4 : stay.fromAirportT1} Lasciate gli zaini nei locker o all’alloggio e pranzate tra Mercado de San Miguel e Plaza Mayor!`
                 },
                 {
-                    time: '10:45 – 13:15',
-                    title: 'Palazzo Reale, Cattedrale dell’Almudena & Giardini di Sabatini',
-                    detail: 'Visitate subito il Palazzo Reale (14€, prenotando online lo slot 10:45/11:00) e l’Almudena, alleggerendo tutto il programma del sabato.'
-                },
-                {
-                    time: '13:30 – 15:00',
-                    title: 'Pranzo di Tapas a La Latina',
-                    detail: 'Scendete a piedi lungo Calle Bailén fino a Calle Cava Baja per huevos rotos, tortilla e croquetas.'
-                },
-                {
-                    time: '15:15 – 18:15',
-                    title: `Check-in a ${stay.shortName} & Siesta Strategica`,
-                    detail: `Entrate in appartamento (${stay.address}) e riposate 2 ore per recuperare la sveglia all’alba.`
+                    time: '15:00 – 17:45',
+                    title: `Check-in a ${stay.shortName} & ${isDawn ? 'Siesta Strategica' : 'Palazzo Reale & Giardini di Sabatini'}`,
+                    detail: isDawn
+                        ? `Entrate in appartamento (${stay.address}) e riposate un paio d’ore per ricaricarvi prima della serata.`
+                        : `Check-in a ${stay.address} e pomeriggio al Palazzo Reale (14€, slot 16:00 prenotato online) + Cattedrale dell’Almudena.`
                 },
                 {
                     time: '18:30 – 00:30',
-                    title: 'Tramonto al Tempio di Debod + Processioni del Venerdì Santo & Cena',
-                    detail: eveningMove
+                    title: isEaster
+                        ? 'Tramonto al Tempio di Debod, Processioni del Venerdì Santo & Cena'
+                        : 'Tramonto al Tempio di Debod, Festa di San José & Cena di Tapas',
+                    detail: isEaster
+                        ? `Tramonto delle ${sunsetFri} al Tempio di Debod, poi discesa tra Plaza Mayor e Puerta del Sol per vedere le suggestive processioni del Venerdì Santo e cena tra La Latina / Malasaña.`
+                        : `Tramonto delle ${sunsetFri} al Tempio di Debod, aperitivo in centro nel clima festivo di San José e cena di tapas tra La Latina, Plaza Santa Ana e Malasaña.`
                 }
             ]
         };
-    }
-
-    if (flightId === 'mad-w6') {
-        // Wizz Air 16:25 - 19:15 (T1)
-        const nightPlan =
-            stayId === 'mad-copla-liria'
-                ? 'Uscite a piedi da Calle de la Princesa 22: in 8 min siete a Conde Duque / Malasaña per cenare da Pez Tortilla (tortilla cremosa, croquetas e birre), oppure scendete lungo Gran Vía fino a Sol per intercettare le processioni del Venerdì Santo. Dopocena in Plaza del Dos de Mayo e rientro a piedi in 8 min.'
-                : stayId === 'mad-plenora'
-                  ? 'Camminate 7 min fino alla metro Pirámides/Marqués de Vadillo (Linea 5 verde, fate la tessera Multi 10 corse ~6,10€) e in 4 minuti siete a La Latina! Cena nelle taverne storiche di Calle Cava Baja, salita a piedi (6 min) a Plaza Mayor per le processioni del Venerdì Santo e rientro in Metro L5 o 2 Uber (~3€ a testa).'
-                  : 'Siete già nel cuore di Madrid! A 80 metri dal portone avete Plaza Santa Ana e Calle Echegaray, e a 5 min Puerta del Sol dove sfilano le processioni del Venerdì Santo. Tapas tra Cervecería Alemana / Fatigas del Querer, cocktail da Salmón Gurú e rientro a casa in 2 min a piedi.';
-
-        return {
-            dayTitle: 'Venerdì 26 Marzo • Venerdì Santo (Arrivo in Serata & Prima Movida)',
+    } else if (outClass.kind === 'afternoon') {
+        day1 = {
+            dayTitle: `${friLabel} (Arrivo in Serata & Prima Movida)`,
             badge: 'Arrivo Serale Comodo',
             steps: [
                 {
-                    time: '14:30 – 19:15',
-                    title: 'Volo Wizz Air NAP → MAD (Arrivo Terminal 1)',
-                    detail: 'Partenza da Napoli alle 16:25 e atterraggio al Terminal 1 di Madrid alle 19:15.'
+                    time: flight.departureTime,
+                    title: `Volo ${flight.airline} NAP → MAD (${outClass.terminal})`,
+                    detail: 'Partenza nel pomeriggio da Napoli e atterraggio a Madrid Barajas alle 19:15.'
                 },
                 {
                     time: '19:35 – 20:45',
@@ -166,69 +166,46 @@ function buildFriday(flightId, stayId) {
                 },
                 {
                     time: '21:05 – 01:30',
-                    title: 'Cena di Tapas, Processioni del Venerdì Santo & Prima Serata',
-                    detail: nightPlan
+                    title: isEaster
+                        ? 'Cena di Tapas, Processioni a Sol/Plaza Mayor & Prima Serata'
+                        : 'Cena di Tapas per San José & Prima Movida Madrilena',
+                    detail:
+                        stayId === 'mad-copla-liria'
+                            ? 'A 8 min a piedi da casa cenate da Pez Tortilla a Malasaña e scendete lungo Gran Vía fino a Puerta del Sol e Plaza Mayor.'
+                            : stayId === 'mad-plenora'
+                              ? 'Metro L5 da Pirámides/Marqués de Vadillo e in 4 min siete nelle taverne storiche di Calle Cava Baja (La Latina) e a Plaza Mayor!'
+                              : 'A 4 min a piedi da casa siete a Puerta del Sol e a 80 m in Plaza Santa Ana: tapas e cocktail sotto casa senza prendere mezzi!'
+                }
+            ]
+        };
+    } else {
+        day1 = {
+            dayTitle: `${friLabel} (Arrivo Notturno • Zero Ferie Venerdì!)`,
+            badge: 'Volo Serale Economico',
+            steps: [
+                {
+                    time: flight.departureTime,
+                    title: `Volo ${flight.airline} NAP → MAD (${outClass.terminal})`,
+                    detail: 'Partite dopo il lavoro senza consumare il venerdì di ferie! Arrivo al Terminal 1 alle 23:10.'
+                },
+                {
+                    time: '23:30 – 00:10',
+                    title: `2 Taxi diretti a ${stay.shortName} (11€ a testa)`,
+                    detail: 'Con 2 taxi ufficiali a tariffa fissa centro (33€×2) arrivate in ~22–25 minuti direttamente al portone.'
+                },
+                {
+                    time: '00:15 – 01:45',
+                    title: 'Self Check-in & Brindisi Sotto Casa (o Riposo)',
+                    detail: `Avvisate prima l’host su Booking per il check-in dopo mezzanotte (${stay.address}); se avete ancora energie, Huertas e Malasaña sono vive fino alle 02:30.`
                 }
             ]
         };
     }
 
-    // Ryanair 20:25 - 23:10 (T1)
-    const lateArrivalNote =
-        stayId === 'mad-copla-liria'
-            ? 'Dopo il check-in a Calle de la Princesa 22 (avvisate prima l’host su Booking per l’arrivo dopo le 00:00!), se volete brindare avete i locali di Malasaña / Plaza de España a 6–8 min a piedi aperti fino alle 02:30.'
-            : stayId === 'mad-plenora'
-              ? 'Con 2 taxi via M-30 siete a Calle de Alejandro Dumas 30 già verso mezzanotte (avvisate prima l’host su Booking per i codici self check-in!): riposo immediato per partire carichi sabato alle 09:00.'
-              : 'Dopo le 23:45 le processioni sono finite e i 2 taxi vi portano vicinissimo a Plaza Santa Ana (avvisate prima l’host per il check-in dopo le 00:00!). Appena scendete sotto casa, Calle Huertas e Plaza Santa Ana sono nel pieno della serata fino alle 02:30!';
-
-    return {
-        dayTitle: 'Venerdì 26 Marzo • Arrivo Notturno & Check-in Rapido',
-        badge: 'Volo Più Economico',
-        steps: [
-            {
-                time: '18:30 – 23:10',
-                title: 'Volo Ryanair NAP → MAD (Arrivo Terminal 1)',
-                detail: 'Cenate a Napoli o in aeroporto prima dell’imbarco; decollo 20:25 e arrivo al Terminal 1 alle 23:10.'
-            },
-            {
-                time: '23:30 – 00:10',
-                title: `2 Taxi diretti a ${stay.shortName} (11€ a testa)`,
-                detail: 'A quest’ora evitate la metro coi cambi: con 2 taxi ufficiali a tariffa fissa centro (33€×2) arrivate in ~22–25 minuti direttamente all’alloggio.'
-            },
-            {
-                time: '00:15 – 01:45',
-                title: 'Self Check-in & Brindisi di Benvenuto (o Riposo)',
-                detail: lateArrivalNote
-            }
-        ]
-    };
-}
-
-function buildSaturday(flightId, stayId) {
-    const alreadyDidPalace = flightId === 'mad-ib';
-
-    const morningMove =
-        stayId === 'mad-copla-liria'
-            ? alreadyDidPalace
-                ? 'Scendete a piedi lungo Gran Vía (o 2 fermate L3 da Ventura Rodríguez a Sol): churros da San Ginés, Puerta del Sol (Km 0), Plaza Mayor, Mercado de San Miguel e passeggiata letteraria nel Barrio de las Letras.'
-                : 'Partite a piedi da Copla Liria passando per i Giardini di Sabatini (10 min): visita interna del Palazzo Reale (slot 09:45 prenotato online, 14€) e Almudena, poi Calle Mayor fino a Mercado de San Miguel, Plaza Mayor e Puerta del Sol.'
-            : stayId === 'mad-plenora'
-              ? alreadyDidPalace
-                  ? 'Metro Linea 5 da Pirámides a Ópera/Callao (6–8 min): churros da San Ginés, Puerta del Sol (Km 0), Plaza Mayor, Mercado de San Miguel e giro tra Plaza Santa Ana e Calle Huertas.'
-                  : 'Metro Linea 5 da Pirámides a Ópera (6 min): visita interna del Palazzo Reale (slot 09:45, 14€) e Almudena, poi a piedi a Mercado de San Miguel, Plaza Mayor (bocadillo de calamares) e Puerta del Sol.'
-              : alreadyDidPalace
-                ? 'Uscite a piedi da Calle Núñez de Arce: Puerta del Sol (5 min), churros da San Ginés, Plaza Mayor, Mercado de San Miguel e passeggiata rilassata tra Barrio de las Letras e Chueca.'
-                : 'Tutto a piedi da casa vostra: Puerta del Sol (5 min) → Plaza Mayor → Mercado de San Miguel → Cattedrale dell’Almudena e visita interna del Palazzo Reale (slot 10:30, 14€).';
-
-    const afternoonReturn =
-        stayId === 'mad-copla-liria'
-            ? 'Rientro rapido con Metro L3 a Ventura Rodríguez (2 min da casa) per doccia; cena e pre-serata tra Malasaña/Chueca, poi serata clou al Teatro Kapital (7 piani di musica in Calle de Atocha 125: Metro L3 diretta o 2 taxi ~4€ a testa; prevendita online ~22–25€ con drink entro le 01:00).'
-            : stayId === 'mad-plenora'
-              ? 'Da Atocha (8 min dal Prado) treno Cercanías fino a Pirámides in 5 minuti per doccia a Plenora; cena a La Latina/Huertas e serata clou al Teatro Kapital (7 piani di musica in Calle de Atocha 125, a 5 min di Uber da casa ~3,50€ a testa; prevendita online ~22–25€ con drink).'
-              : 'Dal Prado tornate a piedi a casa in soli 10 minuti attraversando Huertas! Doccia, cena tra Plaza Santa Ana e Huertas e serata clou al Teatro Kapital (7 piani di musica in Calle de Atocha 125, raggiungibile in 12 min a piedi da casa; prevendita online ~22–25€ con drink).';
-
-    return {
-        dayTitle: 'Sabato 27 Marzo • Palazzo Reale, Sol, Plaza Mayor, San Miguel, Retiro, Prado & Teatro Kapital',
+    // --- SABATO ---
+    const alreadyDidPalace = outClass.kind === 'dawn' || outClass.kind === 'morning';
+    const day2 = {
+        dayTitle: `${satLabel} • ${alreadyDidPalace ? 'Sol, Plaza Mayor, San Miguel' : 'Palazzo Reale, Sol, Plaza Mayor'}, Retiro, Prado & Teatro Kapital`,
         badge: 'Giornata Clou + Kapital',
         steps: [
             {
@@ -236,17 +213,19 @@ function buildSaturday(flightId, stayId) {
                 title: alreadyDidPalace
                     ? 'Puerta del Sol (Km 0), Plaza Mayor, Mercado de San Miguel & San Ginés'
                     : 'Palazzo Reale, Almudena, Mercado de San Miguel, Plaza Mayor & Puerta del Sol',
-                detail: morningMove
+                detail: alreadyDidPalace
+                    ? 'Colazione con churros da San Ginés, foto al Km 0 e all’Orso in Puerta del Sol, Plaza Mayor, assaggi al Mercado de San Miguel e Barrio de las Letras.'
+                    : 'Visita interna del Palazzo Reale (slot 09:45/10:15 prenotato online, 14€) e Almudena, poi Calle Mayor fino a Mercado de San Miguel, Plaza Mayor e Puerta del Sol.'
             },
             {
                 time: '13:00 – 14:30',
                 title: 'Pranzo Tipico tra Plaza Mayor e Mercado de San Miguel',
-                detail: 'Bocadillo de calamares da La Campana (Plaza Mayor), tapas gourmet al Mercado de San Miguel oppure Takos al Pastor / El Tigre.'
+                detail: 'Bocadillo de calamares da La Campana (Plaza Mayor), tapas al Mercado de San Miguel o Takos al Pastor.'
             },
             {
                 time: '15:00 – 17:45',
                 title: 'Plaza de Cibeles, Puerta de Alcalá & Parco del Retiro',
-                detail: 'Noleggiate 2 barche a remi sul lago grande del Retiro (~8€ a barca, 3 amici per barca) e visitate lo scenografico Palacio de Cristal.'
+                detail: 'Noleggiate 2 barche a remi sul lago del Retiro (~8€ a barca) e visitate il Palacio de Cristal.'
             },
             {
                 time: '18:00 – 20:00',
@@ -255,176 +234,407 @@ function buildSaturday(flightId, stayId) {
             },
             {
                 time: '21:00 – Notte',
-                title: 'Cena, Pre-Serata & Notte al Teatro Kapital (7 Piani! • Stanotte scatta l’ora legale)',
-                detail: afternoonReturn
+                title: `Cena & Notte al Teatro Kapital (7 Piani!${isEaster ? ' • Stanotte scatta l’ora legale' : ' • Niente cambio ora!'})`,
+                detail:
+                    stayId === 'mad-jardin-angel'
+                        ? 'Cena tra Plaza Santa Ana e Huertas e poi 12 min a piedi fino al Teatro Kapital (Calle de Atocha 125, prevendita online ~22–25€ con drink entro le 01:00).'
+                        : 'Doccia a casa, cena tra Malasaña / La Latina e serata iconica ai 7 piani del Teatro Kapital (Calle de Atocha 125, prevendita online ~22–25€ con drink entro le 01:00).'
             }
         ]
     };
+
+    // --- DOMENICA ---
+    const alreadyDidDebod = outClass.kind === 'dawn' || outClass.kind === 'morning';
+    const day3Steps = [
+        {
+            time: '10:00 – 11:50',
+            title: 'Mercato Domenicale di El Rastro',
+            detail:
+                stayId === 'mad-plenora'
+                    ? 'Uscite a piedi da Plenora attraversando Puerta de Toledo (15 min) ed entrate direttamente tra le bancarelle storiche di El Rastro!'
+                    : 'Immergetevi nel celebre mercato domenicale all’aperto di El Rastro tra Ribera de Curtidores e La Latina.'
+        }
+    ];
+    if (isEaster) {
+        day3Steps.push({
+            time: '12:00 – 12:45',
+            title: 'Evento Speciale di Pasqua: Tamborrada in Plaza Mayor',
+            detail: 'A mezzogiorno in Plaza Mayor sfilano tamburi e confraternite per la spettacolare Tamborrada de Resurrección (gratis!).'
+        });
+    }
+    day3Steps.push(
+        {
+            time: isEaster ? '13:00 – 15:15' : '12:15 – 15:00',
+            title: 'Vermut & Tapas Crawl in Calle Cava Baja (La Latina)',
+            detail: 'Il rito domenicale madrileno tra Casa Lucas, Txirimiri, Juana La Loca ed El Viajero.'
+        },
+        {
+            time: '15:45 – 18:15',
+            title: 'Tour Stadio Santiago Bernabéu & Museo del Real Madrid',
+            detail:
+                'Metro Linea 10 fino a Santiago Bernabéu (10–12 min): sala trofei con le 15 Champions League, museo interattivo, panoramica sul nuovo stadio retrattile e Mega-Store (~35€ su realmadrid.com).'
+        },
+        {
+            time: '18:30 – 00:30',
+            title: `Terrazza 360° Hotel Riu Plaza España${alreadyDidDebod ? ', Gran Vía' : ', Tempio di Debod'} & Ultima Cena`,
+            detail: `Metro L10 diretta dal Bernabéu a Plaza de España in 8 min: salite al 27° piano della Terrazza 360° Riu Plaza España (passerella in vetro sospesa a 100 m, ~10€)${alreadyDidDebod ? '' : ` e ammirate il tramonto delle ${sunsetSun} al vicino Tempio di Debod (5 min a piedi)`}. Poi passeggiata su Gran Vía e cena finale per 6.`
+        }
+    );
+
+    const day3 = {
+        dayTitle: `${sunLabel} • El Rastro, ${isEaster ? 'Tamborrada, ' : ''}Bernabéu, Terrazza Riu & Debod`,
+        badge: isEaster ? 'Pasqua + Bernabéu & Riu' : 'Bernabéu + Terrazza Riu',
+        steps: day3Steps
+    };
+
+    // --- LUNEDÌ ---
+    let day4;
+    if (retClass.kind === 'early') {
+        day4 = {
+            dayTitle: `${monLabel} • Ritorno Mattina ${returnOption.airline} (${retClass.depTime} – ${retClass.arrTime})`,
+            badge: `Rientro Mattina (${retClass.isT4 ? 'T4' : 'T1'})`,
+            steps: [
+                {
+                    time: '07:50 – 08:45',
+                    title: `Colazione Veloce & Check-out da ${stay.shortName}`,
+                    detail: 'Chiusura valigie, caffè sotto casa e consegna chiavi.'
+                },
+                {
+                    time: '08:50 – 09:35',
+                    title: `Trasferimento al ${retClass.terminal}`,
+                    detail: retClass.isT4 ? stay.toAirportT4 : stay.toAirportT1
+                },
+                {
+                    time: `${retClass.depTime} – ${retClass.arrTime}`,
+                    title: `Volo ${returnOption.airline} MAD → Napoli (NAP)`,
+                    detail: `Partenza dal ${retClass.terminal} e rientro a Napoli a ora di pranzo.`
+                }
+            ]
+        };
+    } else if (retClass.kind === 'midday') {
+        day4 = {
+            dayTitle: `${monLabel} • Churros + Ritorno Pranzo ${returnOption.airline} (${retClass.depTime} – ${retClass.arrTime})`,
+            badge: `Mattinata + Volo ${retClass.depTime}`,
+            steps: [
+                {
+                    time: '08:35 – 10:00',
+                    title: 'Check-out & Colazione con Churros a Sol',
+                    detail: 'Check-out e ultima colazione con churros con chocolate da San Ginés + souvenir tra Sol e Plaza Mayor.'
+                },
+                {
+                    time: '10:05 – 10:45',
+                    title: `Trasferimento al ${retClass.terminal}`,
+                    detail: retClass.isT4 ? stay.toAirportT4 : stay.toAirportT1
+                },
+                {
+                    time: `${retClass.depTime} – ${retClass.arrTime}`,
+                    title: `Volo ${returnOption.airline} MAD → Napoli (NAP)`,
+                    detail: `Imbarco al ${retClass.terminal} e arrivo a Napoli nel primo pomeriggio.`
+                }
+            ]
+        };
+    } else if (retClass.kind === 'late_aft') {
+        // Es. Lun 22 Marzo FR1306 17:25 – 20:00!
+        day4 = {
+            dayTitle: `${monLabel} • Mattinata + Pranzo a Madrid & Volo ${returnOption.airline} (${retClass.depTime} – ${retClass.arrTime})`,
+            badge: 'Lunedì fino alle 14:45!',
+            steps: [
+                {
+                    time: '09:30 – 10:15',
+                    title: 'Check-out & Deposito Bagagli nei Locker',
+                    detail: stay.lockerSpot
+                },
+                {
+                    time: '10:30 – 13:15',
+                    title: 'Museo Reina Sofía (Guernica) o Thyssen GRATIS (dalle 12:00) + Shopping',
+                    detail: 'Tutti i negozi sono aperti: vedete il Guernica di Picasso al Reina Sofía (12€) o il Thyssen gratis del lunedì (dalle 12:00) e fate shopping su Gran Vía / Fuencarral.'
+                },
+                {
+                    time: '13:20 – 14:40',
+                    title: 'Ultimo Pranzo al Mercado de San Miguel & Ritiro Bagagli',
+                    detail: 'Tapas veloci tra Mercado de San Miguel e Puerta del Sol e ritiro zaini dal locker entro le 14:40.'
+                },
+                {
+                    time: '14:45 – 15:25',
+                    title: `Trasferimento al ${retClass.terminal}`,
+                    detail: retClass.isT4 ? stay.toAirportT4 : stay.toAirportT1
+                },
+                {
+                    time: `${retClass.depTime} – ${retClass.arrTime}`,
+                    title: `Volo ${returnOption.airline} MAD → Napoli (NAP)`,
+                    detail: 'Orario comodissimo: rientro a Napoli alle 20:00 in tempo per cena a casa!'
+                }
+            ]
+        };
+    } else {
+        day4 = {
+            dayTitle: `${monLabel} • Lunedì Intero a Madrid + Ritorno Sera ${returnOption.airline} (${retClass.depTime} – ${retClass.arrTime})`,
+            badge: 'Lunedì Pieno fino alle 17:15!',
+            steps: [
+                {
+                    time: '09:30 – 10:15',
+                    title: 'Check-out & Deposito Bagagli nei Locker',
+                    detail: stay.lockerSpot
+                },
+                {
+                    time: '10:30 – 13:30',
+                    title: 'Museo Reina Sofía (Guernica), Thyssen GRATIS (12–16) & Shopping',
+                    detail: 'A Madrid questo lunedì è feriale con tutti i negozi aperti: Guernica al Reina Sofía (12€) o Thyssen gratis (12:00–16:00) + shopping su Gran Vía e Calle Fuencarral.'
+                },
+                {
+                    time: '13:45 – 16:45',
+                    title: 'Ultimo Pranzo al Mercado de San Miguel & Churros a Puerta del Sol',
+                    detail: 'Ultime tapas al Mercado de San Miguel / Plaza Mayor, churros da San Ginés e ritiro bagagli entro le 17:00.'
+                },
+                {
+                    time: '17:15 – 18:00',
+                    title: `Partenza per Barajas ${retClass.terminal}`,
+                    detail: retClass.isT4 ? stay.toAirportT4 : stay.toAirportT1
+                },
+                {
+                    time: `${retClass.depTime} – ${retClass.arrTime}`,
+                    title: `Volo ${returnOption.airline} MAD (${retClass.isT4 ? 'T4' : 'T1'}) → Napoli (NAP)`,
+                    detail: `Partenza dal ${retClass.terminal} e rientro a Napoli in serata.`
+                }
+            ]
+        };
+    }
+
+    return [day1, day2, day3, day4];
 }
 
-function buildSunday(flightId, stayId) {
-    const alreadyDidDebod = flightId === 'mad-ib';
+// ============================================================================
+// ITINERARIO SAB–MAR (27–30 MARZO 2027 • SABATO SANTO → MARTEDÌ)
+// ============================================================================
+function buildSatTueDays(flight, outClass, retClass, returnOption, stayId) {
+    const stay = STAY_LOGISTICS[stayId];
+    const isAfternoonArr = outClass.kind === 'afternoon' || outClass.kind === 'night';
 
-    const rastroStart =
-        stayId === 'mad-plenora'
-            ? 'Plus della vostra zona: uscite a piedi da Plenora attraversando Madrid Río e Puerta de Toledo (15 min) ed entrate direttamente nel mercato domenicale El Rastro risalendolo verso La Latina!'
-            : stayId === 'mad-copla-liria'
-              ? 'Metro Linea 3 da Ventura Rodríguez a Lavapiés/Embajadores (8 min) per immergervi tra le centinaia di bancarelle storiche di El Rastro.'
-              : 'Camminate 10–12 min da casa passando per Tirso de Molina ed entrate nel cuore del mercato domenicale El Rastro.';
+    // GIORNO 1: SABATO 27 MARZO
+    const day1 = isAfternoonArr
+        ? {
+              dayTitle: 'Sabato 27 Marzo • Arrivo Pomeridiano, Tapas & Serata al Teatro Kapital',
+              badge: 'Sabato Sera + Kapital',
+              steps: [
+                  {
+                      time: flight.departureTime,
+                      title: `Volo ${flight.airline} NAP → MAD (${outClass.terminal})`,
+                      detail: 'Volo diretto pomeridiano da Napoli e arrivo a Madrid alle 19:00.'
+                  },
+                  {
+                      time: '19:20 – 20:30',
+                      title: `Trasferimento e Check-in a ${stay.shortName}`,
+                      detail: stay.fromAirportT1
+                  },
+                  {
+                      time: '21:00 – Notte',
+                      title: 'Cena di Tapas & Sabato Notte al Teatro Kapital (7 Piani!)',
+                      detail: 'Cena tra Puerta del Sol / Huertas e serata ai 7 piani del Teatro Kapital in Calle de Atocha 125 (prevendita ~22–25€ con drink; stanotte scatta l’ora legale!).'
+                  }
+              ]
+          }
+        : {
+              dayTitle: 'Sabato 27 Marzo • Arrivo Mattina, Centro Storico (Sol/Plaza Mayor/San Miguel) & Teatro Kapital',
+              badge: outClass.kind === 'dawn' ? 'Sabato Intero dalle 08:45' : 'Top Orario 08:45–11:30',
+              steps: [
+                  {
+                      time: flight.departureTime,
+                      title: `Volo ${flight.airline} NAP → MAD (${outClass.terminal})`,
+                      detail:
+                          outClass.kind === 'dawn'
+                              ? 'Decollo 06:00 e arrivo alle 08:45 al Terminal 4.'
+                              : 'Decollo comodissimo alle 08:45 di sabato mattina (zero ferie venerdì!) e arrivo al Terminal 1 alle 11:30.'
+                  },
+                  {
+                      time: outClass.kind === 'dawn' ? '09:15 – 14:45' : '12:00 – 14:45',
+                      title: 'Locker Bagagli, Puerta del Sol, Plaza Mayor & Pranzo al Mercado de San Miguel',
+                      detail: `${outClass.terminal.includes('T4') ? stay.fromAirportT4 : stay.fromAirportT1} Lasciate gli zaini nei locker (${stay.lockerSpot}) e godetevi subito Puerta del Sol (Km 0 e Orso), Plaza Mayor (bocadillo de calamares) e Mercado de San Miguel!`
+                  },
+                  {
+                      time: '15:00 – 19:30',
+                      title: `Check-in a ${stay.shortName}, Gran Vía & Barrio de las Letras`,
+                      detail: `Entrate in appartamento (${stay.address}), breve relax e passeggiata lungo la Gran Vía, Callao e Plaza Santa Ana.`
+                  },
+                  {
+                      time: '21:00 – Notte',
+                      title: 'Cena di Gruppo & Sabato Notte al Teatro Kapital (7 Piani! • Ora legale)',
+                      detail: 'Cena tra Malasaña / Huertas e serata clou al Teatro Kapital (Calle de Atocha 125, prevendita online ~22–25€ con drink entro le 01:00; stanotte 02:00→03:00 scatta l’ora legale).'
+                  }
+              ]
+          };
 
-    const sunsetStep = alreadyDidDebod
-        ? 'Dal Bernabéu prendete la Metro Linea 10 diretta in 8 min fino a Plaza de España e salite alla Terrazza 360° dell’Hotel Riu Plaza España (27° piano con passerella di vetro sospesa a 100 m, ingresso ~10€) per aperitivo e tramonto delle 20:36 su tutta la Gran Vía!'
-        : stayId === 'mad-copla-liria'
-          ? 'Dal Bernabéu prendete la Metro Linea 10 diretta in 8 min a Plaza de España (a 400 m da casa!): salite alla Terrazza 360° dell’Hotel Riu Plaza España (27° piano con passerella in vetro sospesa, ~10€) e poi camminate 5 min fino al Tempio di Debod per il tramonto delle 20:36.'
-          : 'Dal Bernabéu prendete la Metro Linea 10 diretta in 8 min a Plaza de España: salite alla Terrazza 360° dell’Hotel Riu Plaza España (27° piano con passerella in vetro sospesa, ~10€), ammirate il tramonto delle 20:36 al vicino Tempio di Debod (5 min a piedi) e scendete lungo la Gran Vía illuminata.';
-
-    return {
-        dayTitle: 'Domenica 28 Marzo (Pasqua) • El Rastro, Plaza Mayor, Bernabéu, Terrazza Riu & Tempio di Debod',
+    // GIORNO 2: DOMENICA 28 MARZO (PASQUA)
+    const day2 = {
+        dayTitle: 'Domenica 28 Marzo (Pasqua) • El Rastro, Tamborrada, Bernabéu, Terrazza Riu & Tempio di Debod',
         badge: 'Pasqua + Bernabéu & Riu',
         steps: [
             {
                 time: '10:00 – 11:45',
                 title: 'Mercato Domenicale di El Rastro',
-                detail: rastroStart
+                detail: 'Mattinata tra le bancarelle storiche di El Rastro a La Latina.'
             },
             {
                 time: '12:00 – 12:45',
                 title: 'Evento Speciale di Pasqua: Tamborrada in Plaza Mayor',
-                detail: 'A mezzogiorno in punto in Plaza Mayor sfilano le confraternite coi tamburi per la spettacolare Tamborrada de Resurrección (gratis!).'
+                detail: 'A mezzogiorno in Plaza Mayor sfilano le confraternite coi tamburi per la Tamborrada de Resurrección (gratis!).'
             },
             {
                 time: '13:00 – 15:15',
-                title: 'Vermut & Tapas Crawl in Calle Cava Baja (La Latina)',
-                detail: 'Il rito domenicale madrileno: giro di taverne tra Casa Lucas, Txirimiri, Juana La Loca ed El Viajero (e passaggio al Mercado de la Cebada).'
+                title: 'Vermut & Tapas in Calle Cava Baja (La Latina)',
+                detail: 'Pranzo di tapas nelle taverne storiche di Calle Cava Baja e Mercado de la Cebada.'
             },
             {
                 time: '15:45 – 18:15',
                 title: 'Tour Stadio Santiago Bernabéu & Museo del Real Madrid',
-                detail:
-                    stayId === 'mad-copla-liria'
-                        ? 'Metro Linea 10 diretta da Plaza de España / Tribunales in 10 min fino a Santiago Bernabéu: visita al Museo del Real Madrid (le 15 Champions League e i Palloni d’Oro), vista panoramica sul nuovo stadio retrattile e Mega-Store ufficiale (~35€ online su realmadrid.com).'
-                        : 'Metro L10 (da Alonso Martínez/Tribunales) o Cercanías da Sol/Pirámides a Nuevos Ministerios in 12 min fino a Santiago Bernabéu: visita al Museo del Real Madrid con le 15 Champions League, vista panoramica sul nuovo stadio e Mega-Store (~35€ online su realmadrid.com).'
+                detail: 'Metro Linea 10 diretta fino a Santiago Bernabéu: Museo del Real Madrid con le 15 Champions League, panoramica sul nuovo stadio e Mega-Store (~35€ su realmadrid.com).'
             },
             {
                 time: '18:30 – 00:30',
-                title: alreadyDidDebod
-                    ? 'Terrazza 360° Hotel Riu Plaza España, Gran Vía & Ultima Cena di Gruppo'
-                    : 'Terrazza 360° Hotel Riu Plaza España, Tramonto al Tempio di Debod & Ultima Cena',
-                detail: `${sunsetStep} Poi cena finale prenotata per 6 tra Gran Vía, Puerta del Sol e Huertas (es. Rosi La Loca, Inclán Brutal Bar o Arrocería Marina Ventura).`
+                title: 'Terrazza 360° Hotel Riu Plaza España, Tramonto al Tempio di Debod & Cena',
+                detail: 'Metro L10 diretta in 8 min dal Bernabéu a Plaza de España: passerella in vetro al 27° piano della Terrazza 360° Riu Plaza España (~10€), tramonto delle 20:36 al Tempio di Debod (5 min a piedi) e cena.'
             }
         ]
     };
-}
 
-function buildMonday(returnOption, stayId) {
-    const stay = STAY_LOGISTICS[stayId];
-    const ret = classifyReturn(returnOption);
+    // GIORNO 3: LUNEDÌ 29 MARZO (GIORNATA E SERATA INTERA SENZA CHECK-OUT!)
+    const day3 = {
+        dayTitle: 'Lunedì 29 Marzo • Palazzo Reale, Parco del Retiro, Prado & Guernica + Lunedì Sera Libero!',
+        badge: 'Bonus Lunedì Intero!',
+        steps: [
+            {
+                time: '09:45 – 12:45',
+                title: 'Palazzo Reale di Madrid, Cattedrale dell’Almudena & Giardini di Sabatini',
+                detail: 'Senza l’ansia di fare check-out oggi! Visita interna del Palazzo Reale (14€, oppure fascia gratuita lun–gio 17:00–19:00 per cittadini UE) e Almudena.'
+            },
+            {
+                time: '13:00 – 14:45',
+                title: 'Pranzo & Shopping (Lunedì Feriale a Madrid: Negozi Tutti Aperti!)',
+                detail: 'Pranzo in centro e shopping tra Gran Vía e Calle Fuencarral (o Museo Thyssen GRATIS del lunedì 12:00–16:00).'
+            },
+            {
+                time: '15:00 – 17:45',
+                title: 'Plaza de Cibeles, Puerta de Alcalá & Parco del Retiro',
+                detail: 'Noleggio di 2 barchette a remi sul lago grande del Retiro (~8€ a barca) e visita al Palacio de Cristal.'
+            },
+            {
+                time: '18:00 – 20:30',
+                title: 'Museo del Prado (Gratis 18–20) & Guernica al Reina Sofía (Gratis 19–21!)',
+                detail: 'Il lunedì sera potete fare l’accoppiata perfetta: Prado gratis 18:00–20:00 o Reina Sofía gratis il lunedì 19:00–21:00 per vedere il Guernica di Picasso!'
+            },
+            {
+                time: '21:00 – 00:30',
+                title: 'Ultima Grande Cena & Serata Madrilena tra Chueca, Malasaña e Huertas',
+                detail: 'Godetevi l’ultima notte a Madrid senza voli da prendere: cena prenotata per 6 e cocktail bar.'
+            }
+        ]
+    };
 
-    if (ret.kind === 'early_t4') {
-        return {
-            dayTitle: `Lunedì 29 Marzo • Ritorno Mattina ${returnOption.airline} (${ret.depTime} – ${ret.arrTime} • ${ret.terminal})`,
-            badge: 'Rientro Mattutino T4',
+    // GIORNO 4: MARTEDÌ 30 MARZO (RITORNO)
+    let day4;
+    if (retClass.kind === 'early') {
+        // 11:45 Iberia T4
+        day4 = {
+            dayTitle: `Martedì 30 Marzo • Check-out & Volo ${returnOption.airline} (${retClass.depTime} – ${retClass.arrTime})`,
+            badge: 'Rientro Mattina T4',
             steps: [
                 {
-                    time: '07:50 – 08:40',
-                    title: `Sveglia, Colazione Veloce & Check-out da ${stay.shortName}`,
-                    detail: 'Chiusura bagagli, caffè e cornetto sotto casa e consegna chiavi entro le 08:40.'
+                    time: '08:00 – 09:00',
+                    title: `Colazione & Check-out da ${stay.shortName}`,
+                    detail: 'Chiusura valigie e colazione sotto casa.'
                 },
                 {
-                    time: '08:45 – 09:25',
-                    title: `Trasferimento diretto al ${ret.terminal}`,
+                    time: '09:05 – 09:45',
+                    title: `Trasferimento al ${retClass.terminal}`,
                     detail: stay.toAirportT4
                 },
                 {
-                    time: '11:30 – 14:05',
+                    time: `${retClass.depTime} – ${retClass.arrTime}`,
                     title: `Volo ${returnOption.airline} MAD (T4) → Napoli (NAP)`,
-                    detail: 'Controlli di sicurezza al T4 entro le 09:40, decollo 11:30 e arrivo a Napoli alle 14:05.'
+                    detail: 'Arrivo a Napoli alle 14:20.'
                 }
             ]
         };
-    }
-
-    if (ret.kind === 'noon_t1') {
-        const morningChurros =
-            stayId === 'mad-plenora'
-                ? 'Check-out alle 08:35 e colazione rilassata con vista sul parco Madrid Río (oppure salita rapida in taxi/L5 a Ópera per i churros di San Ginés).'
-                : 'Check-out alle 08:35 portando con voi i bagagli e colazione storica con churros con chocolate da Chocolatería San Ginés + ultimi souvenir a Sol.';
-
-        return {
-            dayTitle: `Lunedì 29 Marzo • Ritorno Pranzo ${returnOption.airline} (${ret.depTime} – ${ret.arrTime} • ${ret.terminal})`,
-            badge: 'Mattinata Leggera T1',
+    } else if (retClass.kind === 'midday') {
+        // 14:00 Ryanair FR1306 T1
+        day4 = {
+            dayTitle: `Martedì 30 Marzo • Churros da San Ginés + Volo ${returnOption.airline} (${retClass.depTime} – ${retClass.arrTime})`,
+            badge: 'Mattinata Comoda (14:00)',
             steps: [
                 {
-                    time: '08:35 – 09:55',
-                    title: 'Check-out & Colazione con Churros',
-                    detail: morningChurros
+                    time: '09:00 – 11:10',
+                    title: 'Check-out, Churros da San Ginés & Ultimi Souvenir a Sol',
+                    detail: 'Con il volo alle 14:00 vi svegliate con calma: check-out, colazione con churros con chocolate da San Ginés e ultimi acquisti tra Puerta del Sol e Plaza Mayor!'
                 },
                 {
-                    time: '10:00 – 10:35',
-                    title: `Trasferimento al ${ret.terminal}`,
-                    detail: stay.toAirportT1
+                    time: '11:15 – 11:55',
+                    title: `Trasferimento al ${retClass.terminal}`,
+                    detail: retClass.isT4 ? stay.toAirportT4 : stay.toAirportT1
                 },
                 {
-                    time: '12:50 – 15:25',
-                    title: `Volo ${returnOption.airline} MAD (T1) → Napoli (NAP)`,
-                    detail: 'Controlli al T1 entro le 10:50, imbarco e arrivo a Napoli Capodichino alle 15:25.'
+                    time: `${retClass.depTime} – ${retClass.arrTime}`,
+                    title: `Volo ${returnOption.airline} MAD → Napoli (NAP)`,
+                    detail: 'Decollo alle 14:00 e rientro a Napoli Capodichino alle 16:35.'
+                }
+            ]
+        };
+    } else {
+        // 19:55 Iberia IB981 T4
+        day4 = {
+            dayTitle: `Martedì 30 Marzo • Martedì Pieno a Madrid + Volo Serale ${returnOption.airline} (${retClass.depTime} – ${retClass.arrTime})`,
+            badge: 'Martedì Pieno (T4)',
+            steps: [
+                {
+                    time: '09:45 – 10:15',
+                    title: 'Check-out & Locker Bagagli',
+                    detail: stay.lockerSpot
+                },
+                {
+                    time: '10:30 – 16:45',
+                    title: 'Quartiere Salamanca / Chueca, Ultimo Pranzo di Tapas & Churros',
+                    detail: 'Giornata bonus intera per shopping, pranzo al Mercado de San Miguel / La Latina e ritiro valigie entro le 17:00.'
+                },
+                {
+                    time: '17:10 – 17:55',
+                    title: `Trasferimento al ${retClass.terminal}`,
+                    detail: stay.toAirportT4
+                },
+                {
+                    time: `${retClass.depTime} – ${retClass.arrTime}`,
+                    title: `Volo ${returnOption.airline} MAD (T4) → Napoli (NAP)`,
+                    detail: 'Rientro a Napoli alle 22:30.'
                 }
             ]
         };
     }
 
-    // Ritorno serale (20:00 T1 Wizz Air oppure 20:15 T4 Iberia)
-    const isT4 = ret.kind === 'eve_t4';
-    return {
-        dayTitle: `Lunedì 29 Marzo • Lunedì Intero a Madrid + Ritorno Sera ${returnOption.airline} (${ret.depTime} – ${ret.arrTime} • ${ret.terminal})`,
-        badge: 'Lunedì Pieno fino alle 17:15!',
-        steps: [
-            {
-                time: '09:30 – 10:15',
-                title: 'Check-out & Deposito Bagagli nei Locker',
-                detail: stay.lockerSpot
-            },
-            {
-                time: '10:30 – 13:30',
-                title: 'Museo Reina Sofía (Guernica), Thyssen GRATIS (12–16) & Shopping',
-                detail: 'A Madrid il Lunedì di Pasquetta è feriale (negozi tutti aperti!): Guernica di Picasso al Reina Sofía (12€) o ingresso gratuito del lunedì al Thyssen (12:00–16:00), più shopping su Gran Vía e Calle Fuencarral.'
-            },
-            {
-                time: '13:45 – 16:45',
-                title: 'Ultimo Pranzo al Mercado de San Miguel & Churros a Puerta del Sol',
-                detail: 'Ultime tapas al Mercado de San Miguel / Plaza Mayor, churros con chocolate da San Ginés e foto finale a Puerta del Sol prima di ritirare i bagagli dal locker entro le 17:00.'
-            },
-            {
-                time: '17:15 – 18:00',
-                title: `Partenza per Barajas ${ret.terminal}`,
-                detail: isT4 ? stay.toAirportT4 : stay.toAirportT1
-            },
-            {
-                time: `${ret.depTime} – ${ret.arrTime}`,
-                title: `Volo ${returnOption.airline} MAD (${isT4 ? 'T4' : 'T1'}) → Napoli (NAP)`,
-                detail: `Attenzione al terminal: questo volo parte dal ${ret.terminal}! Rientro a Napoli in serata.`
-            }
-        ]
-    };
+    return [day1, day2, day3, day4];
 }
 
-export function buildMadridItinerary(flight, returnOption, stay) {
+export function buildMadridItinerary(flight, returnOption, stay, periodId = '26-29', periodFlights = null, periodStays = null) {
     if (!flight || !stay) return null;
     const ret = returnOption || flight.returnChoice || (flight.returnOptions && flight.returnOptions[0]);
     const retIndex = Math.max(
         0,
         (flight.returnOptions || []).findIndex((r) => r.id === ret?.id)
     );
-    const groupNum = GROUP_INDEX[`${flight.id}__${stay.id}`] || 1;
+
+    const fIdx = periodFlights ? Math.max(0, periodFlights.findIndex((f) => f.id === flight.id)) : 0;
+    const sIdx = periodStays ? Math.max(0, periodStays.findIndex((s) => s.id === stay.id)) : 0;
+    const groupNum = fIdx * 3 + sIdx + 1;
     const code = `${groupNum}${RETURN_LETTER[retIndex] || 'A'}`;
+
     const stayInfo = STAY_LOGISTICS[stay.id] || STAY_LOGISTICS['mad-copla-liria'];
+    const outClass = classifyOutbound(flight);
     const retClass = classifyReturn(ret);
 
-    // Calcolo ore nette approssimative a Madrid
-    const arrHour = flight.id === 'mad-ib' ? 8.75 : flight.id === 'mad-w6' ? 19.25 : 23.15;
-    const depHour =
-        retClass.kind === 'early_t4' ? 11.5 : retClass.kind === 'noon_t1' ? 12.83 : 20.0;
-    const netHours = Math.round(72 - arrHour + depHour - 1); // -1 per cambio ora legale
+    // Ore effettive a Madrid (3 notti = 72h base; -1h cambio ora legale nei periodi 26-29 e 27-30)
+    const dstLoss = periodId === '19-22' ? 0 : 1;
+    const netHours = Math.max(36, Math.round(72 - outClass.arrH + retClass.depH - dstLoss));
+
+    const days =
+        periodId === '27-30'
+            ? buildSatTueDays(flight, outClass, retClass, ret, stay.id)
+            : buildFriMonDays(periodId, flight, outClass, retClass, ret, stay.id);
 
     return {
         code,
@@ -432,42 +642,39 @@ export function buildMadridItinerary(flight, returnOption, stay) {
         netHours,
         stayInfo,
         retClass,
-        outboundTerminal: flight.id === 'mad-ib' ? 'Terminal 4 (T4)' : 'Terminal 1 (T1)',
+        outboundTerminal: outClass.terminal,
         inboundTerminal: retClass.terminal,
         bookingTips: [
-            flight.id === 'mad-ib'
-                ? 'Palazzo Reale: prenotate online per Venerdì 26 marzo ore 10:45/11:00 (14€).'
-                : 'Palazzo Reale: prenotate online per Sabato 27 marzo ore 09:45–10:30 (14€).',
-            'Tour Santiago Bernabéu & Museo Real Madrid: prenotate online lo slot di Domenica 28 ore 16:00 su realmadrid.com (~35€).',
-            'Teatro Kapital (Sabato notte): acquistate la prevendita online con drink incluso (~22–25€, ingresso entro le 01:00) per saltare la fila di Pasqua.',
-            flight.id === 'mad-fr'
-                ? `Arrivo notturno (23:10): avvisate subito ${stay.name} su Booking per il self check-in dopo mezzanotte!`
-                : stay.id === 'mad-jardin-angel' && flight.id === 'mad-w6'
-                  ? 'Venerdì Santo sera: vie attorno a Sol chiuse alle auto 19:00–23:30, fate fermare i taxi a Plaza Neptuno / lato Prado (4 min a piedi).'
-                  : retClass.kind.startsWith('eve')
-                    ? 'Lunedì con volo serale: Guernica al Reina Sofía (12€) o Museo Thyssen GRATIS il lunedì 12:00–16:00!'
-                    : 'Museo del Prado: sabato gratis 18:00–20:00 (in fila alle 17:35) oppure salta-fila 15€ online.'
+            periodId === '27-30'
+                ? 'Palazzo Reale: prenotate online per Lunedì 29 marzo mattina (14€, oppure fascia gratis UE lun–gio 17:00–19:00!).'
+                : outClass.kind === 'dawn' || outClass.kind === 'morning'
+                  ? 'Palazzo Reale: prenotate online per Venerdì (14€), così alleggerite tutto il sabato!'
+                  : 'Palazzo Reale: prenotate online per Sabato mattina ore 09:45–10:15 (14€).',
+            'Tour Santiago Bernabéu & Museo Real Madrid: prenotate online lo slot di Domenica ore 15:45/16:00 su realmadrid.com (~35€).',
+            'Teatro Kapital (Sabato notte): acquistate la prevendita online con drink (~22–25€, ingresso entro le 01:00) per saltare la fila.',
+            'Terrazza 360° Hotel Riu Plaza España: salite ~45 min prima del tramonto (10€ all’ingresso dedicato al piano terra) per evitare coda agli ascensori.'
         ],
-        days: [
-            buildFriday(flight.id, stay.id),
-            buildSaturday(flight.id, stay.id),
-            buildSunday(flight.id, stay.id),
-            buildMonday(ret, stay.id)
-        ]
+        days
     };
 }
 
-export function listAllMadridCombinations(madridCity, baggageMode = 'backpack') {
-    if (!madridCity) return [];
+export function listAllMadridCombinations(periodObj, baggageMode = 'backpack') {
+    if (!periodObj) return [];
     const combos = [];
-    for (const rawFlight of madridCity.flights) {
+    for (const rawFlight of periodObj.flights) {
         const returnOpts = rawFlight.returnOptions || [];
-        for (const stay of madridCity.accommodations) {
+        for (const stay of periodObj.accommodations) {
             returnOpts.forEach((ret) => {
-                const flightPrice =
-                    baggageMode === 'trolley' ? ret.priceTrolley : ret.priceBackpack;
+                const flightPrice = baggageMode === 'trolley' ? ret.priceTrolley : ret.priceBackpack;
                 const totalPP = flightPrice + stay.pricePerPerson;
-                const plan = buildMadridItinerary(rawFlight, ret, stay);
+                const plan = buildMadridItinerary(
+                    rawFlight,
+                    ret,
+                    stay,
+                    periodObj.id,
+                    periodObj.flights,
+                    periodObj.accommodations
+                );
                 combos.push({
                     code: plan.code,
                     groupNum: plan.groupNum,
