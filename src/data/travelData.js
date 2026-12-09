@@ -1,4 +1,4 @@
-// Prezzi verificati il 7 dicembre 2026 su Booking.com e Google Voli (26–29 marzo 2027, 6 adulti).
+// Prezzi verificati il 9 dicembre 2026 su Booking.com e Google Voli (26–29 marzo 2027, 6 adulti).
 // Gli alloggi rispettano i criteri in ./selection.js
 export const tripMeta = {
     title: 'Madrid • Weekend Pasqua Marzo 2027',
@@ -9,8 +9,8 @@ export const tripMeta = {
     targetBudgetPerPerson: 400,
     budgetPerPerson: 500,
     departureAirport: 'Napoli Capodichino (NAP)',
-    easterNote: '26–29 marzo 2027 è Pasqua: prezzi più alti del solito. Prezzi verificati il 7 dicembre 2026, cambiano ogni giorno: controllate il link prima di prenotare.',
-    lastUpdated: 'Verificato il 7 dicembre 2026',
+    easterNote: '26–29 marzo 2027 è Pasqua: prezzi più alti del solito. Prezzi verificati il 9 dicembre 2026, cambiano ogni giorno: controllate il link prima di prenotare.',
+    lastUpdated: 'Verificato il 9 dicembre 2026',
     priceSources: 'Alloggi: Booking.com • Voli: Google Voli (tariffa base). Supplementi trolley = stima.',
     selectionNote: 'Alloggi: voto ≥ 8, almeno 100 recensioni, entro 3 km dal centro, niente ostelli.',
     geniusNote: 'Prezzi Genius: solo se prenota chi ha Booking Genius livello 2.',
@@ -238,8 +238,8 @@ export const destinations = [
                 direct: true,
                 stopsLabel: 'Diretto (2h 45m)',
                 departureTime: '20:25 – 23:10',
-                priceBackpack: 206,
-                priceTrolley: 261,
+                priceBackpack: 205,
+                priceTrolley: 260,
                 tag: 'Il più economico',
                 bookingUrl: 'https://www.ryanair.com/it/it/trip/flights/select?adults=6&dateOut=2027-03-26&dateIn=2027-03-29&originIata=NAP&destinationIata=MAD',
                 baggageNoteBackpack: 'Solo borsa piccola sotto il sedile (40×20×25 cm)',
@@ -250,8 +250,8 @@ export const destinations = [
                         time: '20:00 – 22:35',
                         airline: 'Wizz Air',
                         route: 'Diretto',
-                        priceBackpack: 206,
-                        priceTrolley: 261,
+                        priceBackpack: 205,
+                        priceTrolley: 260,
                         separateTickets: true
                     },
                     {
@@ -259,8 +259,8 @@ export const destinations = [
                         time: '12:50 – 15:25',
                         airline: 'Ryanair',
                         route: 'Diretto',
-                        priceBackpack: 235,
-                        priceTrolley: 285,
+                        priceBackpack: 234,
+                        priceTrolley: 284,
                         separateTickets: false
                     },
                     {
@@ -268,8 +268,8 @@ export const destinations = [
                         time: '11:30 – 14:05',
                         airline: 'Iberia Express',
                         route: 'Diretto',
-                        priceBackpack: 251,
-                        priceTrolley: 276,
+                        priceBackpack: 250,
+                        priceTrolley: 275,
                         separateTickets: true
                     },
                     {
@@ -277,8 +277,8 @@ export const destinations = [
                         time: '20:15 – 22:45',
                         airline: 'Iberia Express',
                         route: 'Diretto',
-                        priceBackpack: 310,
-                        priceTrolley: 335,
+                        priceBackpack: 309,
+                        priceTrolley: 334,
                         separateTickets: true
                     }
                 ]
@@ -353,8 +353,8 @@ export const destinations = [
                 walkingToCenter: '18 min a piedi da Sol (4 min in Metro L3) • 6 min da Gran Vía',
                 distanceFromCenter: '1,4 km dal centro (Puerta del Sol) • 18 min a piedi o 4 min Metro L3 • 500 m da Plaza de España / Gran Vía',
                 roomsConfig: 'Appartamento climatizzato con cucina e lavastoviglie, terrazza solarium, ascensore',
-                priceTotal: 760,
-                rating: '9.0/10 • 846 rec.',
+                priceTotal: 777,
+                rating: '9.1/10 • 854 rec.',
                 highlights: [
                     'Valutazione 9.0 su 846 recensioni',
                     'A piedi da Gran Vía e Templo de Debod',
@@ -362,21 +362,21 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/896033317.jpg?k=cb15c889296f2aef911b4b41a61058cd800f427f709a031b19ded9d9e68a6079&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/copla-liria.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 127,
-                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
-                reviewScore: 9,
-                reviewCount: 846,
+                pricePerPerson: 130,
+                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 9 dicembre 2026. Può variare: controlla sul link.',
+                reviewScore: 9.1,
+                reviewCount: 854,
                 lat: 40.427282,
                 lon: -3.713429,
-                verifiedOn: '7 dicembre 2026',
+                verifiedOn: '9 dicembre 2026',
                 prices: {
                     genius: {
                         free: null,
-                        nr: 760
+                        nr: 777
                     },
                     public: {
                         free: null,
-                        nr: 760
+                        nr: 777
                     }
                 }
             },
@@ -392,7 +392,7 @@ export const destinations = [
                 walkingToCenter: '25 min a piedi da Sol (8 min in Metro L5) • 1,6 km da Plaza Mayor',
                 distanceFromCenter: '2,0 km dal centro (Puerta del Sol) • 25 min a piedi o 8 min Metro L5 • 1,6 km da Plaza Mayor',
                 roomsConfig: 'Appartamento con cucina e lavastoviglie • ascensore • giardino con piscina',
-                priceTotal: 773,
+                priceTotal: 768,
                 reviewScore: 8.8,
                 reviewCount: 1020,
                 lat: 40.403412,
@@ -404,18 +404,18 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/639125708.jpg?k=0b178c76d9f55241842c2551270e5391579ca56be726c904de681f53f36ec37a&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/premium-apartments-in-the-madrid-rio-area-your-home-in-the-center-of-the-city.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 129,
+                pricePerPerson: 128,
                 rating: '8.8/10 • 1020 rec.',
-                verifiedOn: '7 dicembre 2026',
-                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
+                verifiedOn: '9 dicembre 2026',
+                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 9 dicembre 2026. Può variare: controlla sul link.',
                 prices: {
                     genius: {
-                        free: 845,
-                        nr: 773
+                        free: 840,
+                        nr: 768
                     },
                     public: {
-                        free: 845,
-                        nr: 773
+                        free: 840,
+                        nr: 768
                     }
                 }
             },
@@ -441,12 +441,12 @@ export const destinations = [
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/113681755.jpg?k=27d3dccb131b5f5ef16a1a68a680e60083d2edef6cc47a6915b9026c6e1249c4&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/el-jardin-del-angel-sauce.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
                 pricePerPerson: 136,
-                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 7 dicembre 2026. Può variare: controlla sul link.',
+                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 9 dicembre 2026. Può variare: controlla sul link.',
                 reviewScore: 8.2,
                 reviewCount: 200,
                 lat: 40.415233,
                 lon: -3.701373,
-                verifiedOn: '7 dicembre 2026',
+                verifiedOn: '9 dicembre 2026',
                 prices: {
                     genius: {
                         free: 816,
