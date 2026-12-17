@@ -35,7 +35,7 @@ export const madridBase = {
         'https://images.unsplash.com/photo-1574556462575-eb106a5865a0?auto=format&fit=crop&w=1200&q=80'
     ],
     description:
-        'Confronta 4 weekend di Marzo 2027 per 6 persone da Napoli (5–8 il più economico, 19–22 Pre-Pasqua, 26–29 Pasqua Ven–Lun, 27–30 Pasqua Sab–Mar): quanto risparmi su voli e alloggi, ferie richieste e itinerario su misura.',
+        'Confronta 3 weekend di Marzo 2027 per 6 persone da Napoli (19–22 Pre-Pasqua, 26–29 Pasqua Ven–Lun, 27–30 Pasqua Sab–Mar): quanto risparmi su voli e alloggi, ferie richieste e itinerario su misura.',
     airportTransfer:
         'Metro Linea 8 o Cercanías C1/C3/C4/C10 in 25 min (~3–5€ a testa, ~8–10€ A/R), oppure 2 Taxi/Uber a tariffa fissa centro (33€ × 2 = 11€ a testa a tratta).',
     nightlife: {
