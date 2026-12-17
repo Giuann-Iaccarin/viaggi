@@ -21,6 +21,7 @@ import {
     Train,
     X
 } from 'lucide-react';
+import DateCompare from './DateCompare';
 import { useEffect, useMemo, useState } from 'react';
 import travelData from '../data/travelData';
 import { CITY_CENTERS, SELECTION_CRITERIA, evaluateStay } from '../data/selection';
@@ -456,6 +457,8 @@ export default function Homepage() {
                         </ul>
                     </details>
                 </section>
+
+                <DateCompare />
 
                 {/* SEZIONE ATTRAZIONI PIÙ BELLE E PIÙ CONOSCIUTE */}
                 <section id="cosa-vedere" className="space-y-5 scroll-mt-20">

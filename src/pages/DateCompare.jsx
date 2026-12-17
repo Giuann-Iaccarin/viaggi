@@ -1,0 +1,41 @@
+// Confronto date: prezzi verificati il 17 dicembre 2026 (Ryanair base senza bagaglio, Booking per 6, 3 notti).
+const ROWS = [
+    ['Andata Ryanair', '20:25 – 23:10 · 145€', '08:45 – 11:30 · 143€'],
+    ['Ritorno Ryanair', '12:50 – 15:25 · 117€', '14:00 – 16:35 · non disponibile per 6 (96€ solo fino a 3 posti)'],
+    ['Plenora (non rimborsabile)', '833€ · 139€ a testa', '690€ · 115€ a testa'],
+    ['Plenora (cancellazione gratuita)', '912€ · 152€ a testa', '753€ · 126€ a testa'],
+    ['Copla Liria (non rimborsabile)', '979€ · 163€ a testa', '868€ · 145€ a testa'],
+    ['Totale a testa con Plenora non rimborsabile', '401€', '258€ + ritorno da verificare']
+];
+
+export default function DateCompare() {
+    return (
+        <section id="confronto-date" className="space-y-3 scroll-mt-20">
+            <h2 className="text-2xl font-extrabold text-slate-900">📅 Confronto date: 26–29 o 27–30 Marzo?</h2>
+            <div className="overflow-x-auto rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <table className="w-full text-xs sm:text-sm text-left">
+                    <thead className="bg-slate-50 text-slate-900">
+                        <tr>
+                            <th className="p-3">Voce</th>
+                            <th className="p-3">Ven 26 – Lun 29</th>
+                            <th className="p-3">Sab 27 – Mar 30</th>
+                        </tr>
+                    </thead>
+                    <tbody className="text-slate-700">
+                        {ROWS.map(([label, a, b]) => (
+                            <tr key={label} className="border-t border-slate-100 last:font-extrabold">
+                                <th className="p-3 font-semibold">{label}</th>
+                                <td className="p-3">{a}</td>
+                                <td className="p-3">{b}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600">
+                Il 27–30 conviene solo se il ritorno del 30 costa meno di 143€ a testa. Verificato il 17 dicembre 2026;
+                preventivo e itinerario qui sotto si riferiscono al 26–29.
+            </p>
+        </section>
+    );
+}
