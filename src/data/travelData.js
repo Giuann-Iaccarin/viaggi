@@ -1,4 +1,4 @@
-// Prezzi verificati il 9 dicembre 2026 su Booking.com e Google Voli (26–29 marzo 2027, 6 adulti).
+// Alloggi e Ryanair verificati il 17 dicembre 2026, altri voli il 9 dicembre (Google Voli) (26–29 marzo 2027, 6 adulti).
 // Gli alloggi rispettano i criteri in ./selection.js
 export const tripMeta = {
     title: 'Madrid • Weekend Pasqua Marzo 2027',
@@ -9,9 +9,9 @@ export const tripMeta = {
     targetBudgetPerPerson: 400,
     budgetPerPerson: 500,
     departureAirport: 'Napoli Capodichino (NAP)',
-    easterNote: '26–29 marzo 2027 è Pasqua: prezzi più alti del solito. Prezzi verificati il 9 dicembre 2026, cambiano ogni giorno: controllate il link prima di prenotare.',
-    lastUpdated: 'Verificato il 9 dicembre 2026',
-    priceSources: 'Alloggi: Booking.com • Voli: Google Voli (tariffa base). Supplementi trolley = stima.',
+    easterNote: '26–29 marzo 2027 è Pasqua: prezzi più alti del solito. Alloggi e volo Ryanair verificati il 17 dicembre 2026 (Wizz e Iberia il 9), cambiano ogni giorno: controllate il link prima di prenotare.',
+    lastUpdated: 'Alloggi e Ryanair: 17 dicembre 2026 • Wizz e Iberia: 9 dicembre',
+    priceSources: 'Alloggi: Booking.com • Voli: Ryanair e Google Voli (tariffa base). Supplementi trolley = stima.',
     selectionNote: 'Alloggi: voto ≥ 8, almeno 100 recensioni, entro 3 km dal centro, niente ostelli.',
     geniusNote: 'Prezzi Genius: solo se prenota chi ha Booking Genius livello 2.',
     cancellationNote: 'Non rimborsabile costa meno ma non si annulla; cancellazione gratuita costa di più.',
@@ -38,7 +38,7 @@ export const destinations = [
             'https://images.unsplash.com/photo-1574556462575-eb106a5865a0?auto=format&fit=crop&w=1200&q=80'
         ],
         description: 'Weekend di Pasqua (26–29 Marzo 2027) per 6 persone: 3 voli diretti da Napoli, 3 appartamenti verificati vicino al centro e itinerario su misura per tutte le 36 combinazioni.',
-        whyChoose: '3 voli diretti da Napoli e appartamenti affidabili sotto i 150€ a testa.',
+        whyChoose: '3 voli diretti da Napoli e appartamenti affidabili da 139€ a testa.',
         airportTransfer: 'Metro Linea 8 o Cercanías C1/C10 in 25 min (~5€ a testa, ~10€ A/R), oppure 2 Taxi/Uber a tariffa fissa centro (33€ × 2 = 11€ a testa a tratta).',
         nightlife: {
             rating: 'Leggendaria',
@@ -259,8 +259,8 @@ export const destinations = [
                         time: '12:50 – 15:25',
                         airline: 'Ryanair',
                         route: 'Diretto',
-                        priceBackpack: 234,
-                        priceTrolley: 284,
+                        priceBackpack: 262,
+                        priceTrolley: 312,
                         separateTickets: false
                     },
                     {
@@ -346,14 +346,14 @@ export const destinations = [
                 recommended: true,
                 id: 'mad-copla-liria',
                 name: 'Copla Liria',
-                type: 'Appartamento con terrazza',
+                type: 'Appartamento 2 camere',
                 category: 'house',
                 zone: 'Plaza de España / Argüelles • Calle de la Princesa 22',
                 centerBadge: '1,4 km dal centro (Sol)',
                 walkingToCenter: '18 min a piedi da Sol (4 min in Metro L3) • 6 min da Gran Vía',
                 distanceFromCenter: '1,4 km dal centro (Puerta del Sol) • 18 min a piedi o 4 min Metro L3 • 500 m da Plaza de España / Gran Vía',
-                roomsConfig: 'Appartamento climatizzato con cucina e lavastoviglie, terrazza solarium, ascensore',
-                priceTotal: 777,
+                roomsConfig: '2 camere (40 m²) per 6, cucina e lavastoviglie, A/C, ascensore',
+                priceTotal: 979,
                 rating: '9.1/10 • 854 rec.',
                 highlights: [
                     'Valutazione 9.0 su 846 recensioni',
@@ -362,21 +362,21 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/896033317.jpg?k=cb15c889296f2aef911b4b41a61058cd800f427f709a031b19ded9d9e68a6079&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/copla-liria.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 130,
-                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 9 dicembre 2026. Può variare: controlla sul link.',
+                pricePerPerson: 163,
+                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 17 dicembre 2026. Può variare: controlla sul link.',
                 reviewScore: 9.1,
                 reviewCount: 854,
                 lat: 40.427282,
                 lon: -3.713429,
-                verifiedOn: '9 dicembre 2026',
+                verifiedOn: '17 dicembre 2026',
                 prices: {
                     genius: {
                         free: null,
-                        nr: 777
+                        nr: 979
                     },
                     public: {
                         free: null,
-                        nr: 777
+                        nr: 979
                     }
                 }
             },
@@ -392,7 +392,7 @@ export const destinations = [
                 walkingToCenter: '25 min a piedi da Sol (8 min in Metro L5) • 1,6 km da Plaza Mayor',
                 distanceFromCenter: '2,0 km dal centro (Puerta del Sol) • 25 min a piedi o 8 min Metro L5 • 1,6 km da Plaza Mayor',
                 roomsConfig: 'Appartamento con cucina e lavastoviglie • ascensore • giardino con piscina',
-                priceTotal: 768,
+                priceTotal: 833,
                 reviewScore: 8.8,
                 reviewCount: 1020,
                 lat: 40.403412,
@@ -404,18 +404,18 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/639125708.jpg?k=0b178c76d9f55241842c2551270e5391579ca56be726c904de681f53f36ec37a&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/premium-apartments-in-the-madrid-rio-area-your-home-in-the-center-of-the-city.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 128,
+                pricePerPerson: 139,
                 rating: '8.8/10 • 1020 rec.',
-                verifiedOn: '9 dicembre 2026',
-                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 9 dicembre 2026. Può variare: controlla sul link.',
+                verifiedOn: '17 dicembre 2026',
+                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 17 dicembre 2026. Può variare: controlla sul link.',
                 prices: {
                     genius: {
-                        free: 840,
-                        nr: 768
+                        free: 912,
+                        nr: 833
                     },
                     public: {
-                        free: 840,
-                        nr: 768
+                        free: 912,
+                        nr: 833
                     }
                 }
             },
@@ -431,7 +431,7 @@ export const destinations = [
                 walkingToCenter: '4 min a piedi da Puerta del Sol • 6 min da Plaza Mayor',
                 distanceFromCenter: '260 m dal centro (Puerta del Sol, 4 min a piedi) • 500 m da Plaza Mayor • accanto a Plaza Santa Ana',
                 roomsConfig: '47 m² • 1 camera + soggiorno con divani letto (max 6 ospiti) • patio • A/C',
-                priceTotal: 816,
+                priceTotal: 880,
                 rating: '8.2/10 • 200 rec.',
                 highlights: [
                     'Cancellazione gratuita fino al 18/03/2027',
@@ -440,20 +440,20 @@ export const destinations = [
                 ],
                 image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/113681755.jpg?k=27d3dccb131b5f5ef16a1a68a680e60083d2edef6cc47a6915b9026c6e1249c4&o=&a=8132308',
                 link: 'https://www.booking.com/hotel/es/el-jardin-del-angel-sauce.html?aid=8132308&checkin=2027-03-26&checkout=2027-03-29&no_rooms=1&group_adults=6&selected_currency=EUR&label=mcp_rid-bedef105252c95ca',
-                pricePerPerson: 136,
-                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 9 dicembre 2026. Può variare: controlla sul link.',
+                pricePerPerson: 147,
+                priceNote: 'Prezzo Booking.com per 6 adulti, 3 notti, verificato il 17 dicembre 2026. Può variare: controlla sul link.',
                 reviewScore: 8.2,
                 reviewCount: 200,
                 lat: 40.415233,
                 lon: -3.701373,
-                verifiedOn: '9 dicembre 2026',
+                verifiedOn: '17 dicembre 2026',
                 prices: {
                     genius: {
-                        free: 816,
+                        free: 880,
                         nr: null
                     },
                     public: {
-                        free: 816,
+                        free: 880,
                         nr: null
                     }
                 }
